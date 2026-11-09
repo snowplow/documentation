@@ -52,12 +52,12 @@
  <!-- Snowplow IDs -->
  <rect x="400" y="60" width="200" height="70" rx="10" fill="#6638b8"/>
  <text x="500" y="88" font-size="17" font-weight="700" fill="#ffffff">sp_001, kept</text>
- <text x="500" y="108" font-size="13" fill="#e4d8fa">website activity and</text>
- <text x="500" y="123" font-size="13" fill="#e4d8fa">everything from the login on</text>
+ <text x="500" y="108" font-size="13" fill="#e4d8fa">website activity, phone browsing,</text>
+ <text x="500" y="123" font-size="13" fill="#e4d8fa">and everything from the login on</text>
 
  <rect x="400" y="236" width="200" height="66" rx="10" fill="#f1ebfb" stroke="#c4b3ec" stroke-width="2" stroke-dasharray="6 5"/>
  <text x="500" y="262" font-size="17" font-weight="700" fill="#6638b8">sp_002, merged</text>
- <text x="500" y="284" font-size="13" fill="#2b1a4f">phone browsing before the login</text>
+ <text x="500" y="284" font-size="13" fill="#2b1a4f">values added to sp_001</text>
 
  <g fill="none" stroke="#a98af0" stroke-width="2.5" marker-end="url(#arrow)">
   <path d="M332,170 C366,170 366,100 396,100"/>
@@ -71,9 +71,8 @@
 
  <!-- key -->
  <g font-size="15" fill="#2b1a4f">
-  <text x="500" y="346"><tspan font-weight="700" fill="#6638b8">Currently:</tspan> each identifier reads the Snowplow ID it was last seen with.</text>
-  <text x="500" y="368">From the login on, the phone's p456 reads sp_001, without sp_002's values.</text>
-  <text x="500" y="394"><tspan font-weight="700" fill="#6638b8">Coming soon:</tspan> sp_002's values are added to sp_001, so every identifier returns the whole person.</text>
+  <text x="500" y="356">At the merge, Signals adds sp_002's attribute values to sp_001.</text>
+  <text x="500" y="380">From the login on, every identifier, including the phone's p456, returns the whole person.</text>
  </g>
 </g>
 </svg>

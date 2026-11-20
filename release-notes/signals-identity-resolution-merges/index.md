@@ -20,7 +20,7 @@ Signals now adds those attributes to the Snowplow ID that's kept, when it proces
 
 [Cross-device](/docs/signals/attributes/identity-resolution/#cross-device) is now supported: a user who browses on a new device and then logs in keeps all their activity in one profile. Returning visitors in [cross-domain](/docs/signals/attributes/identity-resolution/#cross-domain) journeys are supported for the same reason.
 
-Most aggregations combine to the same result as if every event had counted toward one Snowplow ID. `most_frequent`, `least_frequent`, and `category_count` are approximate after a merge once either Snowplow ID tracks more than 100 values. See [Cross-device](/docs/signals/attributes/identity-resolution/#cross-device) for how each aggregation combines.
+Most aggregations combine to the same result as if every event had counted toward one Snowplow ID. `most_frequent`, `least_frequent`, and `category_count` are approximate after a merge once either Snowplow ID has seen more than 100 different values. See [Cross-device](/docs/signals/attributes/identity-resolution/#cross-device) for how each aggregation combines.
 
 ## Limitations
 

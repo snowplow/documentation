@@ -21,21 +21,21 @@ export const versions = {
   webViewTracker: '0.3.0',
 
   // Core pipeline
-  collector: '3.9.0',
-  enrich: '6.14.1',
+  collector: '3.10.0',
+  enrich: '6.15.0',
   dataflowRunner: '0.7.10',
-  snowbridge: '6.1.0',
+  snowbridge: '6.3.0',
 
   // Loaders
   bqLoader: '2.2.2',
   bqLoader1x: '1.7.2',
-  esLoader: '3.0.2',
+  esLoader: '3.0.3',
   gcsLoader: '0.5.7',
   postgresLoader: '0.3.3',
   rdbLoader: '6.10.0',
   s3Loader: '3.3.0',
   s3Loader22x: '2.2.9',
-  lakeLoader: '0.15.0',
+  lakeLoader: '0.16.0',
   snowflakeStreamingLoader: '0.6.2',
   databricksStreamingLoader: '0.5.0',
 
@@ -43,7 +43,7 @@ export const versions = {
   // dbt
   dbtSnowplowAttribution: '1.0.0',
   dbtSnowplowUnified: '1.0.0',
-  dbtSnowplowIdentities: '0.1.0',
+  dbtSnowplowIdentities: '0.2.0',
   dbtSnowplowWeb: '1.0.1',
   dbtSnowplowMobile: '1.0.0',
   dbtSnowplowMediaPlayer: '1.0.2',
@@ -75,6 +75,10 @@ export const versions = {
   igluScalaClient: '4.0.3',
 
   // Testing & debugging
-  snowplowMicro: '4.6.2',
+  snowplowMicro: '4.7.0',
   snowplowMini: '0.26.0',
+
+  // Developer tools
+  snowplowCli: '0.5.0',
+  snowtype: '0.21.0',
 }

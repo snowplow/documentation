@@ -360,6 +360,7 @@ const fallbackRules = [
   ['/docs/monitoring/monitoring-failed-events/troubleshooting/*', '/docs/monitoring/:splat', 301],
   ['/docs/monitoring/monitoring-failed-events/alerts/*', '/docs/monitoring/alerts/:splat', 301],
   ['/docs/monitoring/monitoring-failed-events/*', '/docs/monitoring/:splat', 301],
+  ['/docs/monitoring/recovering-failed-events/manual/running/spark/*', '/docs/monitoring/recovering-failed-events/manual/previous-versions/', 301],
   ['/docs/fundamentals/canonical-event/understanding-the-enriched-tsv-format/index.md/*', '/docs/pipeline/enriched-tsv-format/index.md/:splat', 301],
   ['/docs/fundamentals/canonical-event/understanding-the-enriched-tsv-format/*', '/docs/pipeline/enriched-tsv-format/:splat', 301],
   ['/docs/fundamentals/schemas/json-schema-reference/*', '/docs/api-reference/json-schema-reference/:splat', 301],
@@ -465,7 +466,7 @@ const fallbackRules = [
   ['/docs/api-reference/iglu/igluctl-2/*', '/docs/api-reference/iglu/igluctl/:splat', 301],
   ['/docs/api-reference/iglu/common-architecture/self-describing-json-schemas/', '/docs/fundamentals/schemas/#self-describing-json-schema-anatomy', 301],
   ['/docs/api-reference/iglu/common-architecture/self-describing-jsons/', '/docs/fundamentals/schemas/#self-describing-json-data-in-the-event-payload', 301],
-  ['/docs/api-reference/iglu/common-architecture/schemaver/', '/docs/fundamentals/schemas/versioning/#schema-version-format', 301],
+  ['/docs/api-reference/iglu/common-architecture/schemaver/', '/docs/fundamentals/schemas/versioning/', 301],
   ['/docs/api-reference/iglu/common-architecture/schema-resolution/', '/docs/api-reference/iglu/iglu-resolver/#how-schemas-are-resolved', 301],
   ['/docs/api-reference/iglu/common-architecture/*', '/docs/api-reference/iglu/', 301],
   ['/docs/api-reference/iglu/iglu-central-setup/*', '/docs/api-reference/iglu/iglu-repositories/#iglu-central', 301],
@@ -473,6 +474,9 @@ const fallbackRules = [
   ['/docs/api-reference/iglu/iglu-repositories/iglu-server/setup/*', '/docs/api-reference/iglu/iglu-repositories/iglu-server/#deploy-iglu-server', 301],
   ['/docs/api-reference/iglu/iglu-clients/*', '/docs/api-reference/iglu/', 301],
   ['/docs/api-reference/iglu/iglu-repositories/jvm-embedded-repo/*', '/docs/api-reference/iglu/iglu-repositories/', 301],
+  ['/docs/api-reference/loaders-storage-targets/lake-loader/partitions/*', '/docs/api-reference/loaders-storage-targets/lake-loader/table-layout/:splat', 301],
+  // Signals ML training datasets broadened to datasets for training and evaluating models
+  ['/docs/signals/ml-training-datasets/*', '/docs/signals/datasets/:splat', 301],
 ];
 
 function findInRules(rules, pathname) {

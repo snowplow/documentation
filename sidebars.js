@@ -225,6 +225,7 @@ const sidebars = {
     // Where attribute values come from: events (stream) or warehouse tables
     group('Data sources', [
       pick('signals/data-sources/events'),
+      pick('signals/data-sources/existing-analytics'),
       pick('signals/attributes/warehouse-config', { label: 'Sync warehouse tables' }),
     ], { collapsible: true, collapsed: true }),
     group('Define attributes', [
@@ -233,6 +234,7 @@ const sidebars = {
         indexLabel: 'Attributes overview',
         exclude: ['signals/attributes/warehouse-config'],
       }),
+      pick('signals/predictive-attributes', { label: 'Define predictive attributes' }),
       pick('signals/publish'),
     ], { collapsible: true, collapsed: true }),
     group('Serve attributes', [
@@ -244,11 +246,10 @@ const sidebars = {
         exclude: [
           'signals/applications/agentic-contexts',
           'signals/applications/mcp-server',
-          'signals/applications/predictive-attributes',
           'signals/applications/subscribe',
+          'signals/applications/forward-interventions',
         ],
       }),
-      pick('signals/ml-training-datasets', { label: 'Build training datasets' }),
     ], { collapsible: true, collapsed: true }),
     group('Feed AI agents', [
       pick('signals/agentic-contexts', { label: 'Define agentic contexts' }),
@@ -258,10 +259,10 @@ const sidebars = {
     group('Intervene', [
       pick('signals/interventions', { label: 'Define interventions' }),
       pick('signals/applications/subscribe', { label: 'Receive interventions in your app' }),
+      pick('signals/applications/forward-interventions', { label: 'Forward interventions to your systems' }),
     ], { collapsible: true, collapsed: true }),
-    group('Predict outcomes', [
-      pick('signals/predictive-attributes', { label: 'Define predictive attributes' }),
-      pick('signals/applications/predictive-attributes', { label: 'Retrieve predictive attribute scores' }),
+    group('Train & evaluate models', [
+      pick('signals/datasets', { hoist: true, indexLabel: 'Datasets overview' }),
     ], { collapsible: true, collapsed: true }),
   ],
 

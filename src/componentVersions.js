@@ -50,7 +50,7 @@ export const versions = {
   dbtSnowplowUtils: '1.0.1',
   dbtSnowplowNormalize: '1.0.0',
   dbtSnowplowFractribution: '0.3.6',
-  dbtSnowplowEcommerce: '1.0.1',
+  dbtSnowplowEcommerce: '1.1.0',
 
   // sql runner
   sqlRunner: '0.10.1',

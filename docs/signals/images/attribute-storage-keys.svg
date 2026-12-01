@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" width="1000" height="360">
+<defs>
+ <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+  <path d="M0,0 L10,5 L0,10 z" fill="#a98af0"/>
+ </marker>
+</defs>
+<rect width="1000" height="360" fill="#ffffff"/>
+<g font-family="'Source Sans 3', Helvetica, Arial, sans-serif">
+
+ <!-- the event -->
+ <rect x="30" y="125" width="210" height="110" rx="12" fill="#ffffff" stroke="#d9cdf3" stroke-width="2"/>
+ <text x="135" y="155" font-size="16" font-weight="700" fill="#2b1a4f" text-anchor="middle">One page view</text>
+ <rect x="45" y="170" width="180" height="28" rx="14" fill="#6638b8"/>
+ <text x="135" y="189" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#ffffff" text-anchor="middle">domain_userid: d123</text>
+ <text x="135" y="220" font-size="13" fill="#5b4a80" text-anchor="middle">matches three attributes</text>
+
+ <g fill="none" stroke="#a98af0" stroke-width="2.5" marker-end="url(#arrow)">
+  <path d="M242,170 C265,170 265,75 285,75"/>
+  <path d="M242,180 H285"/>
+  <path d="M242,190 C265,190 265,285 285,285"/>
+ </g>
+
+ <!-- row labels -->
+ <g font-size="15" fill="#2b1a4f">
+  <text x="295" y="70" font-weight="700">Lifetime attribute</text>
+  <text x="295" y="90" font-size="13" fill="#5b4a80">page_views, counter</text>
+  <text x="295" y="175" font-weight="700">7-day window</text>
+  <text x="295" y="195" font-size="13" fill="#5b4a80">categories_7d, category_count</text>
+  <text x="295" y="280" font-weight="700">90-day window</text>
+  <text x="295" y="300" font-size="13" fill="#5b4a80">articles_90d, unique_list</text>
+ </g>
+
+ <!-- lifetime: one key -->
+ <rect x="530" y="58" width="30" height="30" rx="5" fill="#6638b8"/>
+ <text x="575" y="79" font-size="14" fill="#2b1a4f">1 key, kept until the TTL passes without an update</text>
+
+ <!-- 7-day: 15 keys of 12 hours -->
+ <g fill="#6638b8">
+  <rect x="530" y="163" width="22" height="30" rx="4"/><rect x="556" y="163" width="22" height="30" rx="4"/>
+  <rect x="582" y="163" width="22" height="30" rx="4"/><rect x="608" y="163" width="22" height="30" rx="4"/>
+  <rect x="634" y="163" width="22" height="30" rx="4"/><rect x="660" y="163" width="22" height="30" rx="4"/>
+  <rect x="686" y="163" width="22" height="30" rx="4"/><rect x="712" y="163" width="22" height="30" rx="4"/>
+  <rect x="738" y="163" width="22" height="30" rx="4"/><rect x="764" y="163" width="22" height="30" rx="4"/>
+  <rect x="790" y="163" width="22" height="30" rx="4"/><rect x="816" y="163" width="22" height="30" rx="4"/>
+  <rect x="842" y="163" width="22" height="30" rx="4"/><rect x="868" y="163" width="22" height="30" rx="4"/>
+  <rect x="894" y="163" width="22" height="30" rx="4"/>
+ </g>
+ <text x="530" y="214" font-size="14" fill="#2b1a4f">Up to 15 keys, one per 12-hour bucket</text>
+
+ <!-- 90-day: 14 keys of 7 days -->
+ <g fill="#6638b8">
+  <rect x="530" y="268" width="24" height="30" rx="4"/><rect x="558" y="268" width="24" height="30" rx="4"/>
+  <rect x="586" y="268" width="24" height="30" rx="4"/><rect x="614" y="268" width="24" height="30" rx="4"/>
+  <rect x="642" y="268" width="24" height="30" rx="4"/><rect x="670" y="268" width="24" height="30" rx="4"/>
+  <rect x="698" y="268" width="24" height="30" rx="4"/><rect x="726" y="268" width="24" height="30" rx="4"/>
+  <rect x="754" y="268" width="24" height="30" rx="4"/><rect x="782" y="268" width="24" height="30" rx="4"/>
+  <rect x="810" y="268" width="24" height="30" rx="4"/><rect x="838" y="268" width="24" height="30" rx="4"/>
+  <rect x="866" y="268" width="24" height="30" rx="4"/><rect x="894" y="268" width="24" height="30" rx="4"/>
+ </g>
+ <text x="530" y="319" font-size="14" fill="#2b1a4f">Up to 14 keys, one per 7-day bucket</text>
+
+ <text x="500" y="350" font-size="13" fill="#5b4a80" text-anchor="middle">Keys shown for a profile active throughout the window. A read combines the buckets that fall inside the window.</text>
+</g>
+</svg>

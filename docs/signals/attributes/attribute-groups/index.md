@@ -196,7 +196,7 @@ All attribute groups need an [attribute key](/docs/signals/concepts/index.md#att
 
 ### Attribute lifetimes
 
-For stream attribute groups, data retention is controlled by the [period](/docs/signals/attributes/attributes/index.md#set-the-period) configured on each attribute. Attributes with a rolling period retain data for the duration of that period. Attributes with a **Lifetime** period use a configurable TTL (time-to-live) to control how long stale values persist.
+For stream attribute groups, data retention is controlled by the [period](/docs/signals/attributes/attributes/index.md#set-the-period) configured on each attribute. Attributes with a rolling period keep each time bucket for the period plus one bucket, for example 97 days for a 90-day period. Attributes with a **Lifetime** period use a configurable TTL (time-to-live) to control how long stale values persist. If neither the attribute nor the stream attribute group sets a TTL, the default is 7 days. To see how these settings affect memory, see [Plan attribute storage](/docs/signals/attributes/plan-attribute-storage/index.md).
 
 For warehouse attribute groups, TTL is configured at the group level. The default is 365 days.
 

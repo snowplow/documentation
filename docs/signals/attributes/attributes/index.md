@@ -340,6 +340,10 @@ EventProperty(
 
 Every stream attribute has a period that controls the time window for the calculation. Choose a rolling time window (for example, 7 days or 15 minutes) to aggregate over recent events, or select **Lifetime** to aggregate over all available data.
 
+:::tip[Periods and storage]
+Signals stores an attribute with a period as a set of time buckets, with one key per bucket for each profile. Each bucket stays in the Profiles Store for the period plus one bucket, so longer periods, and more periods over the same property, need more memory. See [Plan attribute storage](/docs/signals/attributes/plan-attribute-storage/index.md) to choose between a period and a lifetime attribute.
+:::
+
 <Tabs groupId="signals-impl" queryString>
 <TabItem value="console" label="Console" default>
 

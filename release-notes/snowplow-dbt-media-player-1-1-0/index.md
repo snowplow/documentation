@@ -12,4 +12,4 @@ components:
 
 The package continues to use your existing `snowplow__media_event_names` configuration and picks up events from the `com.snowplowanalytics.snowplow.media` vendor automatically.
 
-See the [Media Player migration guide](/docs/modeling-your-data/modeling-your-data-with-dbt/migration-guides/media-player/index.md#upgrading-to-110) for upgrade instructions.
+See the [Media Player migration guide](/docs/modeling-your-data/modeling-your-data-with-dbt/migration-guides/media-player/#upgrading-to-110) for upgrade instructions.

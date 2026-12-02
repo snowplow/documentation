@@ -1,14 +1,14 @@
 ---
 title: "Signals now combines attributes when Identities merges Snowplow IDs"
 description: "When Identities merges two Snowplow IDs, Signals adds the attributes of the one that isn't kept to the one that's kept, so every identifier returns the whole person."
-date: "2026-11-09"
+date: "2026-12-07"
 category:
   - "Product news"
 components:
   - "Signals"
   - "Identities"
 ---
-{/* TODO: set the date to the release day, once Identities sends merges on the identity entity. */}
+{/* TODO: confirm the date once Identities sends merges to Signals for customers (identity/config/signals_enabled). */}
 
 When a user logs in to their account on a new phone, the phone already has its own Snowplow ID. [Identities](/docs/identities/) merges it into the account's and keeps the older one. Until now, Signals kept the attributes calculated before the merge under the Snowplow ID that isn't kept, so the phone browsing from before the login was missing from the person's profile.
 
@@ -24,7 +24,8 @@ Most aggregations combine to the same result as if every event had counted towar
 
 ## Limitations
 
-* Merges from before Signals combines them stay split.
+* Identities sends merges to Signals only once it's turned on for your pipeline. Contact Snowplow Support to turn it on.
+* Merges from before Identities sent them to Signals stay split.
 * A merge doesn't trigger interventions. If the combined values alone meet an intervention's criteria, it doesn't fire.
 
 See [Known limitations](/docs/signals/attributes/identity-resolution/#known-limitations) for the full list.

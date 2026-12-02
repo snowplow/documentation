@@ -25,7 +25,7 @@ If Identities is already set up on your pipeline, setting up identity resolution
 
 Attributes start empty and build up from the events processed after you publish the attribute group, so a lifetime attribute covers only the activity since then.
 
-Identity resolution works best today for people who browse anonymously and then log in on the same device, and for people who move between your own sites. Logging in to an existing account from another device is [partly supported](#cross-device), with full support coming soon. See [Supported use cases](#supported-use-cases) for what a read returns in each case.
+Identity resolution covers people who browse anonymously and then log in, on the same device or another one, and people who move between your own sites. See [Supported use cases](#supported-use-cases) for what a read returns in each case.
 
 ## How identity resolution works
 
@@ -42,6 +42,8 @@ For examples of what a read returns, see [Supported use cases](#supported-use-ca
 ## Before you start
 
 To use identity resolution, you need Identities set up on the same pipeline as your Signals deployment, with the identifiers you want to read by in its configuration, and that configuration finished deploying. You can set it up yourself in Console. See [Configure Identities](/docs/identities/configuration/index.md), and for advice on picking identifiers, [Choosing identifiers](/docs/identities/configuration/choosing-identifiers/index.md).
+
+For Signals to combine attributes when Identities [merges](/docs/identities/concepts/merges/index.md) two Snowplow IDs, Identities must send its merges to Signals. This is turned off by default. Contact Snowplow Support to turn it on for your pipeline.
 
 {/* TODO: add the minimum Signals and Python SDK versions. */}
 
@@ -344,6 +346,7 @@ The following limitations apply to every use case. They're temporary, and Snowpl
 * Occasional IDs can expire: an identifier that doesn't appear on an event for longer than your attributes keep their data stops resolving. See [Decide which identifiers to use](#decide-which-identifiers-to-use).
 * Stream attribute groups only: attribute groups keyed on `snowplow_id` can't use a [warehouse source](/docs/signals/attributes/warehouse-config/index.md) or [backfill](/docs/signals/attributes/attribute-groups/index.md#backfill-attributes).
 * Interventions can't target `snowplow_id`: an [intervention](/docs/signals/interventions/index.md) with criteria on attributes keyed on `snowplow_id` needs a target your application has, such as `domain_userid`. Signals delivers it to the device whose event triggered it. If you don't set a target, Signals rejects the intervention.
-* Merges from before Signals combines them stay split: if Identities merged two Snowplow IDs before Signals started combining merges in your deployment, their attributes aren't combined. An identifier last seen with the Snowplow ID that isn't kept returns that ID's attributes until it appears on another event.
+* Merges from before Identities sent them to Signals stay split: if Identities merged two Snowplow IDs before it started sending merges to Signals in your deployment, their attributes aren't combined. An identifier last seen with the Snowplow ID that isn't kept returns that ID's attributes until it appears on another event.
 * A merge doesn't trigger interventions: an [intervention](/docs/signals/interventions/index.md) fires when an event changes an attribute so that its criteria become true. Combining attributes changes their values without an event, so if the combined values alone meet an intervention's criteria, it doesn't fire.
+* Late events don't see the combined values in interventions: an event for the Snowplow ID that isn't kept that Signals processes after the merge, for example one delayed in transit, is added to the Snowplow ID that's kept. The interventions it triggers are evaluated on the attributes of the Snowplow ID that isn't kept alone.
 * Deleting by identifier doesn't delete the person's attributes: to delete data, call the Signals API's `DELETE /api/v1/{attribute_key}/{identifier}` endpoint. Deleting by a lookup identifier stops it resolving to the person, but the attributes calculated for their Snowplow ID remain. To delete the person's attributes, use `snowplow_id` as the attribute key and their Snowplow ID as the identifier. You can find it on their events in the [identity entity](/docs/identities/concepts/index.md#identity-entity). Reads by their lookup identifiers then return `null`. After a merge, use the Snowplow ID that's kept, the one on their most recent events: deleting by a Snowplow ID that was merged away doesn't delete the attributes combined into the kept one. Deleting doesn't remove the person from Identities, so new events calculate their attributes again under the same Snowplow ID.

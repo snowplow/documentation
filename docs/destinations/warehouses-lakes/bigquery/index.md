@@ -69,7 +69,7 @@ See [Iceberg](/docs/destinations/warehouses-lakes/iceberg/index.md?catalog=rest-
 
 You can add a BigQuery destination through the Snowplow Console. (For self-hosted customers, please refer to the [Loader API reference](/docs/api-reference/loaders-storage-targets/bigquery-loader/index.md) instead.)
 
-<SetupInstructions destinationName="BigQuery" connectionType="BigQuery" />
+<SetupInstructions destinationName="BigQuery" />
 
 </TabItem>
 <TabItem value="lake-loader-iceberg" label="Via Iceberg (GCP)">

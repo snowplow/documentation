@@ -91,7 +91,7 @@ Whichever catalog you use, you will also need to schedule regular [lake maintena
 
 You can add an Iceberg destination through the Snowplow Console. (For self-hosted customers, please refer to the [Loader API reference](/docs/api-reference/loaders-storage-targets/lake-loader/index.md) instead.)
 
-<SetupInstructions destinationName="Iceberg" connectionType="Iceberg" />
+<SetupInstructions destinationName="Iceberg" />
 
 The Lake Loader can lay out your events table in different ways, depending on how you query it. See [Choose a table layout for your lake](/docs/api-reference/loaders-storage-targets/lake-loader/table-layout/index.md).
 

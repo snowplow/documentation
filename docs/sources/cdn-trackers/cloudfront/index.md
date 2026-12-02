@@ -2,15 +2,15 @@
 title: "Track agent page views via CloudFront"
 sidebar_position: 20
 sidebar_label: "CloudFront"
-description: "Track page views at the CDN level using CloudFront access logs to capture visits from bots, AI agents, and other clients that don't run JavaScript."
-keywords: ["cloudfront tracking", "cloudfront access logs", "amazon firehose", "cdn tracking", "ai agent tracking"]
+description: "Track page views at the edge using CloudFront access logs to capture visits from bots, AI agents, and other clients that don't run JavaScript."
+keywords: ["cloudfront tracking", "cloudfront access logs", "amazon firehose", "edge tracking", "cdn tracking", "ai agent tracking"]
 date: "2026-06-10"
 content_type: integration
 ---
 
 If your website is served through Amazon CloudFront, you can forward access logs to Snowplow to capture page views from bots, AI agents, and other clients that don't execute JavaScript. Snowplow processes each log entry as a [page view event](/docs/fundamentals/events/index.md), which appears alongside your existing web analytics events.
 
-See [CDN trackers](/docs/sources/cdn-trackers/index.md) for background on how CDN-level tracking compares to client-side web tracking.
+See [Edge trackers](/docs/sources/cdn-trackers/index.md) for background on how edge tracking compares to client-side web tracking.
 
 :::note[Availability]
 

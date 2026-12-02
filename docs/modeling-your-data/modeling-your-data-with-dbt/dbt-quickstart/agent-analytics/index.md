@@ -15,14 +15,14 @@ This guide walks you through setting up the [Snowplow Agent Analytics dbt packag
 - dbt 1.10.6 or later, below 2.0.0
 - Snowflake, BigQuery, or Databricks
 - For Databricks, `dbt-databricks` 1.11 or later and a SQL warehouse or Runtime 12.2 LTS or later
-- Events from a [CDN tracker](/docs/sources/cdn-trackers/index.md) loaded into your atomic events table, with a dedicated `app_id`
+- Events from an [edge tracker](/docs/sources/cdn-trackers/index.md) loaded into your atomic events table, with a dedicated `app_id`
 - Client-side page view events from the [JavaScript tracker](/docs/sources/web-trackers/index.md)
 - These enrichments enabled on your pipeline:
   - [Bot detection](/docs/pipeline/enrichments/available-enrichments/bot-detection-enrichment/index.md), to separate agent requests from human page views
   - [YAUAA](/docs/pipeline/enrichments/available-enrichments/yauaa-enrichment/index.md), to identify agents by name
   - [Agent classification](/docs/pipeline/enrichments/available-enrichments/agent-classification-enrichment/index.md), to identify each agent's operator and purpose
   - [Referrer parser](/docs/pipeline/enrichments/available-enrichments/referrer-parser-enrichment/index.md), to attribute human page views to AI products
-  - [Event fingerprint](/docs/pipeline/enrichments/available-enrichments/event-fingerprint-enrichment/index.md), strongly recommended, to deduplicate CDN events
+  - [Event fingerprint](/docs/pipeline/enrichments/available-enrichments/event-fingerprint-enrichment/index.md), strongly recommended, to deduplicate edge tracker events
 
 ## Installation
 
@@ -92,7 +92,7 @@ The events table must include `load_tstamp`. Use the native entity format produc
 
 ### 5. Identify your event sources
 
-Set `cdn_app_ids` to the `app_id` values of your [CDN tracker](/docs/sources/cdn-trackers/index.md) events. For [CloudFront](/docs/sources/cdn-trackers/cloudfront/index.md), use `cloudfront`. For [Cloudflare](/docs/sources/cdn-trackers/cloudflare/index.md), use the same `appId` you set in the Worker script. For [Fastly](/docs/sources/cdn-trackers/fastly/index.md), use the `aid` value from the log format.
+Set `cdn_app_ids` to the `app_id` values of your [edge tracker](/docs/sources/cdn-trackers/index.md) events. For [CloudFront](/docs/sources/cdn-trackers/cloudfront/index.md), use `cloudfront`. For [Cloudflare](/docs/sources/cdn-trackers/cloudflare/index.md), use the same `appId` you set in the Worker script. For [Fastly](/docs/sources/cdn-trackers/fastly/index.md), use the `aid` value from the log format.
 
 If your pipeline also receives client-side events from other properties that you don't want to analyze, set `client_app_ids` to the `app_id` values of your website. By default, the package includes client-side page views from every `app_id`.
 
@@ -127,7 +127,7 @@ dbt seed --select snowplow_agent_analytics --full-refresh
 dbt run --select snowplow_agent_analytics
 ```
 
-The package includes data tests that warn about identity or deduplication issues, for example when CDN events are missing an event fingerprint. Run them with:
+The package includes data tests that warn about identity or deduplication issues, for example when edge tracker events are missing an event fingerprint. Run them with:
 
 ```bash
 dbt test --select snowplow_agent_analytics

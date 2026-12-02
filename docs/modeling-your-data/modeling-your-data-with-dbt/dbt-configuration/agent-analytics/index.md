@@ -25,7 +25,7 @@ These variables tell the package where to find your events, and which events to 
 | `snowplow__database`      | `target.database` | Database that contains your atomic events table                                                                                                              |
 | `snowplow__atomic_schema` | `atomic`          | Schema that contains your atomic events table                                                                                                                |
 | `snowplow__events_table`  | `events`          | Name of your atomic events table                                                                                                                             |
-| `cdn_app_ids`             | `['cdn']`         | `app_id` values that identify [CDN tracker](/docs/sources/cdn-trackers/index.md) events                                                                                                             |
+| `cdn_app_ids`             | `['cdn']`         | `app_id` values that identify [edge tracker](/docs/sources/cdn-trackers/index.md) events coming from your CDN                                                |
 | `client_app_ids`          | `[]`              | `app_id` values to restrict client-side page views to. An empty list includes every `app_id`. Set it if your pipeline also receives events from other properties. |
 
 ## Operation and logic

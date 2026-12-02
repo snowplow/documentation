@@ -2,7 +2,7 @@
 title: "Snowplow Agent Analytics dbt package"
 sidebar_label: "Agent Analytics"
 sidebar_position: 80
-description: "Transform CDN and client-side events into derived tables that show which AI agents crawl your site, which pages they request, and how many human page views their operators refer back."
+description: "Transform edge tracker and client-side events into derived tables that show which AI agents crawl your site, which pages they request, and how many human page views their operators refer back."
 keywords: ["agent analytics dbt", "AI crawler analytics", "AI agent traffic", "answer engine optimization", "AEO", "bot traffic modeling"]
 date: "2026-09-28"
 content_type: reference
@@ -22,7 +22,7 @@ The Snowplow Agent Analytics dbt package transforms raw Snowplow [events](/docs/
 * Which pages do agents request most, and for what purpose: training, search indexing, or fetching content on behalf of a user?
 * Do the operators behind those agents, such as OpenAI or Anthropic, refer human page views and sessions back to your site?
 
-The package combines two event sources. Events from [CDN trackers](/docs/sources/cdn-trackers/index.md) record every request, including requests from agents that don't run JavaScript. Client-side page view events from the [JavaScript tracker](/docs/sources/web-trackers/index.md) capture human page views, as well as page views from agents that do run JavaScript. The package identifies agents using the [bot detection](/docs/pipeline/enrichments/available-enrichments/bot-detection-enrichment/index.md), [YAUAA](/docs/pipeline/enrichments/available-enrichments/yauaa-enrichment/index.md), and [agent classification](/docs/pipeline/enrichments/available-enrichments/agent-classification-enrichment/index.md) enrichments.
+The package combines two event sources. Events from [edge trackers](/docs/sources/cdn-trackers/index.md) record every request, including requests from agents that don't run JavaScript. Client-side page view events from the [JavaScript tracker](/docs/sources/web-trackers/index.md) capture human page views, as well as page views from agents that do run JavaScript. The package identifies agents using the [bot detection](/docs/pipeline/enrichments/available-enrichments/bot-detection-enrichment/index.md), [YAUAA](/docs/pipeline/enrichments/available-enrichments/yauaa-enrichment/index.md), and [agent classification](/docs/pipeline/enrichments/available-enrichments/agent-classification-enrichment/index.md) enrichments.
 
 This dbt package is included in the [Agent Intelligence](/docs/events/agent-intelligence/index.md) package.
 
@@ -53,7 +53,7 @@ The agent fact table. Each row counts the requests from one agent to one page on
 | `agent_operator`     | Organization operating the agent, from the [agent classification](/docs/pipeline/enrichments/available-enrichments/agent-classification-enrichment/index.md) entity; `unknown` when the agent isn't classified     |
 | `agent_purpose`      | Purpose of the agent, from the [agent classification](/docs/pipeline/enrichments/available-enrichments/agent-classification-enrichment/index.md#configuration) entity, for example `AI_TRAINING`; `NULL` when unclassified       |
 | `purpose_group`      | `AI` for `AI_TRAINING`, `AI_USER_FETCH`, and `AI_SEARCH_INDEX`; `SEARCH` for `SEARCH_INDEX`; `OTHER` otherwise. See the [agent categories](/docs/pipeline/enrichments/available-enrichments/agent-classification-enrichment/index.md#configuration).         |
-| `source_channel`     | Channel the agent is counted from: `cdn` or `client`. See [How agent traffic is counted](#how-agent-traffic-is-counted) |
+| `source_channel`     | Channel the agent is counted from: `cdn` (edge trackers) or `client`. See [How agent traffic is counted](#how-agent-traffic-is-counted) |
 | `page_url_host_path` | Page requested                                                                                                        |
 | `hits`               | Number of requests                                                                                                    |
 | `first_seen_tstamp`  | Timestamp of the first request in the row                                                                             |
@@ -127,12 +127,12 @@ This section describes how the package decides which events count as agent traff
 
 The package reads two subsets of events from your atomic events table:
 
-* CDN events: events from [CDN trackers](/docs/sources/cdn-trackers/index.md) with an `app_id` listed in the `cdn_app_ids` variable. Every request counts as a hit, whether or not the client runs JavaScript. The package deduplicates these events on `event_fingerprint`, so enable the [event fingerprint enrichment](/docs/pipeline/enrichments/available-enrichments/event-fingerprint-enrichment/index.md). Without it, deduplication falls back to `event_id`.
+* Edge tracker events: events from [edge trackers](/docs/sources/cdn-trackers/index.md) with an `app_id` listed in the `cdn_app_ids` variable. Every request counts as a hit, whether or not the client runs JavaScript. The package deduplicates these events on `event_fingerprint`, so enable the [event fingerprint enrichment](/docs/pipeline/enrichments/available-enrichments/event-fingerprint-enrichment/index.md). Without it, deduplication falls back to `event_id`.
 * Client events: `page_view` events from the `web` platform, optionally restricted to the `app_id` values in `client_app_ids`.
 
-Agents that run JavaScript appear in both subsets. To avoid double counting, the package assigns each agent a single source channel. An agent is counted from `client` events once it has ever been seen client-side, because client-side tracking handles single-page applications better. Otherwise it's counted from `cdn` events. Once an agent is assigned to `client`, it never moves back to `cdn`.
+Agents that run JavaScript appear in both subsets. To avoid double counting, the package assigns each agent a single source channel. An agent is counted from `client` events once it has ever been seen client-side, because client-side tracking handles single-page applications better. Otherwise it's counted from edge tracker events, with source channel `cdn`. Once an agent is assigned to `client`, it never moves back to `cdn`.
 
-The package only includes an agent in the agent tables if the bot detection enrichment flagged it on a CDN event at some point. CDN events only carry the user agent string, so a CDN bot flag means the agent can be identified by name. Agents flagged only client-side, for example by ASN lookups or the client-side bot detection plugin, don't have a reliable identity.
+The package only includes an agent in the agent tables if the bot detection enrichment flagged it on an edge tracker event at some point. Edge tracker events only carry the user agent string, so a bot flag on one means the agent can be identified by name. Agents flagged only client-side, for example by ASN lookups or the client-side bot detection plugin, don't have a reliable identity.
 
 ### Agent identity
 
@@ -151,7 +151,7 @@ YAUAA reports this agent as `Chrome`, and the agent classification enrichment le
 | `agent_ua_overrides`     | Replaces `agent_name`, and fills `agent_operator` and `agent_purpose` when the enrichment left them empty, for user agents matching `ua_pattern` with `ILIKE` |
 | `agent_name_ignore_list` | Agent names too generic to identify an agent, such as `Chrome`. The package excludes them from the agent tables.                                |
 
-Add a row to `agent_ua_overrides` for each crawler that YAUAA misidentifies. The ignore list is a safeguard for crawlers the overrides don't cover: without it, a single bot-flagged CDN event reported as `Chrome` would pull every client-side `Chrome` event from a datacenter IP address into the agent tables.
+Add a row to `agent_ua_overrides` for each crawler that YAUAA misidentifies. The ignore list is a safeguard for crawlers the overrides don't cover: without it, a single bot-flagged edge tracker event reported as `Chrome` would pull every client-side `Chrome` event from a datacenter IP address into the agent tables.
 
 ## Query the models
 
@@ -239,8 +239,8 @@ The semantic view doesn't cover `page_summary` or `operator_summary`, since they
 
 Keep these limitations in mind when interpreting the output tables:
 
-* Once an agent is counted from `client` events, the package drops its CDN requests. If the agent runs JavaScript on some pages but not others, for example when it requests a JSON API endpoint, those requests aren't counted.
-* CDN hit counts are a lower bound. Two distinct CDN requests with identical payloads share an event fingerprint and count as one hit. CDN events that share an `event_id` but have different fingerprints also count as one hit.
+* Once an agent is counted from `client` events, the package drops its edge tracker requests. If the agent runs JavaScript on some pages but not others, for example when it requests a JSON API endpoint, those requests aren't counted.
+* Edge tracker hit counts are a lower bound. Two distinct requests with identical payloads share an event fingerprint and count as one hit. Edge tracker events that share an `event_id` but have different fingerprints also count as one hit.
 * Summary windows end on `as_of_date`. In `weekly` snapshot mode, `as_of_date` is the Monday of the current week, so data from Tuesday onward appears in the following week's snapshot.
 * Referred session counts in the summary tables are an upper bound on unique sessions, because sessions that span midnight are counted once per day.
 * `cite_through_rate_proxy_30d` is a proxy, not true attribution.

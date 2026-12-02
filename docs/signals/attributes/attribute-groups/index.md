@@ -361,7 +361,7 @@ To unpublish or delete an attribute group, click the `⋮` button on the group d
 
 Unpublishing is version specific. It stops Signals from calculating attributes for that version, but existing attribute values remain in your Profiles Store. You can republish it later if needed.
 
-Choose **Delete** to permanently delete all versions of the attribute group, along with attribute values in your Profiles Store for this group.
+Choose **Delete** to permanently delete all versions of the attribute group. Deleting doesn't remove attribute values from your Profiles Store: they stay until their TTL or period passes, then expire.
 
 If the attribute group version is used by a [service](/docs/signals/concepts/index.md#services), you'll need to update the service definition before unpublishing or deleting.
 

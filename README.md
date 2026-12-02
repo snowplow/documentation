@@ -2,7 +2,7 @@
 
 Welcome to the [Snowplow documentation](https://docs.snowplow.io/docs).
 
-Built with [Docusaurus](https://docusaurus.io) and deployed on Cloudflare Pages.
+Built with [Docusaurus](https://docusaurus.io) and deployed on Cloudflare Workers.
 
 ## Quickstart
 

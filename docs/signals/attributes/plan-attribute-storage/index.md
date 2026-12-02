@@ -12,19 +12,16 @@ Signals keeps the values of stream attributes in the Profiles Store, a Redis dat
 
 Read this page before you publish attribute groups that run on high-traffic sites or apps, or when the Profiles Store uses more memory than you expect. It explains how Signals stores an attribute, how long the data stays, and which design choices reduce storage without changing what your application can read.
 
-## How Signals stores stream attributes
+## How lifetime and windowed attributes are stored
 
-Signals stores each stream attribute separately for every profile. A profile is one value of the attribute key, such as one `domain_userid` or one `snowplow_id`. Each stored piece is a Redis key, and memory grows with the number of keys.
+Signals stores each stream attribute separately for every profile, meaning every value of the attribute key, such as one `domain_userid`. How much it stores depends on whether the attribute has a [period](/docs/signals/attributes/attributes/index.md#set-the-period):
+
+* A lifetime attribute, one with no period, stores one Redis key per profile
+* A windowed attribute, one with a period, splits the window into about 15 time buckets and stores each bucket as a separate key. A longer window has larger buckets, not more of them. When your application reads the attribute, Signals combines the buckets inside the window
 
 ![Diagram: one page view for domain_userid d123 matches three attributes. A lifetime counter stores one key. A 7-day category count stores up to 15 keys, one per 12-hour bucket. A 90-day unique list stores up to 14 keys, one per 7-day bucket. A read combines the buckets inside the window.](../../images/attribute-storage-keys.svg)
 
-How many keys an attribute uses depends on its [period](/docs/signals/attributes/attributes/index.md#set-the-period):
-
-1. A lifetime attribute, one with no period, stores one key per profile.
-2. An attribute with a period splits the window into about 15 time buckets and stores each bucket as a separate key. A longer window has larger buckets, not more of them.
-3. When your application reads the attribute, Signals combines the buckets that fall inside the window. The oldest bucket can start before the window, so a window can include up to one extra bucket of older events.
-
-Signals stores identical attribute definitions once, even when they appear in several attribute groups or versions, as long as they use the same attribute key. The attribute name and description don't count towards this.
+So for a profile that stays active, a windowed attribute takes about 15 times the keys of a lifetime attribute, whatever the length of its window.
 
 ## Decide how long attribute data stays
 
@@ -140,6 +137,8 @@ Each period is a separate attribute with its own buckets. Counting the same prop
 Use [criteria](/docs/signals/attributes/attributes/index.md#filter-with-criteria) so that attributes only update for the events and apps your application uses. Every identifier that matches an attribute creates a profile, so bots, test apps, and other brands sharing the pipeline add keys you never read.
 
 ### Plan definition changes and clean-up
+
+Signals stores identical attribute definitions once, even when they appear in several attribute groups or versions, as long as they use the same attribute key. The attribute name and description don't count towards this.
 
 Changing any part of an attribute's definition, including the attribute group's TTL, creates a new attribute in the Profiles Store. The new attribute starts empty, and the keys of the old one stay until they expire. Memory can rise for up to one key lifetime after the change.
 

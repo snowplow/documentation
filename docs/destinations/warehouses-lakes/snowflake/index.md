@@ -2,8 +2,8 @@
 title: "Load Snowplow data to Snowflake"
 sidebar_label: "Snowflake"
 sidebar_position: 10
-description: "Send Snowplow data to Snowflake for analytics and data warehousing with automatic table management, schema evolution, and efficient data loading via Snowpipe or batch."
-keywords: ["Snowflake", "data warehouse", "Snowpipe", "streaming loader", "batch loader", "Iceberg", "Horizon Catalog"]
+description: "Send Snowplow data to Snowflake with the Snowflake Streaming Loader, or load Iceberg tables through Snowflake Horizon Catalog with the Lake Loader."
+keywords: ["Snowflake", "data warehouse", "Snowpipe", "streaming loader", "Lake Loader", "Iceberg", "Horizon Catalog"]
 content_type: integration
 ---
 
@@ -19,7 +19,7 @@ import TabItem from '@theme/TabItem';
 
 :::info[Cloud availability]
 
-The Snowflake integration is available for Snowplow pipelines running on **AWS**, **Azure** and **GCP**.
+The Snowflake integration is available for Snowplow pipelines running on **AWS**, **Azure**, and **GCP**.
 
 :::
 

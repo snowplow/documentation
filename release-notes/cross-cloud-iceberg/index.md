@@ -1,6 +1,8 @@
 ---
 title: "New in lakes: Snowflake Horizon Catalog, cross-cloud Iceberg loading, and table layouts"
+sidebar_label: "Horizon Catalog, cross-cloud Iceberg, and table layouts"
 description: "Load Iceberg tables to Snowflake through Horizon Catalog, load Iceberg tables to a different cloud from your pipeline, and choose how the Lake Loader lays out your events table."
+keywords: ["lake loader", "iceberg", "snowflake horizon catalog", "databricks unity catalog", "cross-cloud", "table layout", "liquid clustering"]
 date: "2026-12-02"
 category:
   - "Product news"
@@ -26,13 +28,13 @@ In particular, Snowflake Horizon Catalog and Databricks Unity Catalog are now bo
 
 From Lake Loader 0.16.0, you can choose how the loader lays out your events table:
 
-* partitioned by `event_name` (the default, unchanged)
-* partitioned by `app_id`, for queries that target specific source applications
-* liquid clustering on `load_tstamp`, for Delta tables, for models that read every event type over a recent time range
+* Partitioned by `event_name` (the default, unchanged)
+* Partitioned by `app_id`, for queries that target specific source applications
+* Liquid clustering on `load_tstamp` (Delta tables only), for models that read every event type over a recent time range
 
 The loader sets the layout when it creates the table, so you choose it in Console when you create the loader, or with the `output.good.partitionColumn` setting if you self-host. Existing tables keep their current layout.
 
-We recommend scheduling regular [lake maintenance jobs](/docs/api-reference/loaders-storage-targets/lake-loader/maintenance/) whichever layout and catalog you use.
+Snowplow recommends scheduling regular [lake maintenance jobs](/docs/api-reference/loaders-storage-targets/lake-loader/maintenance/) whichever layout and catalog you use.
 
 To learn more, see:
 

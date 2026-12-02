@@ -34,7 +34,7 @@ Depending on the cloud provider for your Snowplow pipeline, there are different 
 | Via Iceberg³ ([Lake Loader](/docs/api-reference/loaders-storage-targets/lake-loader/index.md))                                               | :white_check_mark:  | :white_check_mark:  | :white_check_mark:  |  :white_check_mark:   |
 | Streaming / Lakeflow ([Streaming Loader](/docs/api-reference/loaders-storage-targets/databricks-streaming-loader/index.md))                  | :white_check_mark:  | :white_check_mark:  | :white_check_mark:  |  :white_check_mark:   |
 
-_¹ Delta+Databricks combination is currently not supported for AWS pipelines. The loader uses DynamoDB tables for mutually exclusive writes to S3, a feature of Delta. Databricks, however, does not support this (as of December 2026). This means that it’s not possible to alter the data via Databricks (e.g. to run `OPTIMIZE` or to delete PII)._
+_¹ Delta+Databricks combination isn't supported for AWS pipelines. The loader uses DynamoDB tables for mutually exclusive writes to S3, a feature of Delta. Databricks, however, does not support this (as of December 2026). This means that it’s not possible to alter the data via Databricks (e.g. to run `OPTIMIZE` or to delete PII)._
 
 _² The lake must be in the same cloud as the pipeline._
 

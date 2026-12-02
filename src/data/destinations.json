@@ -23,11 +23,11 @@
     "partner": { "label": "Partner supported", "description": "Built and supported by a partner. Snowplow documents how to use it with Snowplow data." }
   },
   "destinations": [
-    { "id": "snowflake", "name": "Snowflake", "href": "/docs/destinations/warehouses-lakes/snowflake/", "type": "loader", "delivery": ["streaming", "batch"], "cloud": ["aws", "azure", "gcp"], "status": "available", "detail": "Snowflake Streaming Loader, or RDB Loader for batch" },
+    { "id": "snowflake", "name": "Snowflake", "href": "/docs/destinations/warehouses-lakes/snowflake/", "type": "loader", "delivery": ["streaming", "batch"], "cloud": ["aws", "azure", "gcp"], "status": "available", "detail": "Snowflake Streaming Loader, or Lake Loader via Iceberg" },
     { "id": "databricks", "name": "Databricks", "href": "/docs/destinations/warehouses-lakes/databricks/", "type": "loader", "delivery": ["streaming", "batch"], "cloud": ["aws", "azure", "gcp"], "status": "available", "detail": "Databricks Streaming Loader, Lake Loader, or RDB Loader on AWS" },
     { "id": "bigquery", "name": "BigQuery", "href": "/docs/destinations/warehouses-lakes/bigquery/", "type": "loader", "delivery": ["streaming"], "cloud": ["aws", "gcp"], "status": "available", "detail": "BigQuery Loader" },
     { "id": "redshift", "name": "Redshift", "href": "/docs/destinations/warehouses-lakes/redshift/", "type": "loader", "delivery": ["batch"], "cloud": ["aws"], "status": "available", "detail": "RDB Loader" },
-    { "id": "iceberg", "name": "Apache Iceberg", "href": "/docs/destinations/warehouses-lakes/iceberg/", "type": "loader", "delivery": ["batch"], "cloud": ["aws", "gcp"], "status": "available", "detail": "Lake Loader, with a Glue or REST catalog" },
+    { "id": "iceberg", "name": "Apache Iceberg", "href": "/docs/destinations/warehouses-lakes/iceberg/", "type": "loader", "delivery": ["batch"], "cloud": ["aws", "azure", "gcp"], "status": "available", "detail": "Lake Loader, with a Glue or REST catalog" },
     { "id": "delta", "name": "Delta Lake", "href": "/docs/destinations/warehouses-lakes/delta/", "type": "loader", "delivery": ["batch"], "cloud": ["aws", "azure", "gcp"], "status": "available", "detail": "Lake Loader" },
 
     { "id": "forwarder-amplitude", "name": "Amplitude", "href": "/docs/destinations/forwarding-events/integrations/amplitude/", "type": "forwarder", "delivery": ["real-time"], "cloud": ["aws", "azure", "gcp"], "status": "add-on" },

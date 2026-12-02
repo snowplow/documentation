@@ -26,7 +26,6 @@ Most aggregations combine to the same result as if every event had counted towar
 
 ## Limitations
 
-* Identities sends merges to Signals only after Snowplow Support turns on merge sending for your pipeline. Contact Snowplow Support to request it.
 * Merges from before Identities sent them to Signals stay split.
 * A merge doesn't trigger interventions. If the combined values alone meet an intervention's criteria, it doesn't fire.
 

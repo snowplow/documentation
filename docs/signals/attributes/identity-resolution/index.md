@@ -43,7 +43,7 @@ For examples of what a read returns, see [Supported use cases](#supported-use-ca
 
 To use identity resolution, you need Identities set up on the same pipeline as your Signals deployment, with the identifiers you want to read by in its configuration, and that configuration finished deploying. You can set it up yourself in Console. See [Configure Identities](/docs/identities/configuration/index.md), and for advice on picking identifiers, [Choosing identifiers](/docs/identities/configuration/choosing-identifiers/index.md).
 
-For Signals to combine attributes when Identities [merges](/docs/identities/concepts/merges/index.md) two Snowplow IDs, Identities must send its merges to Signals. Sending merges to Signals is off by default. Contact Snowplow Support to turn it on for your pipeline.
+For Signals to combine attributes when Identities [merges](/docs/identities/concepts/merges/index.md) two Snowplow IDs, Identities must send its merges to Signals. Snowplow turns this on for pipelines that use Signals with Identities.
 
 {/* TODO: add the minimum Signals and Python SDK versions. */}
 

@@ -28,20 +28,9 @@ So for a profile that stays active, a windowed attribute takes about 15 times th
 Every key expires after a set time without updates, and each update resets the timer. How long that time is depends on the period:
 
 * A lifetime attribute keeps its key for its TTL. If the attribute doesn't set a TTL, it uses the attribute group's TTL, which defaults to 7 days for stream attribute groups
-* An attribute with a period keeps each bucket for the period plus one bucket. A bucket of a 90-day attribute stays for 97 days. The TTL setting has no effect on attributes with a period
+* A windowed attribute keeps its data for its period, so the period works as its TTL. The TTL setting has no effect on attributes with a period
 
-![Bar chart of how long a visitor's data stays after their last event: lifetime with the default 7-day TTL, 7 days; 7-day window, 7.5 days; lifetime with a 30-day TTL, 30 days; 30-day window, 32 days; lifetime with a 90-day TTL, 90 days; 90-day window, 97 days.](../../images/attribute-storage-lifetimes.svg)
-
-The chart shows how long a visitor's data stays after their last event:
-
-* Lifetime attribute with the default 7-day TTL: 7 days
-* 7-day window: 7.5 days
-* Lifetime attribute with a 30-day TTL: 30 days
-* 30-day window: 32 days
-* Lifetime attribute with a 90-day TTL: 90 days
-* 90-day window: 97 days
-
-A profile that keeps returning stays in the Profiles Store for as long as it's active. A visitor who views one page and never returns keeps one key per matching attribute for the full time in the list. On many websites, these one-off visitors are most of the profiles, so the longest-lived attribute in a group decides most of its memory.
+A profile that keeps returning stays in the Profiles Store for as long as it's active. A visitor who views one page and never returns keeps one key per matching attribute for the full TTL or period. On many websites, these one-off visitors are most of the profiles, so the longest-lived attribute in a group decides most of its memory.
 
 Memory grows after you publish an attribute group until the first keys start to expire, then levels off. For a group with a 90-day window, expect memory to grow for about three months.
 
@@ -51,9 +40,9 @@ A lifetime attribute and a windowed attribute answer different questions, and th
 
 | | Lifetime attribute | Attribute with a period |
 | --- | --- | --- |
-| Value | Everything since the profile was first seen, while it stays active | Only events inside the window, give or take one bucket |
+| Value | Everything since the profile was first seen, while it stays active | Only events inside the window |
 | Keys per active profile | One | About 15 |
-| How long an inactive profile's data stays | The TTL | The period plus one bucket |
+| How long an inactive profile's data stays | The TTL | The period |
 | Use it for | Totals, first and last values, time since an event | Recent behavior, trends, interests that change |
 
 A counter with a long TTL and a counter with a long window can look alike, but the lifetime counter keeps adding up for as long as the profile returns, while the windowed counter drops old events. If your decision only needs to know whether something happened recently, `time_since_last` with a lifetime TTL uses one key, where a 30-day counter uses about 15.
@@ -95,14 +84,14 @@ This example group is keyed on `domain_userid`:
 
 | Attribute | Period | How long a one-off visitor's key stays | Keys for a daily visitor |
 | --- | --- | --- | --- |
-| `page_views_7d` | 7 days | 7.5 days | 15 |
-| `categories_30d` | 30 days | 32 days | 16 |
-| `articles_read_90d` | 90 days | 97 days | 14 |
+| `page_views_7d` | 7 days | 7 days | 15 |
+| `categories_30d` | 30 days | 30 days | 16 |
+| `articles_read_90d` | 90 days | 90 days | 14 |
 | `minutes_since_last_visit` | Lifetime, 30-day TTL | 30 days | 1 |
 
-A visitor who views one page creates four keys, one per attribute. Together they stay for 7.5 + 32 + 97 + 30 = 166.5 days. If the site gets one million new one-off visitors a day, the Profiles Store holds about 166 million keys for them once memory levels off, after about 97 days.
+A visitor who views one page creates four keys, one per attribute. Together they stay for 7 + 30 + 90 + 30 = 157 days. If the site gets one million new one-off visitors a day, the Profiles Store holds about 157 million keys for them once memory levels off, after about 90 days.
 
-The 90-day attribute accounts for 97 of the 166.5 days, more than half of the keys. Replacing it with a 30-day attribute reduces the total to 101.5 days, about 40% fewer keys.
+The 90-day attribute accounts for 90 of the 157 days, more than half of the keys. Replacing it with a 30-day attribute reduces the total to 97 days, about 40% fewer keys.
 
 A visitor who returns every day keeps 46 keys: up to 15, 16, and 14 for the three windows, and one for the lifetime attribute. For active profiles, each window costs about the same whatever its length, so the number of windows matters more than how long they are.
 
@@ -126,7 +115,7 @@ With identity resolution, your application can read attributes keyed on `snowplo
 
 ### Use the shortest period that serves the decision
 
-A one-off visitor's data stays for the full period plus one bucket. A 90-day window keeps it about 13 times longer than a 7-day window. Before you add a long window, check whether it changes what your application does compared to a shorter one.
+A one-off visitor's data stays for the full period. A 90-day window keeps it about 13 times longer than a 7-day window. Before you add a long window, check whether it changes what your application does compared to a shorter one.
 
 ### Limit the windows over the same property
 

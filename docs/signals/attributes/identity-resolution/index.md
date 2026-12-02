@@ -296,7 +296,7 @@ Supported. A user browses anonymously on a device or browser that isn't linked t
 
 Signals adds the attributes calculated for the Snowplow ID that isn't kept to the one that's kept, when it processes the event that carries the merge. Every lookup identifier linked to either Snowplow ID then returns the whole person, including the activity from before the merge. That includes identifiers that haven't appeared on an event since, such as a hashed email the user gave a week ago.
 
-Combined attributes have the same values as if every event had counted toward one Snowplow ID. The exceptions are `most_frequent`, `least_frequent`, and `category_count`: once either Snowplow ID has seen more than [100 different values](/docs/signals/attributes/attributes/index.md#choose-an-aggregation), the combined counts are approximate. Attributes with a [period](/docs/signals/attributes/attributes/index.md#set-the-period) combine window by window.
+Combined attributes have the same values as if every event had counted toward one Snowplow ID. The exceptions are `most_frequent`, `least_frequent`, and `category_count`: once either Snowplow ID has seen more than [100 different values](/docs/signals/attributes/attributes/index.md#choose-an-aggregation), the combined counts are approximate.
 
 ![Diagram: on a laptop, earlier, the website's domain_userid d123, user_id u001, and hashed_email belong to sp_001. A new phone browses as domain_userid p456 under sp_002, then logs in with user_id u001. Identities merges sp_002 into sp_001, which is kept, and Signals adds sp_002's attribute values to sp_001. Every lookup identifier, including the phone's p456, then reads the whole person.](../../images/identity-resolution-cross-device.svg)
 

@@ -12,40 +12,33 @@ Signals keeps the values of stream attributes in the Profiles Store, a Redis dat
 
 Read this page before you publish attribute groups that run on high-traffic sites or apps, or when the Profiles Store uses more memory than you expect. It explains how Signals stores an attribute, how long the data stays, and which design choices reduce storage without changing what your application can read.
 
-## How lifetime and windowed attributes are stored
+## Choose between lifetime and windowed attributes
 
-Signals stores each stream attribute separately for every profile, meaning every value of the attribute key, such as one `domain_userid`. How much it stores depends on whether the attribute has a [period](/docs/signals/attributes/attributes/index.md#set-the-period):
+Signals stores each stream attribute separately for every profile, meaning every value of the attribute key, such as one `domain_userid`. How much it stores, and for how long, depends on whether the attribute has a [period](/docs/signals/attributes/attributes/index.md#set-the-period):
 
-* A lifetime attribute, one with no period, stores one Redis key per profile
-* A windowed attribute, one with a period, splits the window into about 15 time buckets and stores each bucket as a separate key. A longer window has larger buckets, not more of them. When your application reads the attribute, Signals combines the buckets inside the window
+* A lifetime attribute, one with no period, stores one Redis key per profile and keeps it for its TTL
+* A windowed attribute, one with a period, splits the window into about 15 time buckets and stores each bucket as a separate key. A longer window has larger buckets, not more of them. It keeps its data for its period, so the period works as its TTL. When your application reads the attribute, Signals combines the buckets inside the window
 
 ![Diagram: one page view for domain_userid d123 matches three attributes. A lifetime counter stores one key. A 7-day category count stores up to 15 keys, one per 12-hour bucket. A 90-day unique list stores up to 14 keys, one per 7-day bucket. A read combines the buckets inside the window.](../../images/attribute-storage-keys.svg)
 
-So for a profile that stays active, a windowed attribute takes about 15 times the keys of a lifetime attribute, whatever the length of its window.
+The two answer different questions, and they cost different amounts:
 
-## Decide how long attribute data stays
-
-Every key expires after a set time without updates, and each update resets the timer. How long that time is depends on the period:
-
-* A lifetime attribute keeps its key for its TTL. If the attribute doesn't set a TTL, it uses the attribute group's TTL, which defaults to 7 days for stream attribute groups
-* A windowed attribute keeps its data for its period, so the period works as its TTL. The TTL setting has no effect on attributes with a period
-
-A profile that keeps returning stays in the Profiles Store for as long as it's active. A visitor who views one page and never returns keeps one key per matching attribute for the full TTL or period. On many websites, these one-off visitors are most of the profiles, so the longest-lived attribute in a group decides most of its memory.
-
-Memory grows after you publish an attribute group until the first keys start to expire, then levels off. For a group with a 90-day window, expect memory to grow for about three months.
-
-### Choose between a lifetime attribute and a window
-
-A lifetime attribute and a windowed attribute answer different questions, and they cost different amounts:
-
-| | Lifetime attribute | Attribute with a period |
+| | Lifetime attribute | Windowed attribute |
 | --- | --- | --- |
 | Value | Everything since the profile was first seen, while it stays active | Only events inside the window |
-| Keys per active profile | One | About 15 |
+| Keys per active profile | One | About 15, whatever the length of the window |
 | How long an inactive profile's data stays | The TTL | The period |
 | Use it for | Totals, first and last values, time since an event | Recent behavior, trends, interests that change |
 
 A counter with a long TTL and a counter with a long window can look alike, but the lifetime counter keeps adding up for as long as the profile returns, while the windowed counter drops old events. If your decision only needs to know whether something happened recently, `time_since_last` with a lifetime TTL uses one key, where a 30-day counter uses about 15.
+
+## Decide how long attribute data stays
+
+Every key expires after its TTL or period passes without updates, and each update resets the timer. If a lifetime attribute doesn't set a TTL, it uses the attribute group's TTL, which defaults to 7 days for stream attribute groups. The TTL setting has no effect on windowed attributes.
+
+A profile that keeps returning stays in the Profiles Store for as long as it's active. A visitor who views one page and never returns keeps one key per matching attribute for the full TTL or period. On many websites, these one-off visitors are most of the profiles, so the longest-lived attribute in a group decides most of its memory.
+
+Memory grows after you publish an attribute group until the first keys start to expire, then levels off. For a group with a 90-day window, expect memory to grow for about three months.
 
 ### Set TTLs to match how long you act on a value
 

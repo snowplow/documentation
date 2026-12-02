@@ -1,5 +1,7 @@
 ---
 title: "Signals now combines attributes when Identities merges Snowplow IDs"
+sidebar_label: "Signals combines merged Snowplow IDs"
+keywords: ["snowplow signals", "identities", "identity resolution", "merges", "cross-device", "release notes"]
 description: "When Identities merges two Snowplow IDs, Signals adds the attributes of the one that isn't kept to the one that's kept, so every identifier returns the whole person."
 date: "2026-12-07"
 category:
@@ -24,7 +26,7 @@ Most aggregations combine to the same result as if every event had counted towar
 
 ## Limitations
 
-* Identities sends merges to Signals only once it's turned on for your pipeline. Contact Snowplow Support to turn it on.
+* Identities sends merges to Signals only after Snowplow Support turns on merge sending for your pipeline. Contact Snowplow Support to request it.
 * Merges from before Identities sent them to Signals stay split.
 * A merge doesn't trigger interventions. If the combined values alone meet an intervention's criteria, it doesn't fire.
 

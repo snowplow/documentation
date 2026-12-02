@@ -72,7 +72,7 @@
  <!-- key -->
  <g font-size="15" fill="#2b1a4f">
   <text x="500" y="356">At the merge, Signals adds sp_002's attribute values to sp_001.</text>
-  <text x="500" y="380">From the login on, every identifier, including the phone's p456, returns the whole person.</text>
+  <text x="500" y="380">From the login on, every lookup identifier, including the phone's p456, returns the whole person.</text>
  </g>
 </g>
 </svg>

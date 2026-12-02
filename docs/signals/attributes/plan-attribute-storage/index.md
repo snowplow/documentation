@@ -69,25 +69,6 @@ The aggregations that keep many values are the ones to plan for:
 * A `category_count` over a property with a few distinct values, such as a page section, stays small. Over a property with many distinct values, such as a tag or a search term, each bucket can grow to 100 values
 * An `approx_count_distinct` sketch can reach 12 KB per key once it holds many distinct values, and an attribute with a period stores one sketch per bucket. Prefer a lifetime attribute, or a short period, for properties with many distinct values
 
-## Estimate storage for an attribute group
-
-You can estimate how many keys an attribute group needs from two cases: profiles seen once, and profiles active every day. Real traffic sits between the two.
-
-This example group is keyed on `domain_userid`:
-
-| Attribute | Period | How long a one-off visitor's key stays | Keys for a daily visitor |
-| --- | --- | --- | --- |
-| `page_views_7d` | 7 days | 7 days | 15 |
-| `categories_30d` | 30 days | 30 days | 16 |
-| `articles_read_90d` | 90 days | 90 days | 14 |
-| `minutes_since_last_visit` | Lifetime, 30-day TTL | 30 days | 1 |
-
-A visitor who views one page creates four keys, one per attribute. Together they stay for 7 + 30 + 90 + 30 = 157 days. If the site gets one million new one-off visitors a day, the Profiles Store holds about 157 million keys for them once memory levels off, after about 90 days.
-
-The 90-day attribute accounts for 90 of the 157 days, more than half of the keys. Replacing it with a 30-day attribute reduces the total to 97 days, about 40% fewer keys.
-
-A visitor who returns every day keeps 46 keys: up to 15, 16, and 14 for the three windows, and one for the lifetime attribute. For active profiles, each window costs about the same whatever its length, so the number of windows matters more than how long they are.
-
 ## Reduce the storage your attribute groups use
 
 These choices have the most effect, roughly in this order.

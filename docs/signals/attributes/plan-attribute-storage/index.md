@@ -14,33 +14,17 @@ Read this page before you publish attribute groups that run on high-traffic site
 
 ## How Signals stores stream attributes
 
-Signals stores each stream attribute separately for every profile. A profile is one value of the attribute key, such as one `domain_userid` or one `snowplow_id`. Each stored piece is a Redis key, and the number of keys predicts memory better than the size of the values: for small values, the key name and Redis's own bookkeeping take more space than the value itself.
+Signals stores each stream attribute separately for every profile. A profile is one value of the attribute key, such as one `domain_userid` or one `snowplow_id`. Each stored piece is a Redis key, and memory grows with the number of keys.
 
 ![Diagram: one page view for domain_userid d123 matches three attributes. A lifetime counter stores one key. A 7-day category count stores up to 15 keys, one per 12-hour bucket. A 90-day unique list stores up to 14 keys, one per 7-day bucket. A read combines the buckets inside the window.](../../images/attribute-storage-keys.svg)
 
 How many keys an attribute uses depends on its [period](/docs/signals/attributes/attributes/index.md#set-the-period):
 
 1. A lifetime attribute, one with no period, stores one key per profile.
-2. An attribute with a period splits the window into time buckets and stores each bucket as a separate key. An event updates the bucket it falls in.
+2. An attribute with a period splits the window into about 15 time buckets and stores each bucket as a separate key. A longer window has larger buckets, not more of them.
 3. When your application reads the attribute, Signals combines the buckets that fall inside the window. The oldest bucket can start before the window, so a window can include up to one extra bucket of older events.
 
-Signals chooses the bucket size from the period. A profile that's active throughout the window keeps one key for every bucket:
-
-| Period | Bucket size | Keys for a profile active throughout the window |
-| --- | --- | --- |
-| Up to 1 hour | 5 minutes or less | Up to 13 |
-| Up to 1 day | Up to 2 hours | Up to 13 |
-| Up to 7 days | 12 hours | Up to 15 |
-| Up to 14 days | 1 day | Up to 15 |
-| Up to 30 days | 2 days | Up to 16 |
-| Up to 60 days | 5 days | Up to 13 |
-| Up to 90 days | 7 days | Up to 14 |
-| Up to 180 days | 14 days | Up to 14 |
-| Up to 365 days | 30 days | Up to 14 |
-
-Each attribute stores its data separately for each attribute key. Two attribute groups that calculate the same attributes on different attribute keys store them twice, and every event that carries both identifiers updates both copies.
-
-Signals stores identical attribute definitions once, even when they appear in several attribute groups or versions, as long as they use the same attribute key. Two definitions are identical when the aggregation, type, property, events, criteria, period, and TTL all match. The attribute name and description don't count.
+Signals stores identical attribute definitions once, even when they appear in several attribute groups or versions, as long as they use the same attribute key. The attribute name and description don't count towards this.
 
 ## Decide how long attribute data stays
 
@@ -71,11 +55,11 @@ A lifetime attribute and a windowed attribute answer different questions, and th
 | | Lifetime attribute | Attribute with a period |
 | --- | --- | --- |
 | Value | Everything since the profile was first seen, while it stays active | Only events inside the window, give or take one bucket |
-| Keys per active profile | One | Up to 16 |
+| Keys per active profile | One | About 15 |
 | How long an inactive profile's data stays | The TTL | The period plus one bucket |
 | Use it for | Totals, first and last values, time since an event | Recent behavior, trends, interests that change |
 
-A counter with a long TTL and a counter with a long window can look alike, but the lifetime counter keeps adding up for as long as the profile returns, while the windowed counter drops old events. If your decision only needs to know whether something happened recently, `time_since_last` with a lifetime TTL uses one key, where a 30-day counter uses up to 16.
+A counter with a long TTL and a counter with a long window can look alike, but the lifetime counter keeps adding up for as long as the profile returns, while the windowed counter drops old events. If your decision only needs to know whether something happened recently, `time_since_last` with a lifetime TTL uses one key, where a 30-day counter uses about 15.
 
 ### Set TTLs to match how long you act on a value
 

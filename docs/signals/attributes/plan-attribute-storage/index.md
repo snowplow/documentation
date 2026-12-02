@@ -17,7 +17,7 @@ Read this page before you publish attribute groups that run on high-traffic site
 Signals stores each stream attribute separately for every profile, meaning every value of the attribute key, such as one `domain_userid`. How much it stores depends on whether the attribute has a [period](/docs/signals/attributes/attributes/index.md#set-the-period):
 
 * A lifetime attribute, one with no period, stores one Redis key per profile
-* A windowed attribute, one with a period, splits the window into about 15 time buckets and stores each bucket as a separate key. A longer window has larger buckets, not more of them. When your application reads the attribute, Signals combines the buckets inside the window
+* A windowed attribute, one with a period, splits the window into about 15 time buckets and stores each bucket as a separate key. A longer window has larger buckets, not more of them. When your application reads the attribute, Signals combines the buckets inside the window.
 
 Attributes you [sync from warehouse tables](/docs/signals/attributes/warehouse-config/index.md) are stored like lifetime attributes, with one key per profile. Their TTL defaults to 365 days.
 
@@ -47,8 +47,8 @@ Memory grows after you publish an attribute group until the first keys start to 
 Choose a TTL based on how long your application uses the value after the profile's last event:
 
 * Attributes keyed on `domain_sessionid`: a session ends after a period of inactivity, so a TTL of a few hours is usually enough
-* Attributes for returning visitors, keyed on `domain_userid` or `snowplow_id`: match the TTL to how far back you personalize. If you only personalize for people who visited in the last 30 days, a 30-day TTL drops everyone else
-* `time_since_first` attributes: the value restarts when the key expires, so a profile that's inactive for longer than the TTL counts as new when it returns. Pick a TTL longer than the gap you need to measure
+* Attributes for returning visitors, keyed on `domain_userid` or `snowplow_id`: match the TTL to how far back you personalize. If you only personalize for people who visited in the last 30 days, a 30-day TTL drops everyone else.
+* `time_since_first` attributes: the value restarts when the key expires, so a profile that's inactive for longer than the TTL counts as new when it returns. Pick a TTL longer than the gap you need to measure.
 
 ## Compare how aggregations store values
 

@@ -93,12 +93,4 @@ Each period is a separate attribute with its own buckets. Counting the same prop
 
 Use [criteria](/docs/signals/attributes/attributes/index.md#filter-with-criteria) so that attributes only update for the events and apps your application uses. Every identifier that matches an attribute creates a profile, so bots, test apps, and other brands sharing the pipeline add keys you never read.
 
-### Plan definition changes and clean-up
-
-Signals stores identical attribute definitions once, even when they appear in several attribute groups or versions, as long as they use the same attribute key. The attribute name and description don't count towards this.
-
-Changing any part of an attribute's definition, including the attribute group's TTL, creates a new attribute in the Profiles Store. The new attribute starts empty, and the keys of the old one stay until they expire. Memory can rise for up to one key lifetime after the change.
-
-Unpublishing an attribute group version stops Signals updating its attributes. The keys expire after their lifetime, which frees the memory without further action. To remove them immediately, [delete the attribute group](/docs/signals/attributes/attribute-groups/index.md#delete-an-attribute-group).
-
 To configure the settings on this page, see [Configure attributes](/docs/signals/attributes/attributes/index.md) and [Define attribute groups](/docs/signals/attributes/attribute-groups/index.md). For the components that calculate and store attributes, see [How Signals works](/docs/signals/concepts/index.md).

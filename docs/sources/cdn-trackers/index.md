@@ -10,7 +10,7 @@ content_type: sdk
 
 You might want to track page views by bots and AI agents to understand how they consume your content. Regular [web tracking](/docs/sources/web-trackers/index.md), however, does not capture these events because many bots and agents don't execute JavaScript.
 
-Edge tracking captures events at the network edge, in the CDN that serves your website, so it includes _all_ requests. You deploy an edge tracker in your CDN.
+Edge tracking captures events at the network edge, in the CDN that serves your website, so it includes _all_ requests.
 
 Edge trackers are part of the [Agent Intelligence](/docs/events/agent-intelligence/index.md) package.
 

@@ -132,7 +132,7 @@ The package reads two subsets of events from your atomic events table:
 
 Agents that run JavaScript appear in both subsets. To avoid double counting, the package assigns each agent a single source channel. An agent is counted from `client` events once it has ever been seen client-side, because client-side tracking handles single-page applications better. Otherwise it's counted from edge tracker events, with source channel `cdn`. Once an agent is assigned to `client`, it never moves back to `cdn`.
 
-The package only includes an agent in the agent tables if the bot detection enrichment flagged it on an edge tracker event at some point. Edge tracker events only carry the user agent string, so a bot flag on one means the agent can be identified by name. Agents flagged only client-side, for example by ASN lookups or the client-side bot detection plugin, don't have a reliable identity.
+The package only includes an agent in the agent tables if the bot detection enrichment flagged it on an edge tracker event at some point. Edge tracker events only carry the user agent string, so a bot flag on an edge tracker event means the package can identify the agent by name. Agents flagged only client-side, for example by ASN lookups or the client-side bot detection plugin, don't have a reliable identity.
 
 ### Agent identity
 

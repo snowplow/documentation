@@ -3,7 +3,7 @@ title: "Snowplow dbt Utils 1.1.0"
 sidebar_label: "dbt Utils 1.1.0"
 description: "Filter session events by name or vendor and deduplicate timestamp-based events on Apache Spark."
 keywords: ["dbt Utils", "session event filter", "Spark deduplication"]
-date: "2026-11-30"
+date: "2026-12-01"
 category:
   - "Release notes"
 components:

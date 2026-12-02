@@ -10,14 +10,14 @@ content_type: concept
 
 Signals keeps the values of stream attributes in the Profiles Store, a Redis database in your Signals deployment. How much memory the Profiles Store needs depends on choices you make when you define [attribute groups](/docs/signals/attributes/attribute-groups/index.md): the attribute key, the period and TTL of each attribute, its aggregation, and which events it matches.
 
-Read this page before you publish attribute groups that run on high-traffic sites or apps, or when the Profiles Store uses more memory than you expect. It explains how Signals stores an attribute, how long the data stays, and which design choices reduce storage without changing what your application can read.
+Read this page before you publish attribute groups that run on high-traffic sites or apps, or when the Profiles Store uses more memory than you expect.
 
 ## Choose between lifetime and windowed attributes
 
-Signals stores each stream attribute separately for every profile, meaning every value of the attribute key, such as one `domain_userid`. How much it stores, and for how long, depends on whether the attribute has a [period](/docs/signals/attributes/attributes/index.md#set-the-period):
+Signals stores each stream attribute separately for every profile, meaning every value of the attribute key, such as one `domain_userid`. How much it stores depends on whether the attribute has a [period](/docs/signals/attributes/attributes/index.md#set-the-period):
 
-* A lifetime attribute, one with no period, stores one Redis key per profile and keeps it for its TTL
-* A windowed attribute, one with a period, splits the window into about 15 time buckets and stores each bucket as a separate key. A longer window has larger buckets, not more of them. It keeps its data for its period, so the period works as its TTL. When your application reads the attribute, Signals combines the buckets inside the window
+* A lifetime attribute, one with no period, stores one Redis key per profile
+* A windowed attribute, one with a period, splits the window into about 15 time buckets and stores each bucket as a separate key. A longer window has larger buckets, not more of them. When your application reads the attribute, Signals combines the buckets inside the window
 
 Attributes you [sync from warehouse tables](/docs/signals/attributes/warehouse-config/index.md) are stored like lifetime attributes, with one key per profile. Their TTL defaults to 365 days.
 
@@ -32,13 +32,13 @@ The two answer different questions, and they cost different amounts:
 | How long an inactive profile's data stays | The TTL | The period |
 | Use it for | Totals, first and last values, time since an event | Recent behavior, trends, interests that change |
 
-A counter with a long TTL and a counter with a long window can look alike, but the lifetime counter keeps adding up for as long as the profile returns, while the windowed counter drops old events. If your decision only needs to know whether something happened recently, `time_since_last` with a lifetime TTL uses one key, where a 30-day counter uses about 15.
+A counter with a long TTL and a counter with a long window can look alike, but the lifetime counter keeps adding up for as long as the profile returns, while the windowed counter drops old events. If your decision only needs to know whether something happened recently, a lifetime `time_since_last` attribute does it with one key.
 
 ## Decide how long attribute data stays
 
-Every key expires after its TTL or period passes without updates, and each update resets the timer. If a lifetime attribute doesn't set a TTL, it uses the attribute group's TTL, which defaults to 7 days for stream attribute groups. The TTL setting has no effect on windowed attributes.
+A lifetime attribute expires after its TTL passes without updates. If it doesn't set a TTL, it uses the attribute group's TTL, which defaults to 7 days for stream attribute groups. A windowed attribute expires after its period, and ignores the TTL setting. Each update resets the timer.
 
-A profile that keeps returning stays in the Profiles Store for as long as it's active. A visitor who views one page and never returns keeps one key per matching attribute for the full TTL or period. On many websites, these one-off visitors are most of the profiles, so the longest-lived attribute in a group decides most of its memory.
+A profile that keeps returning stays in the Profiles Store for as long as it's active. A visitor who views one page and never returns keeps their data for the full TTL or period. On many websites, these one-off visitors are most of the profiles, so the longest-lived attribute in a group decides most of its memory.
 
 Memory grows after you publish an attribute group until the first keys start to expire, then levels off. For a group with a 90-day window, expect memory to grow for about three months.
 
@@ -52,7 +52,7 @@ Choose a TTL based on how long your application uses the value after the profile
 
 ## Compare how aggregations store values
 
-Each [aggregation](/docs/signals/attributes/attributes/index.md#choose-an-aggregation) stores a different structure in each key. For attributes with a period, the structure repeats in every bucket, so the per-key limits apply to each bucket separately:
+Each [aggregation](/docs/signals/attributes/attributes/index.md#choose-an-aggregation) stores a different structure in each key:
 
 | Aggregation | What each key stores | Size |
 | --- | --- | --- |
@@ -65,11 +65,7 @@ Each [aggregation](/docs/signals/attributes/attributes/index.md#choose-an-aggreg
 | `unique_list` | Up to 100 values, each with when it was last seen | Grows with the number of distinct values and their length |
 | `approx_count_distinct` | A HyperLogLog sketch | A few hundred bytes for a few values, up to 12 KB for many |
 
-The aggregations that keep many values are the ones to plan for:
-
-* A `unique_list` with a 90-day period can store up to 100 values in each of its 14 buckets, for up to 1,400 values per profile. Use a shorter period, or a criteria filter, when the property has many distinct values, such as article or product IDs
-* A `category_count` over a property with a few distinct values, such as a page section, stays small. Over a property with many distinct values, such as a tag or a search term, each bucket can grow to 100 values
-* An `approx_count_distinct` sketch can reach 12 KB per key once it holds many distinct values, and an attribute with a period stores one sketch per bucket. Prefer a lifetime attribute, or a short period, for properties with many distinct values
+The aggregations that keep many values are the ones to plan for, because a windowed attribute repeats the structure in every bucket. A 90-day `unique_list` can hold up to 100 values in each of its 14 buckets, for up to 1,400 values per profile. For properties with many distinct values, such as article IDs, tags, or search terms, use a lifetime attribute, a short period, or a criteria filter.
 
 ## Reduce the storage your attribute groups use
 
@@ -83,11 +79,11 @@ With [identity resolution](/docs/signals/attributes/identity-resolution/index.md
 
 ### Use the shortest period that serves the decision
 
-A one-off visitor's data stays for the full period. A 90-day window keeps it about 13 times longer than a 7-day window. Before you add a long window, check whether it changes what your application does compared to a shorter one.
+A 90-day window keeps a one-off visitor's data about 13 times longer than a 7-day window. Before you add a long window, check whether it changes what your application does compared to a shorter one.
 
 ### Limit the windows over the same property
 
-Each period is a separate attribute with its own buckets. Counting the same property over 7, 14, 28, and 90 days stores four sets of buckets for every active profile. Two windows, such as 7 and 30 days, often support the same decisions.
+Counting the same property over 7, 14, 28, and 90 days stores four sets of buckets for every active profile. Two windows, such as 7 and 30 days, often support the same decisions.
 
 ### Filter out events and apps you don't use
 

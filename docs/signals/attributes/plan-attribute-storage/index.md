@@ -75,17 +75,9 @@ These choices have the most effect, roughly in this order.
 
 ### Calculate each attribute on one attribute key
 
-Signals stores each attribute separately for each attribute key. If you calculate the same attributes on `domain_userid` for your website, on your own user ID for your apps, and on `snowplow_id` for [identity resolution](/docs/signals/attributes/identity-resolution/index.md), each event updates every copy that matches its identifiers.
+Each attribute key stores its own copy of an attribute, and an event updates every copy whose identifier it carries. Calculating the same attributes on `domain_userid`, on your own user ID, and on `snowplow_id` stores them three times.
 
-![Diagram: one page view carries domain_userid d123 and snowplow_id sp_001. It updates two attribute groups with the same four attributes, interests_by_device keyed on domain_userid and interests_by_person keyed on snowplow_id, so the attributes are stored twice.](../../images/attribute-storage-attribute-keys.svg)
-
-In the diagram, one page view updates two attribute groups with the same four attributes:
-
-1. The event carries `domain_userid` and the `snowplow_id` that Identities assigns.
-2. The `interests_by_device` group, keyed on `domain_userid`, stores its four attributes.
-3. The `interests_by_person` group, keyed on `snowplow_id`, stores the same four attributes again.
-
-With identity resolution, your application can read attributes keyed on `snowplow_id` by `domain_userid` as a lookup identifier, so the per-device group isn't needed. Each lookup identifier value also takes one key, kept for as long as your longest-lived attribute keyed on `snowplow_id`.
+With [identity resolution](/docs/signals/attributes/identity-resolution/index.md), key the attributes on `snowplow_id` and read them by `domain_userid` as a lookup identifier, instead of keeping a separate group for each device or app.
 
 ### Use the shortest period that serves the decision
 

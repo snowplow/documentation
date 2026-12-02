@@ -15,9 +15,9 @@
  <text x="135" y="220" font-size="13" fill="#5b4a80" text-anchor="middle">matches three attributes</text>
 
  <g fill="none" stroke="#a98af0" stroke-width="2.5" marker-end="url(#arrow)">
-  <path d="M242,170 C265,170 265,75 285,75"/>
+  <path d="M242,170 C256,170 248,75 262,75 H285"/>
   <path d="M242,180 H285"/>
-  <path d="M242,190 C265,190 265,285 285,285"/>
+  <path d="M242,190 C256,190 248,285 262,285 H285"/>
  </g>
 
  <!-- row labels -->

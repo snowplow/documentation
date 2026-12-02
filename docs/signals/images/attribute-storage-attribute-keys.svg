@@ -18,8 +18,8 @@
  </g>
 
  <g fill="none" stroke="#a98af0" stroke-width="2.5" marker-end="url(#arrow)">
-  <path d="M292,130 C330,130 330,75 370,75"/>
-  <path d="M292,175 C330,175 330,215 370,215"/>
+  <path d="M292,130 C320,130 320,75 348,75 H370"/>
+  <path d="M292,175 C320,175 320,215 348,215 H370"/>
  </g>
 
  <!-- two groups with the same attributes -->

@@ -2,7 +2,7 @@
 title: "Show Signals experiment variants on your website"
 sidebar_position: 10
 sidebar_label: "Quickstart"
-description: "Add Signals experiments to a website with the Signals browser plugin: load the user's assignment, show their variant, and track the exposure."
+description: "Add Signals experiments to a website with the Signals browser plugin: load the user's assignments, show their variant, and track the exposure."
 keywords: ["signals experiments", "a/b testing", "experiment variant", "browser plugin", "getExperimentVariant", "useExperimentVariant", "react"]
 date: "2026-11-27"
 content_type: how-to
@@ -18,6 +18,8 @@ Signals experiments are in preview. The browser plugin's experiments API can cha
 :::
 
 A Signals experiment is an A/B test that a user enters when a Signals attribute condition becomes true for them, for example when their basket goes idle, or on their third visit to the pricing page. Each user who enters gets one variant, and keeps it for as long as the experiment runs.
+
+Each experiment identifies users by one attribute key: the tracker's `domain_userid`, which identifies the browser, or the `user_id` you set with [`setUserId()`](/docs/sources/web-trackers/tracking-events/index.md#setuserid), which identifies a logged-in person. This guide uses a `domain_userid` experiment. For a `user_id` experiment, see [Run experiments on logged-in users](/docs/signals/applications/experiments/usage/index.md#run-experiments-on-logged-in-users).
 
 Your website asks the Signals browser plugin which variant the current user has, and shows it. When you read the variant, the plugin tracks an exposure event, and the experiment's results count each user from their first exposure.
 
@@ -43,7 +45,7 @@ Install the [Signals browser plugin](https://www.npmjs.com/package/@snowplow/sig
 npm install @snowplow/signals-browser-plugin
 ```
 
-### Load the user's assignment
+### Load the user's assignments
 
 Add `SignalsPlugin()` to your tracker, then call `loadExperiments()` with your Signals API URL. Call it once on every page that shows an experiment, as early as you can, for example right after you create the tracker:
 
@@ -68,7 +70,7 @@ Read the variant where you show it:
 <Tabs groupId="experiments-framework" queryString>
 <TabItem value="javascript" label="JavaScript" default>
 
-`getExperimentVariant()` returns the user's variant key, or `null` when the user isn't in the experiment. Render once, then again from `onExperimentsChange()`, which runs when the assignment loads or the user enters the experiment while on the page:
+`getExperimentVariant()` returns the user's variant key, or `null` when the user isn't in the experiment. Render once, then again from `onExperimentsChange()`, which runs when the assignments load or the user enters the experiment while on the page:
 
 ```javascript
 import { getExperimentVariant, onExperimentsChange } from '@snowplow/signals-browser-plugin';
@@ -88,7 +90,7 @@ onExperimentsChange(renderHeader);
 </TabItem>
 <TabItem value="react" label="React">
 
-`useExperimentVariant()` returns the variant, and whether the plugin is still waiting for an answer. It needs React 18 or later. Create the tracker and call `loadExperiments()` outside your components, as shown in [Load the user's assignment](#load-the-users-assignment).
+`useExperimentVariant()` returns the variant, and whether the plugin is still waiting for an answer. It needs React 18 or later. Create the tracker and call `loadExperiments()` outside your components, as shown in [Load the user's assignments](#load-the-users-assignments).
 
 ```jsx
 import { useExperimentVariant } from '@snowplow/signals-browser-plugin/react';
@@ -101,18 +103,20 @@ function Header() {
 }
 ```
 
-The hook re-renders the component when the assignment loads, or when the user enters the experiment while on the page.
+The hook re-renders the component when the assignments load, or when the user enters the experiment while on the page.
 
 </TabItem>
 </Tabs>
 
-Reading the variant tracks an exposure, once per page view, so it's safe to call on every render. Read it only where the variant is shown, and in the same way for every variant, including `control`. Reading it earlier, or only for some variants, skews the results.
+Reading the variant tracks an exposure, once per page view, so it's safe to call on every render. A finished experiment's variant and a variant you [force for testing](/docs/signals/applications/experiments/usage/index.md#check-a-variant-before-users-see-it) track no exposure. Read it only where the variant is shown, and in the same way for every variant, including `control`. Reading it earlier, or only for some variants, skews the results.
 
 ### Check that it works
 
 Make the experiment's entry condition true for yourself, for example by viewing the pricing page three times, then go to the page that shows the experiment. You should see your variant.
 
 In [Snowplow Inspector](/docs/testing/snowplow-inspector/index.md), look for an `experiment_exposure` event with the experiment name and your variant.
+
+To see a variant without entering the experiment, [force it on your browser](/docs/signals/applications/experiments/usage/index.md#check-a-variant-before-users-see-it).
 
 </Steps>
 
@@ -130,6 +134,8 @@ If `getExperimentVariant()` always returns `null` and there's no message, check 
 
 * The name you pass matches the experiment's name in Signals exactly, including case
 * The experiment is running
+* For a `user_id` experiment, the user is logged in, and your app calls `setUserId()` before `loadExperiments()`
+* The user isn't already in another running experiment with the same attribute key. A user is in at most one running experiment per attribute key.
 * The entry condition became true for you while the experiment was running. A user enters when the condition changes from false to true, so if it was already true when the experiment started, you won't enter until it becomes true again.
 
 To handle the loading state, users who enter while on the page, and other details, see [Use experiment variants in your app](/docs/signals/applications/experiments/usage/index.md). Every function and option is in the [API reference](/docs/signals/applications/experiments/reference/index.md).

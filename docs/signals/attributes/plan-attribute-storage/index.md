@@ -19,6 +19,8 @@ Signals stores each stream attribute separately for every profile, meaning every
 * A lifetime attribute, one with no period, stores one Redis key per profile and keeps it for its TTL
 * A windowed attribute, one with a period, splits the window into about 15 time buckets and stores each bucket as a separate key. A longer window has larger buckets, not more of them. It keeps its data for its period, so the period works as its TTL. When your application reads the attribute, Signals combines the buckets inside the window
 
+Attributes you [sync from warehouse tables](/docs/signals/attributes/warehouse-config/index.md) are stored like lifetime attributes, with one key per profile. Their TTL defaults to 365 days.
+
 ![Diagram: one page view for domain_userid d123 matches three attributes. A lifetime counter stores one key. A 7-day category count stores up to 15 keys, one per 12-hour bucket. A 90-day unique list stores up to 14 keys, one per 7-day bucket. A read combines the buckets inside the window.](../../images/attribute-storage-keys.svg)
 
 The two answer different questions, and they cost different amounts:

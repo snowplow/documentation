@@ -218,7 +218,7 @@ The assistant can perform any action the key allows. When you create the key, gr
 
 The MCP server gives your AI assistant read and write access to the main areas of Snowplow Console. The full list of tools is visible in your MCP client after connecting.
 
-- **Data structures and schemas** — browse, inspect, and create [data structures](/docs/fundamentals/schemas/index.md), and search [Iglu Central](https://github.com/snowplow/iglu-central) for reusable public schemas.
+- **Data structures and schemas** — browse, inspect, create, and promote [data structures](/docs/fundamentals/schemas/index.md), and search [Iglu Central](https://github.com/snowplow/iglu-central) for reusable public schemas.
 - **Event specifications and tracking plans** — manage [event specifications](/docs/event-studio/tracking-plans/event-specifications/index.md) and [tracking plans](/docs/event-studio/tracking-plans/index.md), and view event volume metrics.
 - **Source applications** — manage [source applications](/docs/event-studio/source-applications/index.md) and their associated entities.
 - **Pipelines** — inspect [pipeline](/docs/pipeline/index.md) configuration, health metrics, and collector settings, including [Snowplow Micro](/docs/testing/snowplow-micro/index.md) instances.

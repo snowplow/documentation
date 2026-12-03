@@ -33,7 +33,7 @@
   <text x="222" y="132" font-size="12" fill="#ffffff">Keeps running, unchanged</text>
   <rect x="240" y="160" width="300" height="24" rx="4" fill="#f0b23e"/>
   <rect x="540" y="160" width="190" height="24" rx="4" fill="#f0b23e" fill-opacity="0.35" stroke="#f0b23e" stroke-dasharray="5 4"/>
-  <text x="252" y="176" font-size="12" fill="#3a2a00">Fast to set up</text>
+  <text x="252" y="176" font-size="12" fill="#3a2a00">No tracking changes</text>
   <text x="552" y="176" font-size="12" fill="#3a2a00">Removed as native goes live</text>
   <rect x="580" y="204" width="150" height="24" rx="4" fill="#6638b8" fill-opacity="0.45"/>
   <rect x="730" y="204" width="170" height="24" rx="4" fill="#6638b8"/>

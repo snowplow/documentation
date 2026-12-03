@@ -16,7 +16,7 @@ Use the trial to evaluate Snowplow end to end: define your data, send events fro
 
 ## Start the trial
 
-Sign up for the free trial on the [Snowplow website](https://snowplow.io/get-started/snowplow-free-trial).
+Sign up for the free trial on the [Snowplow website](https://snowplow.io/trial).
 
 After you sign up, your trial environment is provisioned automatically. You'll usually receive access instructions within moments of verifying your email address.
 

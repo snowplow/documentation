@@ -87,6 +87,8 @@ async function onLogin(user) {
 
 If you don't, the plugin notices the new `user_id` after the tracker's next event, loads again, and runs your listeners. Either way, the user keeps their `domain_userid` experiments' variants through login and logout, and loses their `user_id` experiment's variant when they log out.
 
+Signals serves assignments without an API token, so anyone who knows a `user_id` can read that user's variants. The response identifies experiments by a hash of their names, never the names themselves. If your `user_id` is guessable, such as an email address or a customer number, use an opaque ID instead.
+
 ## Check a variant before users see it
 
 To see how a variant looks without being in the experiment, force it on your own browser with `overrideExperiment()`:

@@ -17,7 +17,7 @@ import TabItem from '@theme/TabItem';
 Signals experiments are in preview. The browser plugin's experiments API can change between versions.
 :::
 
-A Signals experiment is an A/B test that a user enters when a Signals attribute condition becomes true for them, for example when their basket goes idle, or on their third visit to the pricing page. Each user who enters gets one variant, and keeps it for as long as the experiment runs.
+A Signals experiment is an A/B test that a user enters once a Signals attribute condition is true for them, for example when their basket goes idle, or on their third visit to the pricing page. Each user who enters gets one variant, and keeps it for as long as the experiment runs.
 
 Each experiment identifies users by one attribute key: the tracker's `domain_userid`, which identifies the browser, or the `user_id` you set with [`setUserId()`](/docs/sources/web-trackers/tracking-events/index.md#setuserid), which identifies a logged-in person. This guide uses a `domain_userid` experiment. For a `user_id` experiment, see [Run experiments on logged-in users](/docs/signals/applications/experiments/usage/index.md#run-experiments-on-logged-in-users).
 
@@ -29,7 +29,7 @@ This guide uses an experiment named `free_shipping_banner`, with two variants: `
 
 You'll need:
 
-* A running experiment in Signals, and its name. The name your code passes must match it exactly.
+* A running experiment, and its name. The name your code passes must match it exactly. To create one, see [Create and run an experiment](/docs/signals/applications/experiments/create/index.md).
 * The Snowplow [browser tracker](/docs/sources/web-trackers/index.md), installed from npm
 * Your Signals API URL, from the **Signals** > **Overview** page in Console
 
@@ -39,7 +39,7 @@ You'll need:
 
 ### Install the plugin
 
-Install the [Signals browser plugin](https://www.npmjs.com/package/@snowplow/signals-browser-plugin):
+Install the [Signals browser plugin](https://www.npmjs.com/package/@snowplow/signals-browser-plugin). Experiments need version 0.4.0 or later:
 
 ```bash
 npm install @snowplow/signals-browser-plugin
@@ -136,9 +136,15 @@ If `getExperimentVariant()` always returns `null` and there's no message, check 
 * The experiment is running
 * For a `user_id` experiment, the user is logged in, and your app calls `setUserId()` before `loadExperiments()`
 * The user isn't already in another running experiment with the same attribute key. A user is in at most one running experiment per attribute key.
-* The entry condition became true for you while the experiment was running. A user enters when the condition changes from false to true, so if it was already true when the experiment started, you won't enter until it becomes true again.
+* The entry condition is true for you. A user enters on the event that makes it true, or on their next page load if it's already true. Conditions that use `changed`, or attributes keyed by session, only enter users on an event.
 
-To handle the loading state, users who enter while on the page, and other details, see [Use experiment variants in your app](/docs/signals/applications/experiments/usage/index.md). Every function and option is in the [API reference](/docs/signals/applications/experiments/reference/index.md).
+The plugin has more for the cases this guide skips:
+
+* `isLoadingExperiments()`, or the hook's `loading` value, to [show a placeholder](/docs/signals/applications/experiments/usage/index.md#avoid-switching-variants-on-load) while the assignments load
+* `setUserId()`, then `loadExperiments()` again, for [logged-in users](/docs/signals/applications/experiments/usage/index.md#run-experiments-on-logged-in-users)
+* `overrideExperiment()` and `clearExperimentOverrides()` to [check a variant](/docs/signals/applications/experiments/usage/index.md#check-a-variant-before-users-see-it) on your own browser
+
+Every function and option is in the [API reference](/docs/signals/applications/experiments/reference/index.md). To see how the variants perform, [read the results](/docs/signals/applications/experiments/results/index.md).
 
 ```mdx-code-block
 import SignalsFreeTier from "@site/docs/reusable/signals-free-tier/_index.md"

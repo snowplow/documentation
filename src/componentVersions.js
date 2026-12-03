@@ -41,16 +41,16 @@ export const versions = {
 
   // Data Modelling
   // dbt
-  dbtSnowplowAttribution: '1.0.0',
+  dbtSnowplowAttribution: '1.0.1',
   dbtSnowplowUnified: '1.0.0',
   dbtSnowplowIdentities: '0.2.0',
   dbtSnowplowWeb: '1.0.1',
   dbtSnowplowMobile: '1.0.0',
   dbtSnowplowMediaPlayer: '1.1.0',
-  dbtSnowplowUtils: '1.0.1',
+  dbtSnowplowUtils: '1.1.0',
   dbtSnowplowNormalize: '1.0.0',
   dbtSnowplowFractribution: '0.3.6',
-  dbtSnowplowEcommerce: '1.0.1',
+  dbtSnowplowEcommerce: '1.1.0',
 
   // sql runner
   sqlRunner: '0.10.1',

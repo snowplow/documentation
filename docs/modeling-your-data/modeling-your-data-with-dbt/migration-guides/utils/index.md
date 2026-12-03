@@ -7,6 +7,12 @@ keywords: ["utils migration", "utils upgrade", "dbt utils version"]
 content_type: how-to
 ---
 
+### Upgrading to 1.1.0
+
+If your project overrides `base_create_snowplow_events_this_run` and a model passes the new `event_filter` argument, add `event_filter=none` as the last parameter of your dispatched macro. Calls that omit the filter still use the original signature.
+
+If your override delegates to the package implementation, forward `event_filter` to that implementation. If it builds its own SQL, apply `snowplow_utils.event_scan_filter(event_filter)` when a filter is set. On PostgreSQL and Redshift, apply the predicate after calculating the event's duplicate rank and count. The shredded entity join uses that count to match entity rows to events.
+
 ### Upgrading to 1.0.0
 
 - Version 1.10.6 of `dbt-core` now required

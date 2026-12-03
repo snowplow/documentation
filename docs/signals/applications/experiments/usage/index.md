@@ -24,7 +24,7 @@ await loadExperiments({ endpoint: '000000000000.signals.snowplowanalytics.com' }
 renderHeader();
 ```
 
-If you don't wait, `isLoadingExperiments()` tells you whether the plugin has an answer yet. While it's `true`, `getExperimentVariant()` returns `null` because the plugin doesn't know the variant yet, not because the user isn't in the experiment. Show a placeholder instead of the default:
+If you don't wait, `isLoadingExperiments()` tells you whether the assignments are still loading. While it's `true`, `getExperimentVariant()` returns `null`, even for users in the experiment. Show a placeholder instead of the default:
 
 ```javascript
 import { getExperimentVariant, isLoadingExperiments } from '@snowplow/signals-browser-plugin';
@@ -40,11 +40,11 @@ function renderHeader() {
 }
 ```
 
-To replace the placeholder once the answer arrives, run `renderHeader()` again from an [`onExperimentsChange()`](#show-the-variant-to-users-who-enter-mid-page) listener. In React, the hook's `loading` value is the same flag, and the hook re-renders for you.
+To replace the placeholder once they load, run `renderHeader()` again from an [`onExperimentsChange()`](#show-the-variant-to-users-who-enter-mid-page) listener. In React, the hook's `loading` value is the same flag, and the hook re-renders for you.
 
-`isLoadingExperiments()` is only `true` on the browser's first page with experiments, and never for longer than `timeoutMs`. On later pages, the plugin answers with the previous page's result until the load returns, so returning users get their variant, or your default, on the first render. If an experiment stopped or finished since the previous page, its variant changes when the load answers.
+`isLoadingExperiments()` is only `true` on the browser's first page with experiments, and never for longer than `timeoutMs`. On later pages, the plugin uses the previous page's assignments until the new ones load, so returning users see their variant, or your default, on the first render. If an experiment was stopped or finished since then, its variant changes when the new assignments load.
 
-The plugin keeps that result in `localStorage`, under the `sp_signals_experiments` key: the `domain_userid`, a hash of the `user_id` (never the ID itself), and the user's assignments. Include it with the tracker's own storage in your consent and privacy notices.
+The plugin keeps those assignments in `localStorage`, under the `sp_signals_experiments` key: the `domain_userid`, a hash of the `user_id` (never the ID itself), and the user's assignments. Include it with the tracker's own storage in your consent and privacy notices.
 
 ### Render React components on the server
 
@@ -54,7 +54,7 @@ The hook only works with the plugin installed from npm. A plugin loaded from the
 
 ## Show the variant to users who enter mid-page
 
-A user can enter an experiment while they're on the page, when the entry condition becomes true. To show them their variant without a reload, register a listener with `onExperimentsChange()`, and read the variant again inside it, as in the [quickstart](/docs/signals/applications/experiments/index.md#show-the-variant). Without a listener, the user sees their variant from their next page load.
+A user can enter an experiment while they're on the page, when they meet the entry criteria. To show them their variant without a reload, register a listener with `onExperimentsChange()`, and read the variant again inside it, as in the [quickstart](/docs/signals/applications/experiments/index.md#show-the-variant). Without a listener, the user sees their variant from their next page load.
 
 The listener runs when the assignments load, when the wait times out, when the user enters an experiment, and when they log in or out. `onExperimentsChange()` returns a function that removes the listener. Call it when the part of the page that shows the experiment goes away:
 
@@ -85,7 +85,7 @@ async function onLogin(user) {
 }
 ```
 
-If you don't, the plugin notices the new `user_id` after the tracker's next event, loads again, and runs your listeners. Either way, the user keeps their `domain_userid` experiments' variants through login and logout, and loses their `user_id` experiment's variant when they log out.
+If you don't, the plugin loads the assignments again after the tracker's next event, and runs your listeners. Either way, variants from `domain_userid` experiments persist through login and logout, and a `user_id` experiment's variant is lost at logout. A user can be in one `domain_userid` experiment and one `user_id` experiment at the same time.
 
 Signals serves assignments without an API token, so anyone who knows a `user_id` can read that user's variants. The response identifies experiments by a hash of their names, never the names themselves. If your `user_id` is guessable, such as an email address or a customer number, use an opaque ID instead.
 
@@ -112,7 +112,7 @@ loadExperiments({
 
 Then open a page with `?sp_experiment=free_shipping_banner:banner`. Repeat the parameter for more experiments, and use `?sp_experiment=free_shipping_banner:` to clear one. URL overrides are off by default, so a shared link can't show a variant to your visitors.
 
-An override changes nothing in Signals: your browser isn't entered, no exposure is tracked, and server-side code still sees your real assignment. Overrides last until you close the browser tab, and the plugin logs a warning while any are set. The plugin doesn't know an experiment's variants, so check the spelling: a misspelled variant comes back as is, and your app shows its default.
+An override changes nothing in Signals: your browser isn't entered, no exposure is tracked, and server-side code still sees your real assignment. Overrides last until you close the browser tab, and the plugin logs a warning while any are set. The plugin doesn't validate variant keys: a misspelled key is returned unchanged, and your app shows its default.
 
 ## Keep results accurate
 
@@ -120,17 +120,17 @@ How you track events affects who enters an experiment and how their results are 
 
 * Users are identified by the tracker's `domain_userid`, or by their `user_id` in a `user_id` experiment. Track your goal events with the same tracker and cookie domain as the one that loads experiments, and for a `user_id` experiment, after you call `setUserId()`.
 * Users tracked [anonymously](/docs/sources/web-trackers/anonymous-tracking/index.md) have no `domain_userid`, so they never enter experiments, and `getExperimentVariant()` returns `null` for them
-* A user is in at most one running experiment per attribute key. While they're in one `domain_userid` experiment, other `domain_userid` experiments return `null` for them, but they can also be in a `user_id` experiment.
 
-Reading the variant is what counts as an exposure. In React, the hook tracks the exposure while rendering, so if React discards a render, for example in a transition or while suspended, the exposure is still tracked.
+Reading the variant is what counts as an exposure. In React, the hook tracks the exposure during rendering, so a render that React discards, for example in a transition or while suspended, still counts.
 
 ### Stop or finish an experiment
 
-When you stop an experiment, `getExperimentVariant()` returns `null` for it, and your app shows its default.
+When you [stop or finish](/docs/signals/applications/experiments/create/index.md#stop-finish-or-delete-an-experiment) an experiment, your code doesn't need to change:
 
-When you finish an experiment with a variant to keep, Signals serves that variant to everyone, whether they entered the experiment or not, until you delete the experiment. `getExperimentVariant()` returns it without tracking an exposure, so you can leave the experiment code in place until you ship the variant for good. A finished `user_id` experiment serves its variant to logged-in users only.
+* For a stopped experiment, `getExperimentVariant()` returns `null`, and your app shows its default
+* For a finished experiment, it returns the variant you chose, for every user, without tracking an exposure. For a `user_id` experiment, only logged-in users get it.
 
-Both apply from the user's next page load. A page that has already loaded its assignments keeps showing the same variant.
+Both apply from the user's next page load.
 
 For every function and option, see the [API reference](/docs/signals/applications/experiments/reference/index.md).
 

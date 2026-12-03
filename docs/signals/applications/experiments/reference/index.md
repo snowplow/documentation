@@ -22,14 +22,14 @@ Call `loadExperiments()` once per page, then read variants with `getExperimentVa
 
 ### Functions
 
-| Function | Returns |
-| --- | --- |
-| `loadExperiments(options)` | A promise that resolves once the user's assignments have loaded, failed, or taken longer than `timeoutMs`. It never rejects. Assignments that arrive after `timeoutMs` still apply, and `onExperimentsChange()` listeners run. Calling it again with the same options doesn't load again, unless the previous load failed or the user's `domain_userid` or `user_id` has changed, for example after login. |
-| `getExperimentVariant(name)` | The variant key the user has in the experiment called `name`, or `null` when they aren't in it, or while `isLoadingExperiments()` is `true`. When it returns a variant, it tracks an `experiment_exposure` event, once per page view. For a finished experiment, it returns the variant the experiment serves to everyone, and tracks nothing. With an override set, it returns the forced variant, and tracks nothing. `name` must match the experiment's name in Signals exactly. |
-| `isLoadingExperiments()` | `true` on the browser's first page with experiments, until the assignments load. Never `true` for longer than `timeoutMs`. |
-| `onExperimentsChange(listener)` | A function that removes the listener. `listener` runs with no arguments when the user's assignments or `isLoadingExperiments()` change: when the assignments load, when the wait times out, when the user enters an experiment while on the page, when they log in or out, or when an override changes. |
-| `overrideExperiment(name, variant)` | Nothing. Forces `getExperimentVariant(name)` to return `variant` on this browser, even when the user isn't in the experiment, until the browser tab closes. Pass `null` as `variant` to clear the override. Tracks no exposure. See [Check a variant before users see it](/docs/signals/applications/experiments/usage/index.md#check-a-variant-before-users-see-it). |
-| `clearExperimentOverrides()` | Nothing. Clears every override set with `overrideExperiment()` or the page URL. |
+| Function | Returns | Notes |
+| --- | --- | --- |
+| `loadExperiments(options)` | A promise that resolves once the assignments load, fail, or take longer than `timeoutMs`. Never rejects. | Assignments that arrive after `timeoutMs` still apply, and listeners run. Calling it again with the same options loads again only if the previous load failed, or the user's `domain_userid` or `user_id` changed. |
+| `getExperimentVariant(name)` | The user's variant key in the experiment called `name`, or `null` when they aren't in it or the assignments are still loading | `name` must match the experiment's name in Signals exactly. Tracks an `experiment_exposure` event once per page view, except for a finished experiment's variant or an override. |
+| `isLoadingExperiments()` | `true` on the browser's first page with experiments, until the assignments load | Never `true` for longer than `timeoutMs` |
+| `onExperimentsChange(listener)` | A function that removes the listener | `listener` runs with no arguments when the assignments load, the wait times out, the user enters an experiment while on the page, the user logs in or out, or an override changes |
+| `overrideExperiment(name, variant)` | Nothing | Forces `getExperimentVariant(name)` to return `variant` on this browser until the tab closes. Pass `null` to clear it. See [Check a variant before users see it](/docs/signals/applications/experiments/usage/index.md#check-a-variant-before-users-see-it). |
+| `clearExperimentOverrides()` | Nothing | Clears every override, including those set from the page URL |
 
 ### Options for `loadExperiments()`
 

@@ -12,7 +12,7 @@ content_type: how-to
 Signals experiments are in preview. Console screens and behavior can change.
 :::
 
-You create, start, and end Signals experiments in Snowplow Console, under **Signals** > **Experiments**. An experiment has entry criteria over Signals attributes, two or more variants, and goals that decide whether a variant works. Users enter once the entry criteria are true for them, and Signals measures each goal in your warehouse from the user's first exposure.
+You create, start, and end Signals experiments in Snowplow Console, under **Signals** > **Experiments**. An experiment has entry criteria over Signals attributes, two or more variants, and goals that measure whether a variant beats the control. Users enter when they meet the entry criteria, and Signals measures each goal in your warehouse from the user's first exposure.
 
 This page creates the `free_shipping_banner` experiment that the [quickstart](/docs/signals/applications/experiments/index.md) shows on a website.
 
@@ -20,7 +20,7 @@ This page creates the `free_shipping_banner` experiment that the [quickstart](/d
 
 You'll need:
 
-* A Snowflake warehouse connection with a Signals schema. Experiments run only on Snowflake for now.
+* A Snowflake warehouse connection with a Signals schema. Experiments support only Snowflake.
 * A published [attribute group](/docs/signals/attributes/attribute-groups/index.md) with the stream attributes your entry criteria use. The group can't be unpublished while the experiment runs.
 * The events your goals count, already tracked by your website
 
@@ -32,15 +32,15 @@ You'll need:
 
 Go to **Signals** > **Experiments** and click **Create experiment**. On the **Setup and traffic** step:
 
-* **Name**: your app reads the variant by this name, so use the name your code passes, for example `free_shipping_banner`. It must be unique among draft and running experiments.
-* **Attribute key**: what gets a variant and is counted in the results. Choose **Device (domain_userid)** for every browser, logged in or not, or **Logged-in user (user_id)** to count each person once across devices. A `user_id` experiment only includes [logged-in users](/docs/signals/applications/experiments/usage/index.md#run-experiments-on-logged-in-users).
+* **Name**: your app reads the variant by this name, so it must match what your code passes, for example `free_shipping_banner`. It must be unique among draft and running experiments.
+* **Attribute key**: the identifier that gets a variant and is counted in the results. Choose **Device (domain_userid)** to include every browser, logged in or not, or **Logged-in user (user_id)** to count each person once across devices. A `user_id` experiment only includes [logged-in users](/docs/signals/applications/experiments/usage/index.md#run-experiments-on-logged-in-users).
 * **Traffic allocation**: the share of users the experiment can draw from. A user is in at most one running experiment per attribute key, so the slider only goes up to the traffic that other running experiments with the same attribute key leave free.
 
 ### Set the entry criteria and variants
 
 On the **Entry and variants** step, add the conditions a user must meet to enter, for example `cart_idle_minutes >= 5`. The criteria can only use stream attributes from published attribute groups.
 
-Then add the variants, between two and ten. The first variant is the control. Keys use letters, numbers, and underscores, and your app compares against them, so for this example use `control` and `banner`. Weights are whole numbers that add up to 100.
+Then add between two and ten variants. The first variant is the control. Your app compares against each variant's key, which can contain letters, numbers, and underscores. For this example, use `control` and `banner`. Weights are whole numbers that add up to 100.
 
 ### Add goals
 
@@ -52,11 +52,11 @@ On the **Goals** step, add a primary goal, which decides the result, and up to f
 
 To count only events soon after exposure, select **Only count events within**, and set a number of days or hours.
 
-As you edit a goal, Console counts the events that matched it in the last hour, and from how many users. If a goal matches nothing, or matches a lot of events per user, check the event and criteria: a goal is usually one specific action, such as a purchase.
+As you edit a goal, Console shows how many events matched it in the last hour, and how many users sent them. If a goal matches nothing, or many events per user, check the event and criteria: a goal is usually one specific action, such as a purchase.
 
 ### Review and start
 
-On the **Review** step, check the summary, then click **Start experiment**. Starting takes the experiment's traffic allocation. To start later, click **Save as draft** instead.
+On the **Review** step, check the summary, then click **Start experiment**. Starting reserves the experiment's traffic allocation, so other experiments with the same attribute key can't use it. To start later, click **Save as draft** instead.
 
 The **Use it in your app** card shows the code that reads the variant with the [browser plugin](/docs/signals/applications/experiments/index.md).
 
@@ -71,7 +71,7 @@ Open the experiment. **Users entered** on the **Results** tab updates live, by v
 Once an experiment is running, you can add goals with **Add goal**, but you can't edit it or its goals. To end it, open the experiment and choose an action:
 
 * **Stop experiment** aborts it. From their next page load, every user gets your app's default, and no new users enter. A stopped experiment can't be restarted.
-* **Finish experiment** keeps one variant. Pick the variant every user gets from now on, whether they entered or not. Signals serves it until you delete the experiment, and tracks no exposures for it, so you can ship the variant in your app before you remove the experiment code. Finishing doesn't wait for a winner: the choice is yours.
+* **Finish experiment** keeps one variant. Pick the variant every user gets from now on, whether they entered or not. Signals serves it until you delete the experiment, and tracks no exposures for it, so you can leave the experiment code in place until you ship the variant. Finishing doesn't require a winner.
 * **Delete** removes a draft, stopped, or finished experiment and its results. Deleting a finished experiment stops serving its variant.
 
 Stopping and finishing both end measurement and free the experiment's traffic. Both ask you to type the experiment name to confirm.

@@ -39,11 +39,11 @@ The primary goal decides the experiment. For each variant, the table shows:
 * **Change** and **Likely range**: the change against the control, and the range that holds the true change with 95% probability. Use the **Relative** and **Absolute** toggle to switch between a percentage and the raw difference.
 * **Chance better**: the probability that the variant beats the control
 
-Console calls a winner when a variant's chance of beating the control reaches 95%, once the experiment has run for at least 7 days.
+Console calls a winner when a variant's chance of beating the control reaches 95%, once the experiment has run for at least seven days.
 
 A variant without a comparison shows why:
 
-* Not enough data: a variant is compared once both it and the control have a total above zero, and one of them reaches the minimum. The progress bar shows how close it is.
+* Not enough data: a variant is compared once both it and the control have a total above zero, and one of them reaches the minimum total that Console shows. The progress bar shows how close it is.
 * No variation: every user in the control or the variant has the same value, for example all converted. This usually means the goal matches every user, or none.
 
 ### Check the other goals

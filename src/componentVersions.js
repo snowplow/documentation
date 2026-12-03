@@ -46,7 +46,7 @@ export const versions = {
   dbtSnowplowIdentities: '0.2.0',
   dbtSnowplowWeb: '1.0.1',
   dbtSnowplowMobile: '1.0.0',
-  dbtSnowplowMediaPlayer: '1.0.2',
+  dbtSnowplowMediaPlayer: '1.1.0',
   dbtSnowplowUtils: '1.1.0',
   dbtSnowplowNormalize: '1.0.0',
   dbtSnowplowFractribution: '0.3.6',

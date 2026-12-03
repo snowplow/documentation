@@ -125,11 +125,13 @@ const sidebars = {
       sub('Web', [
         pick('sources/web-trackers'),
         pick('sources/google-tag-manager'),
-        pick('sources/cdn-trackers'),
         pick('sources/google-amp-tracker'),
         pick('sources/pixel-tracker'),
         pick('sources/webview-tracker'),
         pick('get-started/tracking/cookies-and-ad-blockers'),
+      ]),
+      sub('Edge', [
+        pick('sources/cdn-trackers', { hoist: true, indexLabel: 'Edge trackers overview' }),
       ]),
       sub('Mobile, TV, and games', [
         pick('sources/mobile-trackers'),

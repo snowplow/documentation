@@ -2,7 +2,7 @@
 title: "Measure AI traffic with Agent Intelligence"
 sidebar_position: 3.06
 sidebar_label: "Agent traffic"
-description: "Measure how AI agents consume your content and how many users their platforms refer back, using CDN trackers, agent classification, and the Agent Analytics dbt package."
+description: "Measure how AI agents consume your content and how many users their platforms refer back, using edge trackers, agent classification, and the Agent Analytics dbt package."
 keywords: ["agent intelligence", "AI agent traffic", "AI crawler analytics", "agent analytics", "answer engine optimization", "AEO"]
 date: "2026-09-29"
 content_type: concept
@@ -28,11 +28,11 @@ Agent traffic analysis is the opposite of [filtering bot events](/docs/events/fi
 
 The Agent Intelligence package consists of three components. Each one covers a different stage of the pipeline.
 
-### CDN trackers
+### Edge trackers
 
-[CDN trackers](/docs/sources/cdn-trackers/index.md) track requests at the CDN level, so they capture every request to your site, including requests from agents that don't run JavaScript. Snowplow processes each request as a page view [event](/docs/fundamentals/events/index.md).
+[Edge trackers](/docs/sources/cdn-trackers/index.md) run in your CDN and track requests at the edge, so they capture every request to your site, including requests from agents that don't run JavaScript. Snowplow processes each request as a page view [event](/docs/fundamentals/events/index.md).
 
-Snowplow supports [Cloudflare](/docs/sources/cdn-trackers/cloudflare/index.md), [CloudFront](/docs/sources/cdn-trackers/cloudfront/index.md), and [Fastly](/docs/sources/cdn-trackers/fastly/index.md).
+Snowplow supports edge trackers for these CDNs: [Cloudflare](/docs/sources/cdn-trackers/cloudflare/index.md), [CloudFront](/docs/sources/cdn-trackers/cloudfront/index.md), and [Fastly](/docs/sources/cdn-trackers/fastly/index.md).
 
 ### Agent classification enrichment
 
@@ -46,11 +46,11 @@ The [Agent Analytics dbt package](/docs/modeling-your-data/modeling-your-data-wi
 
 ## How the components fit together
 
-CDN trackers and the [JavaScript tracker](/docs/sources/web-trackers/index.md) send events through the same pipeline. Enrichments identify and classify the agents, and the dbt package combines both event sources into derived tables in your warehouse.
+Edge trackers and the [JavaScript tracker](/docs/sources/web-trackers/index.md) send events through the same pipeline. Enrichments identify and classify the agents, and the dbt package combines both event sources into derived tables in your warehouse.
 
 ```mermaid
 flowchart LR
-  agent(Agents) --> cdn(CDN tracker)
+  agent(Agents) --> cdn(Edge tracker)
   user(Users) --> cdn
   user --> js(JavaScript tracker)
   cdn --> enrich
@@ -63,7 +63,7 @@ flowchart LR
   warehouse --> dbt(Agent Analytics dbt package)
 ```
 
-The CDN tracker captures requests from both agents and users. The JavaScript tracker captures user page views, as well as page views from agents that run JavaScript. In the pipeline:
+The edge tracker captures requests from both agents and users. The JavaScript tracker captures user page views, as well as page views from agents that run JavaScript. In the pipeline:
 
 * The [bot detection enrichment](/docs/pipeline/enrichments/available-enrichments/bot-detection-enrichment/index.md) separates agent requests from human page views
 * The YAUAA enrichment identifies each agent by name
@@ -77,6 +77,6 @@ The dbt package then counts agent requests per page, deduplicating agents that a
 To start measuring agent traffic:
 
 1. Request the Agent Intelligence package [in Console](https://console.snowplowanalytics.com/all-products)
-2. Deploy a CDN tracker for [Cloudflare](/docs/sources/cdn-trackers/cloudflare/index.md), [CloudFront](/docs/sources/cdn-trackers/cloudfront/index.md), or [Fastly](/docs/sources/cdn-trackers/fastly/index.md)
+2. Deploy an edge tracker for [Cloudflare](/docs/sources/cdn-trackers/cloudflare/index.md), [CloudFront](/docs/sources/cdn-trackers/cloudfront/index.md), or [Fastly](/docs/sources/cdn-trackers/fastly/index.md)
 3. Enable the enrichments listed in the Agent Analytics [requirements](/docs/modeling-your-data/modeling-your-data-with-dbt/dbt-quickstart/agent-analytics/index.md#requirements), including the agent classification enrichment
 4. Follow the Agent Analytics [Quick Start](/docs/modeling-your-data/modeling-your-data-with-dbt/dbt-quickstart/agent-analytics/index.md) to install and run the dbt package

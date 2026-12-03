@@ -47,7 +47,7 @@ For other clients, such as Claude.ai, see [Configure the MCP server](/docs/ai/sn
   />
   <Card
     title="Existing analytics"
-    description="Send the events you already track with Segment, RudderStack, GA4, Amplitude, Adobe, or PostHog to Snowplow, so Signals can use them without retagging."
+    description="Send the events you already track with Segment, RudderStack, GA4, Amplitude, Adobe, or PostHog to Snowplow without retagging, so they load into your warehouse or lake and Signals can use them."
     href="https://github.com/snowplow/skills/tree/main/plugins/snowplow/skills/existing-analytics"
   />
 </CardGrid>
@@ -69,6 +69,18 @@ For other clients, such as Claude.ai, see [Configure the MCP server](/docs/ai/sn
     title="Troubleshooting"
     description="Diagnose failed events and enrichment issues, and get pointed toward a fix."
     href="https://github.com/snowplow/skills/tree/main/plugins/snowplow/skills/troubleshooting"
+  />
+</CardGrid>
+
+## Run end-to-end workflows
+
+The Snowplow Workflows skills extend these skills with multi-step workflows that run in your repository. They use the Snowplow MCP server for Console access, so install them alongside the `snowplow/skills` plugin.
+
+<CardGrid cols={2}>
+  <Card
+    title="Snowplow Workflows skills"
+    description="Design and implement tracking end to end, validate it with Snowplow Micro, debug and recover failed events, and query Snowplow data."
+    href="/docs/ai/skills/workflow-skills/"
   />
 </CardGrid>
 

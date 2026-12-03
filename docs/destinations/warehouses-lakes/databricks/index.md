@@ -99,7 +99,7 @@ You can add a Databricks destination through the Snowplow Console.
 
 (For self-hosted customers, please refer to the [Loader API reference](/docs/api-reference/loaders-storage-targets/snowplow-rdb-loader/index.md) instead.)
 
-<SetupInstructions destinationName="Databricks" connectionType="Databricks" />
+<SetupInstructions destinationName="Databricks" />
 
 </TabItem>
 <TabItem value="lake-loader-delta" label="Via Delta Lake (Azure, GCP)">
@@ -118,7 +118,7 @@ Follow the instructions for [Iceberg](/docs/destinations/warehouses-lakes/iceber
 
 (For self-hosted customers, please refer to the [Loader API reference](/docs/api-reference/loaders-storage-targets/databricks-streaming-loader/index.md) instead.)
 
-<SetupInstructions destinationName="Databricks" connectionType="Databricks Streaming" />
+<SetupInstructions destinationName="Databricks (Streaming loader)" />
 
 Once the loader is up and running, click on the “...” button in the **Loaders** table and select **Databricks setup instructions**. Follow the outlined steps to create a Lakeflow pipeline within Databricks.
 

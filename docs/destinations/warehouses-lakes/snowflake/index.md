@@ -71,7 +71,7 @@ See [Iceberg](/docs/destinations/warehouses-lakes/iceberg/index.md?catalog=rest-
 
 You can add a Snowflake destination through the Snowplow Console. (For self-hosted customers, please refer to the [Loader API reference](/docs/api-reference/loaders-storage-targets/snowflake-streaming-loader/index.md) instead.)
 
-<SetupInstructions destinationName="Snowflake" connectionType="Snowflake" />
+<SetupInstructions destinationName="Snowflake" />
 
 </TabItem>
 <TabItem value="lake-loader-iceberg" label="Via Iceberg">

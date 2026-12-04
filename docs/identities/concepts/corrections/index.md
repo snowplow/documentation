@@ -10,6 +10,8 @@ content_type: concept
 
 A correction is a graph consistency change that Identities applies in the background in case the real-time processing missed it. Corrections are how Identities manages the quality of the identity graph. Under normal operation, every [merge](/docs/identities/concepts/merges/index.md) happens as Identities processes the event. Two situations can leave a merge behind. One is extreme concurrency, when a user's events reach more than one instance of Identities at the same moment. The other is post-incident recovery, after the graph database was unavailable or slow. A late-merge correction applies the missed merge later and announces the repair to your warehouse in a correction event, so the graph is eventually consistent.
 
+<AppliesTo feature="identities-corrections" />
+
 :::note[No action needed]
 Identities applies corrections automatically, and it emits a merge event for every merge a correction makes, so there is nothing to change in your models. To find out which merges were late, query the correction events instead.
 :::

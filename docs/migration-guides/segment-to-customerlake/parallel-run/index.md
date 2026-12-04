@@ -304,7 +304,7 @@ A session needs at least one page view, screen view, or page ping event. Events 
 
 ### Build an audience in CustomerLake and activate it
 
-This step takes one audience from definition to activation, using [Braze](https://www.braze.com) as the example destination. It follows the blueprint [Running Databricks CustomerLake on Snowplow data](https://snowplow.io/resources/blueprint-running-databricks-customerlake-on-snowplow-data), which has screenshots of each CustomerLake screen. The screenshots here also come from the blueprint's example, so the entity, attribute, and audience names differ from the ones you'll create.
+This step takes one audience from definition to activation, using [Braze](https://www.braze.com) as the example destination. It follows the blueprint [Running Databricks CustomerLake on Snowplow data](https://snowplow.io/resources/blueprint-running-databricks-customerlake-on-snowplow-data), which has screenshots of each CustomerLake screen. The screenshots here come from a demo workspace, so the entity, attribute, and audience names differ from the ones you'll create.
 
 The example audience is lapsed engaged users: known users who had at least three engaged sessions and haven't visited for 30 days. You'll send it to Braze for a win-back campaign. It uses sessions and engagement only, which the parallel run already collects. You don't need custom event properties for it.
 
@@ -320,7 +320,7 @@ The example audience is lapsed engaged users: known users who had at least three
 
     ![Databricks CustomerLake, a Users entity with its related tables shown as a diagram and the columns of the users table listed beside it](images/customerlake-entity-tables.png)
 
-    *A customer entity in CustomerLake, with its related tables. Example from the blueprint.*
+    *A customer entity in CustomerLake, with its related tables.*
 
 3. Define attributes. Attributes are what audiences filter on. You can describe an attribute in natural language or write it in SQL. Define these on the sessions table:
 
@@ -330,9 +330,9 @@ The example audience is lapsed engaged users: known users who had at least three
     | Last seen | Most recent `end_tstamp` |
     | Days since last visit | `datediff(current_date, end_tstamp)` on the most recent session |
 
-    ![Databricks CustomerLake, a new attribute created from a natural language prompt, with the generated SQL, a description, and the distribution of values](images/customerlake-attribute.png)
+    ![Databricks CustomerLake, a new attribute created from a natural language prompt, with the Genie assistant's explanation, a name and description, and the distribution of values](images/customerlake-attribute.png)
 
-    *An attribute created from a plain-language prompt, with the SQL that CustomerLake generated and the spread of values.*
+    *An attribute created from a plain-language prompt, with CustomerLake's explanation of what it built and the spread of values.*
 
 4. Build the audience:
     1. Create an audience on the customer entity.
@@ -349,9 +349,13 @@ The example audience is lapsed engaged users: known users who had at least three
     2. Configure the sync: choose **User properties** or **Cohort memberships**, and map the customer entity's user ID to the identifier Braze uses for the same user.
     3. Run the sync, manually or on a schedule. Match the schedule to how often your dbt models refresh. An audience is only as fresh as the tables behind it.
 
-    ![Databricks CustomerLake, the Create connector page listing destinations, with Braze among them](images/customerlake-connector-braze.png)
+    ![Databricks CustomerLake, the New connector page listing destinations, with Braze among them](images/customerlake-connector-braze.png)
 
     *Braze in the list of destinations you can sync an audience to.*
+
+    ![Databricks CustomerLake, a completed sync run showing the sync flow from an audience to a destination, all steps completed, and every record synced successfully](images/customerlake-sync-success.png)
+
+    *A completed sync run. This example syncs to Google Ads; check the same summary for your Braze sync.*
 
 The audience arrives in Braze for segmentation. Message content and campaign timing stay in Braze.
 

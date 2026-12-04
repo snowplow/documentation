@@ -1,11 +1,11 @@
 ---
 title: "Define services"
-sidebar_label: "Services"
-sidebar_position: 10
+sidebar_label: "Define services"
+sidebar_position: 30
 description: "Services group multiple versioned attribute groups into stable consumption interfaces for applications. Create and manage services to control which attribute versions your applications use."
 keywords: ["services", "attribute group versioning", "stable interfaces", "python sdk services", "service configuration"]
+date: "2026-12-04"
 content_type: how-to
-pagination_prev: signals/publish/index
 ---
 
 ```mdx-code-block
@@ -17,7 +17,7 @@ import TabItem from '@theme/TabItem';
 
 The Node.js SDK reads services but can't create them. Use Console or the Python SDK to define services.
 
-A service can include both stream attribute groups and [warehouse attribute groups](/docs/signals/attributes/warehouse-config/index.md). If they use the same attribute key, one request to the service returns the real-time and warehouse attributes for that user together.
+All attribute groups in a service must use the same attribute key. A service can include both stream attribute groups and [warehouse attribute groups](/docs/signals/attributes/warehouse-config/index.md) with that key, and one request to the service returns the real-time and warehouse attributes for that user together.
 
 <Tabs groupId="signals-impl" queryString>
 <TabItem value="console" label="Console" default>
@@ -100,7 +100,7 @@ Specify the version of each attribute group in the `attribute_groups` list using
 Each service has an access mode that decides who can read its attributes:
 
 * `authenticated`: reading the service requires a Snowplow API token, so only your own backend can read it. This is the default.
-* `public`: websites and apps can also read the service directly, without a token, for one identifier at a time. See [Read attributes from websites and apps](/docs/signals/applications/public-services/index.md).
+* `public`: websites and apps can also read the service directly, without a token, for one identifier at a time. See [Retrieve attributes from websites and apps](/docs/signals/applications/public-services/index.md).
 
 Use a public service when you want to personalize a page or screen with the current user's attributes, without building a backend to hold the API token and proxy the request.
 
@@ -149,7 +149,7 @@ Changes to the access mode take effect within a few seconds of publishing the se
 <Tabs groupId="signals-impl" queryString>
 <TabItem value="console" label="Console" default>
 
-Services are automatically published as soon as they're created. They're a wrapper for consuming calculated attributes, and don't cause any additional processing themselves.
+Console publishes services as soon as you create them. They're a wrapper for consuming calculated attributes, and don't cause any additional processing themselves.
 
 To edit a service definition, go to the service details page and click the **Edit** button.
 
@@ -160,7 +160,7 @@ To delete a service, go to the service details page and click the `⋮` button, 
 </TabItem>
 <TabItem value="sdk" label="Python SDK">
 
-Use `publish()` to register services with Signals.
+Services you define with the Python SDK aren't published until you call `publish()`.
 
 ```python
 import os
@@ -173,7 +173,7 @@ sp_signals = Signals(
     org_id=os.environ["SNOWPLOW_ORG_ID"],
 )
 
-# my_service and my_other_service: services defined as in Create a service
+# my_service and my_other_service: Service objects defined earlier on this page
 sp_signals.publish([
     my_service,
     my_other_service,

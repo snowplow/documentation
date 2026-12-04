@@ -1,9 +1,10 @@
 ---
 title: "Define attributes in Signals"
 sidebar_position: 20
-sidebar_label: "Define attributes"
+sidebar_label: "Attributes overview"
 description: "Define attributes within attribute groups to calculate behavioral data from real-time streams or your warehouse, then test and publish the configuration to Signals."
 keywords: ["attributes", "attribute groups", "attribute keys", "warehouse configuration", "configuration workflow", "publish"]
+date: "2026-12-04"
 content_type: landing
 pagination_prev: signals/attributes/warehouse-config/index
 ---

@@ -37,8 +37,8 @@ This table lists all available arguments for a Python SDK `Attribute`.
   <Param name="criteria" type="Criteria">
     Filters to apply to events. See [Criteria operators](#criteria-operators).
   </Param>
-  <Param name="property" type="AtomicProperty | EventProperty | EntityProperty | CalculatedProperty">
-    The property to use in the aggregation, or a [calculated property](#calculated-property-operations) combining several.
+  <Param name="property" type="Property">
+    The property to use in the aggregation: an `AtomicProperty`, `EventProperty`, `EntityProperty`, or a `CalculatedProperty` that [combines several](#calculated-property-operations).
   </Param>
   <Param name="period" type="timedelta">
     The time window over which to calculate the aggregation, or `Lifetime` to aggregate over all available data.
@@ -46,8 +46,8 @@ This table lists all available arguments for a Python SDK `Attribute`.
   <Param name="ttl" type="timedelta">
     Time-to-live for lifetime attributes (no `period`). Falls back to the attribute group TTL if not set. Cannot be used together with `period`.
   </Param>
-  <Param name="time_unit" type="string" since="0.4.8">
-    The unit for `time_since_last`/`time_since_first` results. One of: `s`, `min`, `h`, `d`. Required for `time_since_last`/`time_since_first`.
+  <Param name="time_unit" type="string">
+    The unit for `time_since_last`/`time_since_first` results. One of: `s`, `min`, `h`, `d`. Required for `time_since_last`/`time_since_first`. Needs `snowplow-signals` 0.4.8 or later.
   </Param>
   <Param name="default_value">
     Default value if aggregation returns no results.

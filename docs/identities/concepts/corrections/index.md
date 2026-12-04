@@ -84,6 +84,6 @@ Six fields set a correction event apart from a merge event:
 * `refused_snowplow_ids` lists the Snowplow IDs that the merge rules refused, when there are any
 * `applied_at` is when the correction changed the graph, and the event's `true_tstamp` and `derived_tstamp` carry the same value
 
-The merge event for the same merge carries the `correction_id` as its `triggering_event_id`, where a merge event for a real-time merge carries the `event_id` of the event that caused the merge.
+In the `merged` array of a merge event, the entry for a merge that a correction made carries the `correction_id` as its `triggering_event_id`, where an entry for a real-time merge carries the `event_id` of the event that caused it.
 
 The Identities [dbt package](/docs/identities/data-models/index.md) handles late merges through the respective merge events. See [Merges](/docs/identities/concepts/merges/index.md) for how a real-time merge works, and [Identity resolution process](/docs/identities/concepts/index.md#identity-resolution-process) for how Identities resolves each event.

@@ -16,7 +16,7 @@ The Python SDK arguments on this page map to the fields in the Console attribute
 
 ### All attribute options
 
-This table lists all available arguments for a Python SDK `Attribute`. The same options are available in the Console attribute configuration interface.
+This table lists all available arguments for a Python SDK `Attribute`.
 
 <ParamTable>
   <Param name="name" type="string" required>
@@ -26,7 +26,7 @@ This table lists all available arguments for a Python SDK `Attribute`. The same 
     The description of the attribute.
   </Param>
   <Param name="events" type="list of Event">
-    List of Snowplow `Event`s to calculate the attribute from. Pass an empty list or omit to match all event types. See [Event arguments](#event-arguments).
+    List of Snowplow `Event`s to calculate the attribute from. Pass an empty list or omit to match all event types (`snowplow-signals` 0.4.8 or later). See [Event arguments](#event-arguments).
   </Param>
   <Param name="aggregation" type="string" required>
     The calculation to perform. One of: `counter`, `sum`, `min`, `max`, `mean`, `first`, `last`, `most_frequent`, `least_frequent`, `approx_count_distinct`, `category_count`, `unique_list`, `time_since_last`, `time_since_first`. See [Aggregations](#aggregations).
@@ -46,7 +46,7 @@ This table lists all available arguments for a Python SDK `Attribute`. The same 
   <Param name="ttl" type="timedelta">
     Time-to-live for lifetime attributes (no `period`). Falls back to the attribute group TTL if not set. Cannot be used together with `period`.
   </Param>
-  <Param name="time_unit" type="string">
+  <Param name="time_unit" type="string" since="0.4.8">
     The unit for `time_since_last`/`time_since_first` results. One of: `s`, `min`, `h`, `d`. Required for `time_since_last`/`time_since_first`.
   </Param>
   <Param name="default_value">
@@ -225,3 +225,11 @@ faq_page_views = Attribute(
 ```
 
 The `counter` aggregation doesn't use a `property`, and `ttl` isn't set because the attribute has a `period`. For more configurations, including calculated properties and date parts, see [Attribute configuration examples](/docs/signals/attributes/attributes/examples/index.md).
+
+## Version applicability
+
+Console supports every option on this page. With the Python SDK, these options need `snowplow-signals` version 0.4.8 or later:
+
+* `time_unit`, for the `time_since_last` and `time_since_first` aggregations
+* `date_part` on a property
+* An empty or omitted `events` list, to match all event types

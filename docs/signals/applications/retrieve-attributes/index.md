@@ -453,18 +453,21 @@ The response contains every attribute in the service by name, with `null` where 
 
 ## Troubleshooting
 
-Each method reports failures with a status code and a message. When you call the API directly, error responses have a JSON body with an `error` message.
+Each method reports failures with a status code and the API's error message. When you call the API directly, error responses have a JSON body with an `error` field. In the messages, values in angle brackets stand for your request's values.
 
-| Status | Meaning | Fix |
+| Status | Error message | Fix |
 | --- | --- | --- |
-| `400` | The request named more than one attribute key, or more than 100 identifiers or attributes | Send one attribute key per request, and split large requests |
-| `400` | The attribute key doesn't match the service or attribute group. For attributes keyed on `snowplow_id`, the key isn't one of its lookup identifiers | Read with the key the attribute groups are calculated on. The error message lists the lookup identifiers you can use |
-| `400` | A public read had more than one identifier, or the identifier isn't a UUID | Send one UUID identifier. Read non-UUID identifiers such as `user_id` from your backend |
-| `401` | A backend read had a missing or expired token | Check your [connection credentials](/docs/signals/connection/index.md). Tokens are valid for 24 hours |
-| `404` | A public read named a service that doesn't exist, isn't published, or doesn't have the `public` access mode | Check the service name, publish it, and set its access mode to `public` |
-| `0` | No request was sent, for example because Signals isn't configured in the tracker, or no response arrived before the timeout. Only returned by the browser plugin and the mobile trackers | Check the tracker's Signals configuration, or increase `timeoutMs` |
+| `400` | `only one attribute key is allowed, got <n>` | Send one attribute key per request |
+| `400` | `attribute key '<key>' has <n> identifiers, max is 100` | Split the request into batches of at most 100 identifiers |
+| `400` | `attributes count <n> exceeds maximum of 100` | Split the request, or group the attributes into a service |
+| `400` | `attribute key '<key>' can't be used to read '<name>': attributes keyed on snowplow_id can only be read by snowplow_id or its lookup identifiers (<identifiers>)` | Read with `snowplow_id` or one of the lookup identifiers the message lists |
+| `400` | `exactly one identifier is required as a query parameter, e.g. ?domain_userid=<uuid>` | Send exactly one identifier in a public read |
+| `400` | `only UUIDs allowed as attribute key values. Failed for key: <key>` | Send a UUID identifier. Read non-UUID identifiers such as `user_id` from your backend |
+| `401` | `Invalid or expired JWT` | Check your [connection credentials](/docs/signals/connection/index.md). Tokens are valid for 24 hours |
+| `404` | `service not found` | Check the service name and publish the service. For a public read, also set its access mode to `public` |
+| `0` | None: no request was sent, or no response arrived before the timeout. Only the browser plugin and the mobile trackers return it | Check the tracker's Signals configuration, or increase `timeoutMs` |
 
-If every attribute is `null`, check that your events carry the identifier, for example with the [Snowplow Inspector](/docs/testing/snowplow-inspector/signals-integration/index.md), and that the attribute group is published.
+If every attribute is `null`, check that you read with the attribute key the attribute groups are calculated on, that your events carry the identifier, for example with the [Snowplow Inspector](/docs/testing/snowplow-inspector/signals-integration/index.md), and that the attribute group is published.
 
 To use retrieved attributes in a demo app, follow [Build a personalized travel agent](/tutorials/signals-personalize-travel/intro) or [Score prospects in real time](/tutorials/signals-ml-prospect-scoring/intro).
 

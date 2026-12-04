@@ -4,7 +4,7 @@ sidebar_label: "Define services"
 sidebar_position: 30
 description: "Services group multiple versioned attribute groups into stable consumption interfaces for applications. Create and manage services to control which attribute versions your applications use."
 keywords: ["services", "attribute group versioning", "stable interfaces", "python sdk services", "service configuration"]
-date: "2026-12-04"
+date: "2026-06-23"
 content_type: how-to
 ---
 
@@ -133,7 +133,7 @@ sp_signals = Signals(
     org_id=os.environ["SNOWPLOW_ORG_ID"],
 )
 
-# my_service and my_other_service: Service objects defined earlier on this page
+# my_service and my_other_service: snowplow_signals Service objects
 sp_signals.publish([
     my_service,
     my_other_service,

@@ -162,33 +162,7 @@ person_attribute_group = StreamAttributeGroup(
 
 ## Retrieve attributes by a lookup identifier
 
-Read attributes keyed on `snowplow_id` the same way as any other attributes, using a [service or an attribute group](/docs/signals/applications/retrieve-attributes/index.md). Set `attribute_key` to the lookup identifier's name, such as `domain_userid`, and `identifier` to its value:
-
-<Tabs groupId="signals-retrieve" queryString>
-<TabItem value="python" label="Python" default>
-
-```python
-# sp_signals: the client from Connect to Signals
-attributes = sp_signals.get_service_attributes(
-    name="my_service",
-    attribute_key="domain_userid",
-    identifier="218e8926-3858-431d-b2ed-66da03a1cbe5",
-)
-```
-
-</TabItem>
-<TabItem value="nodejs" label="Node.js">
-
-```typescript
-const attributes = await signals.getServiceAttributes({
-  name: "my_service",
-  attribute_key: "domain_userid",
-  identifier: "218e8926-3858-431d-b2ed-66da03a1cbe5",
-});
-```
-
-</TabItem>
-</Tabs>
+Read attributes keyed on `snowplow_id` the same way as any other attributes, with the attribute key set to a lookup identifier's name, such as `domain_userid`, and the identifier set to its value. See [Read by a lookup identifier](/docs/signals/applications/retrieve-attributes/index.md#read-by-a-lookup-identifier) for the code.
 
 A read returns the attributes of the person the identifier was most recently seen with. If Signals hasn't seen the identifier on an event yet, or its link has [expired](#decide-which-identifiers-to-use), each attribute is `null`. Reading by any attribute key other than `snowplow_id` or one of its lookup identifiers returns an HTTP 400 error that lists the ones you can use.
 
@@ -201,7 +175,7 @@ After a [merge](#cross-device), an identifier keeps returning the Snowplow ID th
 :::warning[Only read by identifiers you've verified]
 Signals links an identifier to a person based on the identifiers that arrive on your events, and doesn't check who sent them. If someone sends events from their own browser that carry another user's identifier, such as that user's email address, Identities can link their browser's `domain_userid` to the other user's Snowplow ID. A read by that `domain_userid` then returns the other user's attributes.
 
-Before your backend shows a person's attributes to the user, or acts on them in a reply, check that the identifier belongs to that user, for example a `user_id` from an authenticated session. Treat reads by an anonymous ID as unverified. A [public service](/docs/signals/applications/public-services/index.md) keyed on `snowplow_id` lets anyone who holds a lookup identifier read the whole person's attributes, so only include attributes that are safe to show to that browser or device.
+Before your backend shows a person's attributes to the user, or acts on them in a reply, check that the identifier belongs to that user, for example a `user_id` from an authenticated session. Treat reads by an anonymous ID as unverified. A [public service](/docs/signals/applications/retrieve-attributes/index.md#retrieve-from-a-website-or-mobile-app) keyed on `snowplow_id` lets anyone who holds a lookup identifier read the whole person's attributes, so only include attributes that are safe to show to that browser or device.
 :::
 
 ## Supported use cases

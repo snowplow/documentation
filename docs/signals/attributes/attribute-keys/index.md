@@ -50,7 +50,7 @@ from snowplow_signals import (
 Your application reads attributes by the same attribute key the attribute group is calculated on, so choose a key whose value your application has at read time. Where the read runs affects which keys work:
 
 * Backend reads use an API key and work with any attribute key: for example, `domain_sessionid` passed from the browser for session attributes, or `user_id` from an authenticated session for a logged-in user. See [Retrieve attributes](/docs/signals/applications/retrieve-attributes/index.md#handle-the-response).
-* Websites and mobile apps can read a [public service](/docs/signals/applications/public-services/index.md) without an API key. Public reads only accept UUID identifiers, such as `domain_userid`, `domain_sessionid`, `client_session_user_id`, or `client_session_session_id`.
+* Websites and mobile apps can read a [public service](/docs/signals/applications/retrieve-attributes/index.md#retrieve-from-a-website-or-mobile-app) without an API key. Public reads only accept UUID identifiers, such as `domain_userid`, `domain_sessionid`, `client_session_user_id`, or `client_session_session_id`.
 
 ## Custom attribute keys
 

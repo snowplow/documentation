@@ -1,5 +1,5 @@
 ---
-title: "New in Signals: read attributes from websites and apps, and Signals in the mobile trackers"
+title: "New in Signals: read attributes from websites and apps, and receive interventions in the mobile trackers"
 sidebar_label: "Public services and mobile tracker support"
 description: "Public Signals services can be read directly from a website or app without an API token, and the iOS and Android trackers can read attributes and receive interventions."
 keywords: ["snowplow signals", "public services", "mobile trackers", "interventions", "release notes"]

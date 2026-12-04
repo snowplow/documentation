@@ -18,7 +18,7 @@ Three additions close most of that gap.
 
 ## Recency and tenure
 
-[Time since aggregations](/docs/signals/attributes/attributes/#time-since-aggregations) answer "how long ago" directly, in seconds, minutes, hours, or days. `time_since_last` gives you recency, the signal behind churn, re-engagement, and whether a session has gone quiet. `time_since_first` gives you tenure: cohort age, onboarding progress, lifecycle stage.
+[Time since aggregations](/docs/signals/attributes/attributes/reference/#time-since-aggregations) answer "how long ago" directly, in seconds, minutes, hours, or days. `time_since_last` gives you recency, the signal behind churn, re-engagement, and whether a session has gone quiet. `time_since_first` gives you tenure: cohort age, onboarding progress, lifecycle stage.
 
 Both are computed when you read the attribute, not when the event arrives, so a model scoring someone mid-session sees how long they have actually been idle rather than a value that aged in storage.
 
@@ -38,4 +38,4 @@ That makes total engagement counters a single definition, and it lets an attribu
 
 All three are available in Console and in the Python SDK, for both stream and batch attribute groups. Upgrade to `snowplow-signals` version 0.4.8 or later to use them from the SDK.
 
-The [defining attributes](/docs/signals/attributes/attributes/) page has runnable examples for each, including [time since last event](/docs/signals/attributes/attributes/#time-since-last-event), [most frequent hour of day](/docs/signals/attributes/attributes/#most-frequent-hour-of-day), and a [global event counter](/docs/signals/attributes/attributes/#global-event-counter). To use these as model features, see [creating ML training datasets](/docs/signals/datasets/).
+The [attribute configuration examples](/docs/signals/attributes/attributes/examples/) page has runnable examples for each, including [time since last event](/docs/signals/attributes/attributes/examples/#time-since-last-event), [most frequent hour of day](/docs/signals/attributes/attributes/examples/#most-frequent-hour-of-day), and a [global event counter](/docs/signals/attributes/attributes/examples/#global-event-counter). To use these as model features, see [creating ML training datasets](/docs/signals/datasets/).

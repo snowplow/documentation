@@ -1,6 +1,6 @@
 ---
 title: "Retrieve attributes in your application"
-sidebar_position: 20
+sidebar_position: 10
 sidebar_label: "Retrieve attributes"
 description: "Retrieve calculated attribute values from the Profiles Store using the Signals Python SDK, Node.js SDK, or API, either via a service or directly from an attribute group."
 keywords: ["retrieve attributes", "services", "signals python sdk", "signals node sdk", "signals api", "profiles store"]
@@ -21,7 +21,7 @@ Start by [connecting to Signals](/docs/signals/connection/index.md) to create a 
 
 The preferred way to retrieve attributes is via a [service](/docs/signals/concepts/index.md#services), which lets you fetch attributes from multiple groups in one call. See [Services](/docs/signals/applications/services/index.md) to define one using the Console or Python SDK.
 
-The methods on this page need an API token, so call them from your backend. To read a service directly from a website or mobile app, see [Read attributes from websites and apps](/docs/signals/applications/public-services/index.md).
+The methods on this page need an API token, so call them from your backend. To read a service directly from a website or mobile app, see [Retrieve attributes from websites and apps](/docs/signals/applications/public-services/index.md).
 
 <Tabs groupId="signals-retrieve" queryString>
 <TabItem value="python" label="Python" default>
@@ -151,6 +151,7 @@ A read returns an object with one entry per attribute. For example, a service wi
 When you handle the response:
 * If Signals hasn't seen the identifier on an event yet, each attribute is `null`.
 * Read with the attribute key that the attribute groups in the service are calculated on. For attributes keyed on `snowplow_id`, reading by any key other than `snowplow_id` or one of its [lookup identifiers](/docs/signals/attributes/identity-resolution/index.md#retrieve-attributes-by-a-lookup-identifier) returns an HTTP 400 error.
-* Reads need an API key, so they run on your backend. A web app passes `domain_userid` or `domain_sessionid` from the browser to its server, for example as a request parameter. Read the session ID with the browser tracker's [`getDomainSessionId`](/docs/sources/web-trackers/cookies-and-local-storage/getting-cookie-values/index.md#domain-session-id) method.
+* Reads with the SDKs or `get-online-attributes` need an API key, so they run on your backend. A web app passes `domain_userid` or `domain_sessionid` from the browser to its server, for example as a request parameter. Read the session ID with the browser tracker's [`getDomainSessionId`](/docs/sources/web-trackers/cookies-and-local-storage/getting-cookie-values/index.md#domain-session-id) method.
+* To read attributes in the browser or a mobile app without an API key, make the service public and [read it from the website or app](/docs/signals/applications/public-services/index.md).
 
 To use retrieved attributes in a demo app, follow [Build a personalized travel agent](/tutorials/signals-personalize-travel/intro) or [Score prospects in real time](/tutorials/signals-ml-prospect-scoring/intro).

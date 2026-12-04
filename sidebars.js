@@ -236,15 +236,13 @@ const sidebars = {
         indexLabel: 'Attributes overview',
         exclude: ['signals/attributes/warehouse-config'],
       }),
-      pick('signals/predictive-attributes', { label: 'Define predictive attributes' }),
       pick('signals/publish'),
+      pick('signals/predictive-attributes', { label: 'Define predictive attributes' }),
     ], { collapsible: true, collapsed: true }),
     group('Serve attributes', [
       pick('signals/applications', {
         hoist: true,
         indexLabel: 'Choose how to use attributes',
-        // The router page is linked from the overview, so its row stays hidden
-        indexClassName: 'hidden',
         exclude: [
           'signals/applications/agentic-contexts',
           'signals/applications/mcp-server',

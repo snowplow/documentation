@@ -1,9 +1,10 @@
 ---
 title: "Configure attributes"
-sidebar_position: 10
+sidebar_position: 30
 sidebar_label: "Configure attributes"
 description: "Define individual attributes within attribute groups by selecting event schemas or event specifications, properties, and aggregation types. Use time periods and criteria filters to control when attributes update."
 keywords: ["attributes", "aggregations", "event selection", "criteria filters", "property selection", "python sdk attributes", "attribute configuration"]
+date: "2026-03-03"
 content_type: how-to
 ---
 
@@ -18,7 +19,7 @@ import TabItem from '@theme/TabItem';
 * What property in the schema to consider for the calculation
 * What kind of aggregation you want to calculate over time, e.g. `mean` or `last`
 
-Attribute calculation starts when the definitions are published, and values are not backdated.
+Attribute calculation starts when the definitions are published. To include events from before then, enable [backfill](/docs/signals/attributes/attribute-groups/index.md#backfill-attributes) on a stream attribute group.
 
 ## Configure the attribute
 

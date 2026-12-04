@@ -1,9 +1,10 @@
 ---
 title: "Define attributes in Signals"
 sidebar_position: 20
-sidebar_label: "Define attributes"
+sidebar_label: "Attributes overview"
 description: "Define attributes within attribute groups to calculate behavioral data from real-time streams or your warehouse, then test and publish the configuration to Signals."
 keywords: ["attributes", "attribute groups", "attribute keys", "warehouse configuration", "configuration workflow", "publish"]
+date: "2026-03-03"
 content_type: landing
 pagination_prev: signals/attributes/warehouse-config/index
 ---
@@ -46,6 +47,6 @@ Attribute groups move through the same lifecycle whether you manage them in Cons
 5. **Unpublish**: [stop calculation](/docs/signals/attributes/attribute-groups/index.md#delete-an-attribute-group) for a specific version without losing its definition. Existing values remain in the Profiles Store, and you can republish later.
 6. **Delete**: permanently remove all versions of the group, along with its calculated values in the Profiles Store. Attribute groups must be unpublished before they can be deleted.
 
-[Interventions](/docs/signals/interventions/index.md) follow the same lifecycle. [Services](/docs/signals/applications/services/index.md) are simpler: they're published automatically as soon as they're created, and aren't versioned.
+[Interventions](/docs/signals/interventions/index.md) follow the same lifecycle. [Services](/docs/signals/applications/services/index.md) are simpler: they aren't versioned. Console publishes a service as soon as you create it, and with the Python SDK you call `publish()`.
 
 Each page in this section, along with the services and interventions pages, documents the Console and Python SDK specifics for these steps. [Publish and manage Signals configuration](/docs/signals/publish/index.md) covers how the steps differ for each resource, and how resources depend on each other.

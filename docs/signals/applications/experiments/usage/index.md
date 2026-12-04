@@ -14,37 +14,26 @@ Signals experiments are in preview. The browser plugin's experiments API can cha
 
 Once your website [shows a variant](/docs/signals/applications/experiments/index.md), decide what users see while their assignments load, and what happens when they enter an experiment or log in while already on the page. The examples on this page use the `free_shipping_banner` experiment from the quickstart.
 
-## Avoid switching variants on load
+## Handle the loading state
 
-`loadExperiments()` returns a promise that resolves once the assignments have loaded, or after `timeoutMs`, 1500 ms by default. It never rejects. Await it before your first render if you'd rather wait than show the default and then switch:
+`isLoadingExperiments()` is `true` only on the browser's first page with experiments, until the assignments load or `timeoutMs` passes, 1500 ms by default. While it's `true`, `getExperimentVariant()` returns `null`, even for users in an experiment. Show a placeholder until then, as in the [quickstart](/docs/signals/applications/experiments/index.md#show-the-variant). In React, the hook's `loading` value is the same flag.
+
+On later pages, the plugin uses the previous page's assignments until the new ones load, so returning users see their variant, or your default, on the first render. If an experiment was stopped or finished since then, its variant changes when the new assignments load.
+
+The plugin keeps those assignments in `localStorage`, under the `sp_signals_experiments` key: the `domain_userid`, a hash of the `user_id` (never the ID itself), and the user's assignments. Include it with the tracker's own storage in your consent and privacy notices.
+
+### Wait for the assignments
+
+To render without a placeholder, await `loadExperiments()`. It resolves once the assignments load, fail, or take longer than `timeoutMs`, and never rejects:
 
 ```javascript
 await loadExperiments({ endpoint: '000000000000.signals.snowplowanalytics.com' });
 
 renderHeader();
+onExperimentsChange(renderHeader);
 ```
 
-If you don't wait, `isLoadingExperiments()` tells you whether the assignments are still loading. While it's `true`, `getExperimentVariant()` returns `null`, even for users in the experiment. Show a placeholder instead of the default:
-
-```javascript
-import { getExperimentVariant, isLoadingExperiments } from '@snowplow/signals-browser-plugin';
-
-function renderHeader() {
-  if (isLoadingExperiments()) {
-    showHeaderPlaceholder();
-  } else if (getExperimentVariant('free_shipping_banner') === 'banner') {
-    showFreeShippingBanner();
-  } else {
-    showDefaultHeader();
-  }
-}
-```
-
-To replace the placeholder once they load, run `renderHeader()` again from an [`onExperimentsChange()`](#show-the-variant-to-users-who-enter-mid-page) listener. In React, the hook's `loading` value is the same flag, and the hook re-renders for you.
-
-`isLoadingExperiments()` is only `true` on the browser's first page with experiments, and never for longer than `timeoutMs`. On later pages, the plugin uses the previous page's assignments until the new ones load, so returning users see their variant, or your default, on the first render. If an experiment was stopped or finished since then, its variant changes when the new assignments load.
-
-The plugin keeps those assignments in `localStorage`, under the `sp_signals_experiments` key: the `domain_userid`, a hash of the `user_id` (never the ID itself), and the user's assignments. Include it with the tracker's own storage in your consent and privacy notices.
+This delays rendering on every page by up to `timeoutMs`, including for returning users. The listener renders the variant if the user enters the experiment mid-page, logs in, or the assignments arrive after `timeoutMs`.
 
 ### Render React components on the server
 
@@ -54,7 +43,7 @@ The hook only works with the plugin installed from npm. A plugin loaded from the
 
 ## Show the variant to users who enter mid-page
 
-A user can enter an experiment while they're on the page, when they meet the entry criteria. To show them their variant without a reload, register a listener with `onExperimentsChange()`, and read the variant again inside it, as in the [quickstart](/docs/signals/applications/experiments/index.md#show-the-variant). Without a listener, the user sees their variant from their next page load.
+A user can enter an experiment while they're on the page, when they meet the entry criteria. To show them their variant without a reload, register a listener with `onExperimentsChange()`, and read the variant again inside it, as in the [quickstart](/docs/signals/applications/experiments/index.md#show-the-variant). Without a listener, the user sees their variant only after a full page load. In a single-page app, route changes don't load the assignments again, so register the listener once and keep it while the app shows the experiment.
 
 The listener runs when the assignments load, when the wait times out, when the user enters an experiment, and when they log in or out. `onExperimentsChange()` returns a function that removes the listener. Call it when the part of the page that shows the experiment goes away:
 

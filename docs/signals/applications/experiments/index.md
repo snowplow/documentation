@@ -64,16 +64,22 @@ Read the variant where you show it:
 <Tabs groupId="experiments-framework" queryString>
 <TabItem value="javascript" label="JavaScript" default>
 
-`getExperimentVariant()` takes the experiment's name, exactly as it is in Signals, and returns the user's variant key, or `null` when the user isn't in the experiment. Call your render function once, then pass it to `onExperimentsChange()`, so that it runs again when the assignments load, or when the user enters the experiment while on the page:
+`getExperimentVariant()` takes the experiment's name, exactly as it is in Signals, and returns the user's variant key, or `null` when the user isn't in the experiment. On the user's first visit, `isLoadingExperiments()` is `true` until their assignments load: show a placeholder until then. Call your render function once, then pass it to `onExperimentsChange()`, so that it runs again when the assignments load, or when the user enters the experiment while on the page:
 
 ```javascript
-import { getExperimentVariant, onExperimentsChange } from '@snowplow/signals-browser-plugin';
+import {
+  getExperimentVariant,
+  isLoadingExperiments,
+  onExperimentsChange,
+} from '@snowplow/signals-browser-plugin';
 
 function renderHeader() {
-  if (getExperimentVariant('free_shipping_banner') === 'banner') {
+  if (isLoadingExperiments()) {
+    showHeaderPlaceholder();
+  } else if (getExperimentVariant('free_shipping_banner') === 'banner') {
     showFreeShippingBanner();
   } else {
-    showDefaultHeader(); // control, not in the experiment, or still loading
+    showDefaultHeader(); // control, or not in the experiment
   }
 }
 
@@ -132,7 +138,7 @@ If `getExperimentVariant()` always returns `null` and there's no message, check 
 * You aren't already in another running experiment with the same attribute key. A user is in at most one running experiment per attribute key.
 * You meet the entry criteria. Users enter on the event that makes the criteria true, or on their next page load if the criteria are already true. Criteria that use `changed` or session-keyed attributes enter users only on an event.
 
-To show a placeholder while the assignments load, run experiments on logged-in users, or force a variant on your own browser, see [Use variants in your app](/docs/signals/applications/experiments/usage/index.md). Every function and option is in the [API reference](/docs/signals/applications/experiments/reference/index.md). To see how the variants perform, [read the results](/docs/signals/applications/experiments/results/index.md).
+To wait for the assignments before rendering, run experiments on logged-in users, or force a variant on your own browser, see [Use variants in your app](/docs/signals/applications/experiments/usage/index.md). Every function and option is in the [API reference](/docs/signals/applications/experiments/reference/index.md). To see how the variants perform, [read the results](/docs/signals/applications/experiments/results/index.md).
 
 ```mdx-code-block
 import SignalsFreeTier from "@site/docs/reusable/signals-free-tier/_index.md"

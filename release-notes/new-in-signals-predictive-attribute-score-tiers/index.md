@@ -3,7 +3,7 @@ title: "New in Signals: score tiers for predictive attributes"
 description: "Name ranges of predictive attribute scores, such as the top 10% of sessions, and get the name back with each score, so your application acts on a tier instead of a hard-coded cutoff."
 sidebar_label: "Signals predictive attribute score tiers"
 keywords: ["predictive attributes", "score tiers", "propensity score", "percentile", "Signals"]
-date: "2026-11-27"
+date: "2026-12-04"
 category:
   - "Product news"
 components:

@@ -326,6 +326,8 @@ To change the live tiers, publish another training with the tiers you want. Alte
 
 To set tiers in Console, open the training's review page. In the **Conversion by score percentile** card, click **Add tier**, enter a name and a range of percentiles, then click **Save tiers**. Each tier shows as a colored band on the chart, with its share of the evaluation data, its goal rate, its lift over the baseline, and its range of scores. Tiers are read-only once the training is published, or if you don't have write access. If you publish with unsaved tier changes, the publish dialog warns you.
 
+![Conversion by score percentile card with two tiers, warm for percentiles 75 to 89 and top_10 for 90 to 99, shown as colored bands over the goal rate line, each with its share of sessions, goal rate, lift over the baseline, and lowest score](../images/predictive-attribute-score-tiers.png)
+
 To set tiers with the Python SDK, pass the full list of tiers to `set_predictive_attribute_score_tiers()`. An empty list clears them.
 
 ```python

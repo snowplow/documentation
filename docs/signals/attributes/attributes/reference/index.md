@@ -113,7 +113,7 @@ The value is recomputed at read time, so it reflects the elapsed time between th
 
 ### Calculated property operations
 
-A calculated property combines the values of other properties from the same event into a single derived value, using one of a fixed set of operations. The properties you combine can mix atomic, event, and entity properties. To build one, see [Combine properties with a calculated property](/docs/signals/attributes/attributes/index.md#calculated-properties).
+A calculated property combines the values of other properties from the same event into a single derived value, using one of a fixed set of operations. The properties you combine can mix atomic, event, and entity properties. To build one, see [Calculated properties](/docs/signals/attributes/attributes/index.md#calculated-properties).
 
 Calculated properties work in both aggregations and [criteria](#criteria-operators). They aren't supported as [attribute keys](/docs/signals/attributes/attribute-keys/index.md) or in [agentic contexts](/docs/signals/agentic-contexts/index.md). A calculated property can't contain another calculated property.
 

@@ -130,7 +130,7 @@ You can calculate attributes based on properties in any part of your events:
 * [Atomic](/docs/fundamentals/canonical-event/index.md) properties: available for all events
 * Event schema properties: properties within your chosen event
 * Entity properties: properties from schemas tracked as entities with your chosen event
-* Calculated properties: a value derived by combining other properties, described in [Combine properties with a calculated property](#calculated-properties)
+* Calculated properties: a value derived by combining other properties, described in [Calculated properties](#calculated-properties)
 
 <Tabs groupId="signals-impl" queryString>
 <TabItem value="console" label="Console" default>
@@ -147,7 +147,7 @@ Use the `property` argument on `Attribute` with one of these helper classes:
 * `AtomicProperty` — targets atomic properties in the event payload
 * `EventProperty` — targets properties in the event data structure
 * `EntityProperty` — targets properties in entity data structures
-* `CalculatedProperty` — combines several of these property classes into a derived value, described in [Combine properties with a calculated property](#calculated-properties)
+* `CalculatedProperty` — combines several of these property classes into a derived value, described in [Calculated properties](#calculated-properties)
 
 ```python
 # Atomic property
@@ -269,7 +269,7 @@ Before you publish, test the attribute group to check the calculated values agai
 
 The steps in [Configure the attribute](#configure-the-attribute) cover most attributes. Use these options when a single property doesn't hold the value you need, or when the events you want have no schema of their own.
 
-### Combine properties with a calculated property {#calculated-properties}
+### Calculated properties
 
 A calculated property combines the values of other properties from the same event into a single derived value, using one of a fixed set of operations. The properties you combine can mix atomic, event, and entity properties.
 

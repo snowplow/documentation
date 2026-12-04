@@ -286,7 +286,7 @@ If you don't specify a version, Signals retrieves the latest version.
 </TabItem>
 </Tabs>
 
-### Publish the attribute group {#publish-attribute-groups}
+### Publish attribute groups
 
 Publish the attribute group to start calculating attributes or syncing tables, then check the values.
 
@@ -345,5 +345,3 @@ These errors come from the Signals API, so you see them with the Python SDK or t
 * `Attribute groups keyed on snowplow_id can only be stream groups for now: external batch and backfill are not supported yet.`: the attribute group uses the `snowplow_id` key with a warehouse source or backfill. Remove `backfill_since_tstamp`, or choose a different [attribute key](/docs/signals/attributes/attribute-keys/index.md).
 * `Attribute key '<name>' does not exist`: the attribute group refers to a custom attribute key that isn't in Signals. Create the key first, or pass the `AttributeKey` to `publish()` in the same list as the attribute group.
 * `Cannot update published attribute group`: the version you're publishing is already published, and Signals doesn't change a published version. Increment `version`, as described in [Publish and manage Signals configuration](/docs/signals/publish/index.md#publish-a-new-version).
-</content>
-</invoke>

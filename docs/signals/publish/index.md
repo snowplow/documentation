@@ -69,7 +69,7 @@ These procedures use attribute groups as the example. Interventions follow the s
 <Tabs groupId="signals-impl" queryString>
 <TabItem value="console" label="Console" default>
 
-Open the draft on its details page and click **Publish**. See [Publish the attribute group](/docs/signals/attributes/attribute-groups/index.md#publish-attribute-groups) for screenshots of the attribute group pages.
+Open the draft on its details page and click **Publish**. See [Publish attribute groups](/docs/signals/attributes/attribute-groups/index.md#publish-attribute-groups) for screenshots of the attribute group pages.
 
 </TabItem>
 <TabItem value="sdk" label="Python SDK">
@@ -186,5 +186,3 @@ The Signals API returns these errors when a publish, unpublish, or delete would 
 * `Cannot delete published intervention`: unpublish the intervention with `unpublish()` before you delete it.
 * `Cannot delete published attribute key`: unpublish the attribute key before you delete it.
 * `Cannot delete attribute key used in attribute group`: delete every attribute group that uses the attribute key, then delete the key.
-</content>
-</invoke>

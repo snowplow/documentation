@@ -53,3 +53,7 @@ After configuring Identities, set up the [Identities dbt package](/docs/identiti
 ## Fulfill GDPR erasure requests
 
 Identities exposes an API to remove a user's entries from the identity graph. See [Erasure](/docs/identities/erasure/index.md) for what it does and how to call it.
+
+## Look up Snowplow IDs
+
+Identities exposes an API to look up the Snowplow IDs that the identity graph holds for known identifiers, without sending events through the pipeline. See [Lookup](/docs/identities/lookup/index.md) for what it returns and how to call it.

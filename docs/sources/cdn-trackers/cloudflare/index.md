@@ -2,15 +2,15 @@
 title: "Track agent page views via Cloudflare"
 sidebar_position: 10
 sidebar_label: "Cloudflare"
-description: "Track page views at the CDN level using a Cloudflare Worker to capture visits from bots, AI agents, and other clients that don't run JavaScript."
-keywords: ["cloudflare tracking", "cloudflare worker", "cdn tracking", "ai agent tracking"]
+description: "Track page views at the edge using a Cloudflare Worker to capture visits from bots, AI agents, and other clients that don't run JavaScript."
+keywords: ["cloudflare tracking", "cloudflare worker", "edge tracking", "cdn tracking", "ai agent tracking"]
 date: "2026-04-27"
 content_type: integration
 ---
 
 If your website is served through Cloudflare, you can send page view events to Snowplow via a [Cloudflare Worker](https://developers.cloudflare.com/workers/) to capture visits from bots, AI agents, and other clients that don't execute JavaScript. Snowplow processes each request as a [page view event](/docs/fundamentals/events/index.md), which appears alongside your existing web analytics events.
 
-See [CDN trackers](/docs/sources/cdn-trackers/index.md) for background on how CDN-level tracking compares to client-side web tracking.
+See [Edge trackers](/docs/sources/cdn-trackers/index.md) for background on how edge tracking compares to client-side web tracking.
 
 Depending on your monthly number of requests, you will likely require a [Workers Paid plan](https://developers.cloudflare.com/workers/platform/pricing/).
 

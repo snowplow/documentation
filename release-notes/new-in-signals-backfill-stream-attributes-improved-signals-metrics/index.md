@@ -43,4 +43,4 @@ You can now see how Signals is performing against the things that matter for rea
 
 See the [Signals documentation](/docs/signals/) for full details on configuring backfills for stream attribute groups and syncs for warehouse sources.
 
-New to Signals? You can [try Snowplow with a free trial](https://snowplow.io/get-started/snowplow-free-trial) to build real-time customer intelligence on your own data.
+New to Signals? You can [try Snowplow with a free trial](https://snowplow.io/trial) to build real-time customer intelligence on your own data.

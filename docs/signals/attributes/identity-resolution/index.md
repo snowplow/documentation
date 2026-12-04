@@ -51,7 +51,7 @@ Select the lookup identifiers on the built-in `snowplow_id` attribute key, then 
 
 ### Decide which identifiers to use
 
-You can select up to three lookup identifiers. Each lookup identifier adds a write to every event that carries it, so the number is limited, and may be raised later. If you need more, [contact Snowplow Support](https://support.snowplow.io/).
+You can select up to three lookup identifiers. Each lookup identifier adds a write to every event that carries it, so the number is limited, and may be raised later. If you need more than three lookup identifiers, [contact Snowplow Support](https://support.snowplow.io/). Each identifier value is also stored in the Profiles Store for as long as your longest-lived attribute keyed on `snowplow_id`. See [Plan attribute storage](/docs/signals/attributes/plan-attribute-storage/index.md#calculate-each-attribute-on-one-attribute-key).
 
 Choose the identifiers your application has at the moment it reads attributes. They usually fall into three roles, and each one behaves differently:
 

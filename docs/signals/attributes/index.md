@@ -17,6 +17,7 @@ Attributes are defined within [attribute groups](/docs/signals/attributes/attrib
 This section covers the definition workflow:
 * [Attribute groups](/docs/signals/attributes/attribute-groups/index.md): create a group, choose a data source, and publish it
 * [Attribute properties](/docs/signals/attributes/attributes/index.md): configure the individual calculations within a group
+* [Plan attribute storage](/docs/signals/attributes/plan-attribute-storage/index.md): understand how periods, TTLs, aggregations, and attribute keys affect memory in the Profiles Store
 * [Attribute keys](/docs/signals/attributes/attribute-keys/index.md): use built-in identifiers or define custom ones
 * [Warehouse configuration](/docs/signals/attributes/warehouse-config/index.md): sync pre-calculated warehouse tables to Signals
 

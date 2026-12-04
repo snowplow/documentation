@@ -489,7 +489,7 @@ docs/understanding-tracking-design/managing-data-structures-with-data-structures
 
 # Sidebar reshuffle
 /docs/signals/define-attributes/* /docs/signals/attributes/:splat 301
-/docs/signals/retrieve-attributes/* /docs/signals/attributes/:splat 301
+/docs/signals/retrieve-attributes/* /docs/signals/applications/retrieve-attributes/ 301
 /docs/signals/define-interventions/* /docs/signals/interventions/:splat 301
 /docs/signals/receive-interventions/* /docs/signals/applications/subscribe/:splat 301
 /docs/signals/resources/* /docs/signals/concepts/ 301
@@ -548,3 +548,12 @@ docs/understanding-tracking-design/managing-data-structures-with-data-structures
 /tutorials/data-structures-in-git/conclusion/ /tutorials/tracking-as-code/clean-up/ 301
 /tutorials/data-structures-in-git /tutorials/tracking-as-code/introduction/ 301
 /tutorials/data-structures-in-git/* /tutorials/tracking-as-code/:splat 301
+
+# Signals Python SDK pages merged into the attribute pages
+/docs/signals/attributes/using-python-sdk/attribute-groups/attributes/* /docs/signals/attributes/attributes/ 301
+/docs/signals/attributes/using-python-sdk/attribute-groups/attribute-keys/* /docs/signals/attributes/attribute-keys/ 301
+/docs/signals/attributes/using-python-sdk/attribute-groups/warehouse-config/* /docs/signals/attributes/warehouse-config/ 301
+/docs/signals/attributes/using-python-sdk/attribute-groups/* /docs/signals/attributes/attribute-groups/ 301
+/docs/signals/attributes/using-python-sdk/services/* /docs/signals/applications/services/ 301
+/docs/signals/attributes/using-python-sdk/batch-calculations/* /docs/signals/attributes/warehouse-config/ 301
+/docs/signals/attributes/using-python-sdk/* /docs/signals/attributes/ 301

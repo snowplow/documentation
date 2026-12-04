@@ -88,6 +88,6 @@ Requests go straight from the app to Signals, without cookies or caching.
 
 ## Use Signals in your app
 
-To read attributes, see [Read attributes from websites and apps](/docs/signals/applications/public-services/index.md#read-the-service). The service must have the `public` access mode.
+To read attributes, see [Retrieve attributes from websites and apps](/docs/signals/applications/public-services/index.md#read-the-service). The service must have the `public` access mode.
 
 To receive interventions, see [Subscribe with the mobile trackers](/docs/signals/applications/subscribe/index.md#subscribe-with-the-mobile-trackers).

@@ -1,7 +1,7 @@
 ---
 title: "Calculate attributes per person with identity resolution"
-sidebar_position: 25
-sidebar_label: "Identity resolution"
+sidebar_position: 40
+sidebar_label: "Calculate attributes per person"
 description: "Calculate attributes per person with the Snowplow ID from Identities, and read them in your application with whichever identifier it already has, such as a cookie ID or a user ID."
 keywords: ["identity resolution", "identity stitching", "snowplow_id", "Snowplow ID", "Identities", "lookup identifiers", "cross-device"]
 date: "2026-10-14"
@@ -201,7 +201,7 @@ After a [merge](#cross-device), an identifier keeps returning the Snowplow ID th
 :::warning[Only read by identifiers you've verified]
 Signals links an identifier to a person based on the identifiers that arrive on your events, and doesn't check who sent them. If someone sends events from their own browser that carry another user's identifier, such as that user's email address, Identities can link their browser's `domain_userid` to the other user's Snowplow ID. A read by that `domain_userid` then returns the other user's attributes.
 
-Reading attributes needs an API key, so reads run on your backend. Before your backend shows a person's attributes to the user, or acts on them in a reply, check that the identifier belongs to that user, for example a `user_id` from an authenticated session. Treat reads by an anonymous ID as unverified.
+Before your backend shows a person's attributes to the user, or acts on them in a reply, check that the identifier belongs to that user, for example a `user_id` from an authenticated session. Treat reads by an anonymous ID as unverified. A [public service](/docs/signals/applications/public-services/index.md) keyed on `snowplow_id` lets anyone who holds a lookup identifier read the whole person's attributes, so only include attributes that are safe to show to that browser or device.
 :::
 
 ## Supported use cases

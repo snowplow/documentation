@@ -1,9 +1,10 @@
 ---
-title: "Define attribute keys"
-sidebar_position: 20
-sidebar_label: "Attribute keys"
+title: "Choose an attribute key"
+sidebar_position: 10
+sidebar_label: "Choose an attribute key"
 description: "Create custom attribute keys based on any event property to specify the analytical context for attribute calculations. Use built-in keys like domain_userid or define your own."
 keywords: ["attribute keys", "custom attribute keys", "analytical context", "atomic properties", "event properties", "entity properties"]
+date: "2026-06-23"
 content_type: how-to
 ---
 
@@ -46,7 +47,10 @@ from snowplow_signals import (
 
 ## Choose a key your application can read by
 
-Your application reads attributes by the same attribute key the attribute group is calculated on, and it reads them on your backend, because reads need an API key. Choose a key whose value your backend has at read time: for example, `domain_sessionid` passed from the browser for session attributes, or `user_id` from an authenticated session for a logged-in user. See [Retrieve attributes](/docs/signals/applications/retrieve-attributes/index.md#handle-the-response).
+Your application reads attributes by the same attribute key the attribute group is calculated on, so choose a key whose value your application has at read time. Where the read runs affects which keys work:
+
+* Backend reads use an API key and work with any attribute key: for example, `domain_sessionid` passed from the browser for session attributes, or `user_id` from an authenticated session for a logged-in user. See [Retrieve attributes](/docs/signals/applications/retrieve-attributes/index.md#handle-the-response).
+* Websites and mobile apps can read a [public service](/docs/signals/applications/public-services/index.md) without an API key. Public reads only accept UUID identifiers, such as `domain_userid`, `domain_sessionid`, `client_session_user_id`, or `client_session_session_id`.
 
 ## Custom attribute keys
 

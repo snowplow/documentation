@@ -6,7 +6,6 @@ description: "How attribute groups, interventions, services, and agentic context
 keywords: ["publish attribute groups", "publish interventions", "signals versioning", "unpublish", "signals lifecycle"]
 date: "2026-11-06"
 content_type: concept
-pagination_next: signals/applications/services/index
 ---
 
 Signals only acts on configuration that you've published. Until you publish an attribute group, Signals doesn't calculate its attributes, and until you publish an intervention, Signals doesn't check its criteria. This page explains the lifecycle that every Signals resource follows, how the resources depend on each other, and how to check a change after you publish it.
@@ -32,7 +31,7 @@ Not every resource uses the full lifecycle. This table shows the differences.
 | --- | --- | --- | --- |
 | [Attribute groups](/docs/signals/attributes/attribute-groups/index.md#publish-attribute-groups) | Yes | Yes | **Publish** in Console, or `publish()` |
 | [Interventions](/docs/signals/interventions/index.md#publish-and-manage-the-intervention) | Yes | Yes | **Publish** in Console, or `publish()` |
-| [Services](/docs/signals/applications/services/index.md) | No | No | Automatically, as soon as you create the service |
+| [Services](/docs/signals/applications/services/index.md) | No | No | Console publishes a service as soon as you create it. With the Python SDK, call `publish()` |
 | [Agentic contexts](/docs/signals/agentic-contexts/index.md) | Yes | No | Publishing a draft replaces the single published agentic context with that name |
 | [Direct interventions](/docs/signals/interventions/index.md#direct-interventions) | No | No | Sent as soon as you push them with the Python SDK or API |
 

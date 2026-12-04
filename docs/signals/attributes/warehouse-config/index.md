@@ -4,7 +4,7 @@ sidebar_position: 30
 sidebar_label: "Sync warehouse tables"
 description: "Connect Signals to existing warehouse tables to sync pre-calculated attributes. Configure table details, timestamp fields, and field mappings using the Console or the Python SDK."
 keywords: ["warehouse attributes", "batch source", "warehouse tables", "field mapping", "backfill", "timestamp sync", "ExternalBatchAttributeGroup"]
-date: "2026-12-04"
+date: "2026-06-23"
 content_type: how-to
 pagination_next: signals/attributes/index
 ---

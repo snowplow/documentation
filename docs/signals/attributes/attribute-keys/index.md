@@ -4,7 +4,7 @@ sidebar_position: 10
 sidebar_label: "Choose an attribute key"
 description: "Create custom attribute keys based on any event property to specify the analytical context for attribute calculations. Use built-in keys like domain_userid or define your own."
 keywords: ["attribute keys", "custom attribute keys", "analytical context", "atomic properties", "event properties", "entity properties"]
-date: "2026-12-04"
+date: "2026-06-23"
 content_type: how-to
 ---
 

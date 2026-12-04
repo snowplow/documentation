@@ -4,7 +4,7 @@ sidebar_position: 30
 sidebar_label: "Configure attributes"
 description: "Define individual attributes within attribute groups by selecting event schemas or event specifications, properties, and aggregation types. Use time periods and criteria filters to control when attributes update."
 keywords: ["attributes", "aggregations", "event selection", "criteria filters", "property selection", "python sdk attributes", "attribute configuration"]
-date: "2026-12-04"
+date: "2026-03-03"
 content_type: how-to
 ---
 

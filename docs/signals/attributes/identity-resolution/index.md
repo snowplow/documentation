@@ -27,6 +27,10 @@ Attributes start empty and build up from the events processed after you publish 
 
 Identity resolution works best today for people who browse anonymously and then log in on the same device, and for people who move between your own sites. Logging in to an existing account from another device is [partly supported](#cross-device), with full support coming soon. See [Supported use cases](#supported-use-cases) for what a read returns in each case.
 
+## Before you begin
+
+To use identity resolution, you need Identities set up on the same pipeline as your Signals deployment, with the identifiers you want to read by in its configuration, and that configuration finished deploying. You can set it up yourself in Console. See [Configure Identities](/docs/identities/configuration/index.md), and for advice on picking identifiers, [Choosing identifiers](/docs/identities/configuration/choosing-identifiers/index.md).
+
 ## How identity resolution works
 
 Identities resolves each event to a Snowplow ID and attaches it to the event in the [identity entity](/docs/identities/concepts/index.md#identity-entity). Signals includes a built-in `snowplow_id` [attribute key](/docs/signals/attributes/attribute-keys/index.md) that reads the Snowplow ID from that entity, so you can calculate attributes per person instead of per device or per session.
@@ -38,12 +42,6 @@ When you read by a lookup identifier, Signals returns the attributes of the pers
 ![Diagram: one person's domain_userid, user_id, and hashed_email arrive on events. Identities stamps a Snowplow ID on each event, Signals calculates attributes per Snowplow ID, and your application reads them by any lookup identifier instead of the Snowplow ID. Each lookup identifier reads the person it was most recently seen with.](../../images/identity-resolution-overview.svg)
 
 For examples of what a read returns, see [Supported use cases](#supported-use-cases).
-
-## Before you start
-
-To use identity resolution, you need Identities set up on the same pipeline as your Signals deployment, with the identifiers you want to read by in its configuration, and that configuration finished deploying. You can set it up yourself in Console. See [Configure Identities](/docs/identities/configuration/index.md), and for advice on picking identifiers, [Choosing identifiers](/docs/identities/configuration/choosing-identifiers/index.md).
-
-{/* TODO: add the minimum Signals and Python SDK versions. */}
 
 ## Configure the snowplow_id attribute key
 

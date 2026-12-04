@@ -13,7 +13,32 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 ```
 
-Define the behavior you want to capture in [attribute groups](/docs/signals/concepts/index.md#attribute-groups). Choose whether to calculate attributes from your event stream or sync pre-calculated values from your warehouse.
+Define the behavior you want to capture in [attribute groups](/docs/signals/concepts/index.md#attribute-groups). Each attribute group has an attribute key, a data source, and the attributes to calculate or sync. Signals calculates attributes from your event stream, or syncs pre-calculated values from your warehouse.
+
+Define an attribute group in the order the decisions depend on each other: choose the attribute key, then the data source, then add the attributes. Test the definitions, then publish the attribute group so Signals starts populating the Profiles Store.
+
+## Before you begin
+
+You need:
+
+* Signals set up on your pipeline. See [Set up Signals](/docs/signals/setup/index.md).
+* To use the Python SDK, a Signals client. See [Connect to Signals](/docs/signals/connection/index.md).
+* Events that carry the identifier your attribute key uses. See [Send events to Signals](/docs/signals/data-sources/events/index.md).
+* A Snowflake, BigQuery, or Databricks warehouse connection, if you want to test attribute definitions, backfill stream attributes, or sync a warehouse table.
+
+## Define and publish an attribute group
+
+Follow these steps in Console or with the Python SDK.
+
+<Steps>
+
+### Choose an attribute key
+
+The [attribute key](/docs/signals/concepts/index.md#attribute-keys) is the identifier Signals calculates attributes against, such as `domain_sessionid` for a session or `user_id` for a logged-in user. Your application reads the attributes by the same key. See [Choose an attribute key](/docs/signals/attributes/attribute-keys/index.md) to pick a built-in key or define a custom one.
+
+### Choose a data source
+
+There are two [data sources](/docs/signals/concepts/index.md#choose-a-data-source) to choose from:
 
 <Tabs groupId="signals-impl" queryString>
 <TabItem value="console" label="Console" default>
@@ -27,6 +52,78 @@ The first step is to specify:
 * An optional description
 * The email address of the primary owner or maintainer
 * Which data source you want to use
+
+The data sources are:
+
+* **Stream**: real-time Snowplow event stream, with an optional warehouse backfill
+* **Warehouse**: pre-calculated values in a warehouse table that you sync to the Profiles Store
+
+</TabItem>
+<TabItem value="sdk" label="Python SDK">
+
+* **`StreamAttributeGroup`**: calculates attributes from the real-time event stream, with an optional backfill
+* **`ExternalBatchAttributeGroup`**: syncs pre-calculated values from an existing warehouse table to the Profiles Store
+
+</TabItem>
+</Tabs>
+
+With a stream source, Signals calculates attributes from events in your real-time stream. Check out the [quickstart tutorial](/docs/signals/get-started/quickstart-tutorial/index.md) for a step-by-step guide.
+
+With a warehouse source, Signals doesn't calculate attributes. The batch engine syncs existing, pre-calculated warehouse values to your Profiles Store. Warehouse attribute groups don't use attribute definitions, so skip the [Add attributes](#add-attributes) step. See [Sync warehouse tables](/docs/signals/attributes/warehouse-config/index.md) for the configuration.
+
+#### Backfill attributes
+
+Stream attribute groups only calculate attributes from the moment they are published. If you want to include historical data, enable backfill when creating the group.
+
+<Tabs groupId="signals-impl" queryString>
+<TabItem value="console" label="Console" default>
+
+:::note[Warehouse connection]
+A warehouse connection is required to use the backfill option. Snowflake, BigQuery, and Databricks are supported.
+:::
+
+Enable **Backfill attributes** when creating the group. A date picker appears — select the date from which Signals should backfill attribute values from your Snowplow `atomic` events table. On publish, Signals backfills all events from that date up to the publish timestamp using your warehouse, based on the `load_tstamp` column.
+
+Backfill operates within a defined period: from your selected start date to the publish timestamp. This can take some time depending on data volume. The streaming engine starts immediately on publish and processes all new events in real time. Once backfill completes its defined period, only the streaming engine is active. You can monitor progress with the status bar in Snowplow Console.
+
+![Stream attribute group with Backfill attributes toggle enabled and date picker shown](../../images/attribute-group-stream-backfill.png)
+
+</TabItem>
+<TabItem value="sdk" label="Python SDK">
+
+Set `backfill_since_tstamp` on your `StreamAttributeGroup` to specify the earliest date to backfill from. This date is matched against the `load_tstamp` column of your Snowplow `atomic` events table, the time each event was loaded into your warehouse.
+
+```python
+from datetime import datetime, timezone
+from snowplow_signals import StreamAttributeGroup, domain_userid
+
+# page_view_count: the attribute from Add attributes
+
+my_attribute_group = StreamAttributeGroup(
+    name="my_attribute_group",
+    version=1,
+    attribute_key=domain_userid,
+    owner="user@company.com",
+    attributes=[page_view_count],
+    backfill_since_tstamp=datetime(2025, 1, 1, tzinfo=timezone.utc),
+)
+```
+
+</TabItem>
+</Tabs>
+
+Attribute groups keyed on `snowplow_id` can't use backfill.
+
+### Add attributes
+
+For a stream attribute group, define the [attributes](/docs/signals/attributes/attributes/index.md) you want to calculate from your event stream. Each attribute sets an aggregation, and optionally the events and the property to calculate it from. This example counts page views and button clicks per session.
+
+<Tabs groupId="signals-impl" queryString>
+<TabItem value="console" label="Console" default>
+
+Open your attribute group and use the attribute configuration interface to fill in the fields. The time period and criteria settings are within **More options**.
+
+![Attribute configuration interface showing name, event filter, and aggregation options](../../images/attribute-group-attributes.png)
 
 </TabItem>
 <TabItem value="sdk" label="Python SDK">
@@ -69,133 +166,9 @@ my_attribute_group = StreamAttributeGroup(
 </TabItem>
 </Tabs>
 
-## Define the attribute group
+For every aggregation, event filter, property, period, and criteria option, see [Configure attributes](/docs/signals/attributes/attributes/index.md).
 
-An attribute group definition has several parts, described in this section. The most important choice is the data source, which determines how attributes are calculated and which options are available.
-
-### Data source
-
-There are two [sources](/docs/signals/concepts/index.md#choose-a-data-source) to choose from:
-
-<Tabs groupId="signals-impl" queryString>
-<TabItem value="console" label="Console" default>
-
-* **Stream**: real-time Snowplow event stream, with an optional warehouse backfill
-* **Warehouse**: pre-calculated values in a warehouse table that you sync to the Profiles Store
-
-</TabItem>
-<TabItem value="sdk" label="Python SDK">
-
-* **`StreamAttributeGroup`**: calculates attributes from the real-time event stream, with an optional backfill
-* **`ExternalBatchAttributeGroup`**: syncs pre-calculated values from an existing warehouse table to the Profiles Store
-
-</TabItem>
-</Tabs>
-
-Attribute groups are configured differently based on the data source.
-
-### Stream
-
-Signals calculates attributes from events in your real-time stream. Check out the [quickstart tutorial](/docs/signals/get-started/quickstart-tutorial/index.md) for a step-by-step guide.
-
-You'll need to define the [attributes](/docs/signals/attributes/attributes/index.md) you want to calculate from your event stream.
-
-#### Backfill attributes
-
-Stream attribute groups only calculate attributes from the moment they are published. If you want to include historical data, enable backfill when creating the group.
-
-<Tabs groupId="signals-impl" queryString>
-<TabItem value="console" label="Console" default>
-
-:::note[Warehouse connection]
-A warehouse connection is required to use the backfill option. Snowflake, BigQuery, and Databricks are supported.
-:::
-
-Enable **Backfill attributes** when creating the group. A date picker appears — select the date from which Signals should backfill attribute values from your Snowplow `atomic` events table. On publish, Signals backfills all events from that date up to the publish timestamp using your warehouse, based on the `load_tstamp` column.
-
-Backfill operates within a defined period: from your selected start date to the publish timestamp. This can take some time depending on data volume. The streaming engine starts immediately on publish and processes all new events in real time. Once backfill completes its defined period, only the streaming engine is active. You can monitor progress with the status bar in Snowplow Console.
-
-![Stream attribute group with Backfill attributes toggle enabled and date picker shown](../../images/attribute-group-stream-backfill.png)
-
-</TabItem>
-<TabItem value="sdk" label="Python SDK">
-
-Set `backfill_since_tstamp` on your `StreamAttributeGroup` to specify the earliest date to backfill from. This date is matched against the `load_tstamp` column of your Snowplow `atomic` events table, the time each event was loaded into your warehouse.
-
-```python
-from datetime import datetime, timezone
-from snowplow_signals import StreamAttributeGroup, domain_userid
-
-# page_view_count: the attribute from Define the attribute group
-
-my_attribute_group = StreamAttributeGroup(
-    name="my_attribute_group",
-    version=1,
-    attribute_key=domain_userid,
-    owner="user@company.com",
-    attributes=[page_view_count],
-    backfill_since_tstamp=datetime(2025, 1, 1, tzinfo=timezone.utc),
-)
-```
-
-</TabItem>
-</Tabs>
-
-### Warehouse
-
-Attribute groups with a warehouse source don't require attribute definition, as no calculation is performed. This source type syncs existing, pre-calculated warehouse values to your Profiles Store using the batch engine.
-
-See [Sync warehouse tables](/docs/signals/attributes/warehouse-config/index.md) for full configuration details.
-
-<Tabs groupId="signals-impl" queryString>
-<TabItem value="console" label="Console" default>
-
-Provide the warehouse and table details, and select which fields you want to send to Signals.
-
-![Warehouse source configuration showing warehouse table and field mapping options](../../images/attribute-group-warehouse-fields.png)
-
-</TabItem>
-<TabItem value="sdk" label="Python SDK">
-
-Use `ExternalBatchAttributeGroup` instead of `StreamAttributeGroup`. See [Sync warehouse tables](/docs/signals/attributes/warehouse-config/index.md) for the full SDK reference.
-
-</TabItem>
-</Tabs>
-
-### Attribute group options
-
-<Tabs groupId="signals-impl" queryString>
-<TabItem value="console" label="Console" default>
-
-Configure the attribute group fields from [Define the attribute group](#define-the-attribute-group). For backfill, see [Backfill attributes](#backfill-attributes).
-
-</TabItem>
-<TabItem value="sdk" label="Python SDK">
-
-This table lists all available arguments for `StreamAttributeGroup`:
-
-| Argument | Description | Type | Default | Required? |
-| --- | --- | --- | --- | --- |
-| `name` | The name of the attribute group | `string` | | ✅ |
-| `version` | The version of the attribute group | `int` | 1 | ❌ |
-| `attribute_key` | The attribute key associated with the attribute group | `AttributeKey` | | ✅ |
-| `owner` | The owner of the attribute group | `Email` | | ✅ |
-| `description` | A description of the attribute group | `string` | | ❌ |
-| `ttl` | Time-to-live for attributes in the Profiles Store | `timedelta` | | ❌ |
-| `attributes` | List of attributes to calculate | list of `Attribute` | | ✅ |
-| `online` | Calculate attributes (`True`) or not (`False`) | `bool` | `True` | ❌ |
-| `backfill_since_tstamp` | How far in time to backfill from | `datetime` | | ❌ |
-
-Use the `online` property to control whether Signals should actively compute the attributes, or just register the configuration. If you only want to publish the attribute group definitions without calculating attribute values yet, set `online=False`.
-
-</TabItem>
-</Tabs>
-
-### Attribute keys
-
-All attribute groups need an [attribute key](/docs/signals/concepts/index.md#attribute-keys). See [Attribute keys](/docs/signals/attributes/attribute-keys/index.md) for details on using built-in keys and creating custom ones.
-
-### Attribute lifetimes
+### Set attribute lifetimes and other options
 
 For stream attribute groups, data retention is controlled by the [period](/docs/signals/attributes/attributes/index.md#set-the-period) configured on each attribute. Attributes with a rolling period retain data for the duration of that period. Attributes with a **Lifetime** period use a configurable TTL (time-to-live) to control how long stale values persist.
 
@@ -234,7 +207,27 @@ stream_attribute_group = StreamAttributeGroup(
 </TabItem>
 </Tabs>
 
-## Test attribute definitions
+#### Attribute group options
+
+In Console, you set the attribute group options in the attribute group form, as described in [Choose a data source](#choose-a-data-source) and [Backfill attributes](#backfill-attributes). With the Python SDK, `StreamAttributeGroup` accepts these arguments:
+
+| Argument | Description | Type | Default | Required? |
+| --- | --- | --- | --- | --- |
+| `name` | The name of the attribute group | `string` | | ✅ |
+| `version` | The version of the attribute group | `int` | 1 | ❌ |
+| `attribute_key` | The attribute key associated with the attribute group | `AttributeKey` | | ✅ |
+| `owner` | The owner of the attribute group | `Email` | | ✅ |
+| `description` | A description of the attribute group | `string` | | ❌ |
+| `ttl` | Time-to-live for attributes in the Profiles Store | `timedelta` | | ❌ |
+| `attributes` | List of attributes to calculate | list of `Attribute` | | ✅ |
+| `online` | Calculate attributes (`True`) or not (`False`) | `bool` | `True` | ❌ |
+| `backfill_since_tstamp` | How far in time to backfill from | `datetime` | | ❌ |
+
+Use the `online` property to control whether Signals should actively compute the attributes, or just register the configuration. If you only want to publish the attribute group definitions without calculating attribute values yet, set `online=False`.
+
+For the `ExternalBatchAttributeGroup` arguments, see [Sync warehouse tables](/docs/signals/attributes/warehouse-config/index.md).
+
+### Test attribute definitions
 
 After defining one or more [attributes](/docs/signals/attributes/attributes/index.md) for stream attribute groups, you can test the configuration before publishing. This outputs a table of attributes calculated from your `atomic` events table, using a random subset of events from the last hour.
 
@@ -265,7 +258,7 @@ sp_signals = Signals(
     org_id=os.environ["SNOWPLOW_ORG_ID"],
 )
 
-# my_attribute_group: the group from Define the attribute group
+# my_attribute_group: the group from Add attributes
 test_data = sp_signals.test(
     attribute_group=my_attribute_group,
     app_ids=["website"]
@@ -293,7 +286,9 @@ If you don't specify a version, Signals retrieves the latest version.
 </TabItem>
 </Tabs>
 
-## Publish attribute groups
+### Publish the attribute group {#publish-attribute-groups}
+
+Publish the attribute group to start calculating attributes or syncing tables, then check the values.
 
 <Tabs groupId="signals-impl" queryString>
 <TabItem value="console" label="Console" default>
@@ -332,62 +327,23 @@ sp_signals.publish([
 </TabItem>
 </Tabs>
 
-Once published, Signals starts calculating attribute values and storing them in the Profiles Store. To use them, [retrieve the attributes in your application](/docs/signals/applications/retrieve-attributes/index.md), typically via a [service](/docs/signals/applications/services/index.md).
+Once published, Signals starts calculating attribute values and storing them in the Profiles Store. To check that the attribute group works:
 
-## Versioning
+* [Retrieve the attributes](/docs/signals/applications/retrieve-attributes/index.md) for a known attribute key ID, such as your own `domain_sessionid`, and check the values. Applications typically read attributes through a [service](/docs/signals/applications/services/index.md).
+* Without a warehouse connection, watch the values update in the [Snowplow Inspector](/docs/testing/snowplow-inspector/signals-integration/index.md) as you generate events.
+* For a stream attribute group with backfill, the attribute group's details page in Console shows a **Backfill in progress** status bar until the historical values have synced.
 
-Attribute groups are versioned, which allows you to iterate on definitions without breaking downstream processes. You'll select specific attribute group versions when you define [services](/docs/signals/applications/services/index.md).
+To change a published attribute group, or to unpublish or delete it, see [Publish and manage Signals configuration](/docs/signals/publish/index.md).
 
-<Tabs groupId="signals-impl" queryString>
-<TabItem value="console" label="Console" default>
+</Steps>
 
-All attribute groups start as `v1`. If you make changes to the definition, the version is automatically incremented when you edit and republish.
+## Troubleshooting
 
-</TabItem>
-<TabItem value="sdk" label="Python SDK">
+These errors come from the Signals API, so you see them with the Python SDK or the API.
 
-Use `version=1` for the first version. After publishing, if you want to change the definition, increment the version number manually.
-
-</TabItem>
-</Tabs>
-
-## Delete an attribute group
-
-<Tabs groupId="signals-impl" queryString>
-<TabItem value="console" label="Console" default>
-
-To unpublish or delete an attribute group, click the `⋮` button on the group details page.
-
-![Attribute group management menu showing Edit, Unpublish, and Delete options](../../images/attribute-group-edit-delete.png)
-
-Unpublishing is version specific. It stops Signals from calculating attributes for that version, but existing attribute values remain in your Profiles Store. You can republish it later if needed.
-
-Choose **Delete** to permanently delete all versions of the attribute group, along with attribute values in your Profiles Store for this group.
-
-If the attribute group version is used by a [service](/docs/signals/concepts/index.md#services), you'll need to update the service definition before unpublishing or deleting.
-
-If the attribute group version is used by a published [intervention](/docs/signals/concepts/index.md#interventions), deleting or unpublishing it will unpublish the intervention.
-
-If the attribute group version is used by any version of a [predictive attribute](/docs/signals/predictive-attributes/index.md), published or not, you can't delete it. You also can't unpublish it while that predictive attribute is published.
-
-</TabItem>
-<TabItem value="sdk" label="Python SDK">
-
-Use `unpublish()` to stop active calculation without losing the attribute group definition. You can republish it later if needed.
-
-Use `delete()` to permanently remove the attribute group and its calculated attribute values from the Profiles Store. You must unpublish before deleting.
-
-If any version of a [predictive attribute](/docs/signals/predictive-attributes/index.md) uses the attribute group version, published or not, you can't delete it. You also can't unpublish it while that predictive attribute is published.
-
-```python
-# sp_signals and my_attribute_group: from Publish attribute groups
-
-# Unpublish
-sp_signals.unpublish([my_attribute_group])
-
-# Delete permanently (must unpublish first)
-sp_signals.delete([my_attribute_group])
-```
-
-</TabItem>
-</Tabs>
+* `This functionality is not available because there is no destination connection set up.`: Signals has no warehouse connection. Testing attribute definitions, backfill, and warehouse attribute groups need one. Add a warehouse connection, as described in [Set up Signals](/docs/signals/setup/index.md), or publish without backfill and check the values in the [Snowplow Inspector](/docs/testing/snowplow-inspector/signals-integration/index.md).
+* `Attribute groups keyed on snowplow_id can only be stream groups for now: external batch and backfill are not supported yet.`: the attribute group uses the `snowplow_id` key with a warehouse source or backfill. Remove `backfill_since_tstamp`, or choose a different [attribute key](/docs/signals/attributes/attribute-keys/index.md).
+* `Attribute key '<name>' does not exist`: the attribute group refers to a custom attribute key that isn't in Signals. Create the key first, or pass the `AttributeKey` to `publish()` in the same list as the attribute group.
+* `Cannot update published attribute group`: the version you're publishing is already published, and Signals doesn't change a published version. Increment `version`, as described in [Publish and manage Signals configuration](/docs/signals/publish/index.md#publish-a-new-version).
+</content>
+</invoke>

@@ -3,7 +3,7 @@ title: "Read Signals experiment results in Console"
 sidebar_position: 25
 sidebar_label: "Read results"
 description: "Read a Signals experiment's results in Snowplow Console: users entered, the traffic split, each goal's change against the control, and when Signals calls a winner."
-keywords: ["signals experiments", "a/b testing", "experiment results", "winner", "sample ratio mismatch", "bayesian"]
+keywords: ["signals experiments", "a/b testing", "experiment results", "winner", "sample ratio mismatch"]
 date: "2026-12-03"
 content_type: how-to
 ---
@@ -12,7 +12,7 @@ content_type: how-to
 Signals experiments are in preview. Console screens and behavior can change.
 :::
 
-Signals measures each goal in your warehouse, and shows the results on the experiment's **Results** tab in Console. Goal results update every hour. The statistics are Bayesian: for each variant, you get the likely change against the control and the chance the variant is better.
+Signals measures each goal in your warehouse, and shows the results on the experiment's **Results** tab in Console. Goal results update every hour. For each variant, you get the likely change against the control, and the chance the variant is better.
 
 Wait for Console to call a winner before you act. Early numbers swing on noise, so a variant that looks ahead in the first days often isn't.
 

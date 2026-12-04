@@ -289,6 +289,8 @@ The two datasets won't match exactly. Explain each difference before you accept 
 
 ### Model the data
 
+This step is optional, but it makes the next step easier. Without it, you can define the customer entity and attributes in CustomerLake directly on the `events` table, and write the session and user logic yourself. The rest of this guide uses the package's tables.
+
 Install the [Unified Digital dbt package](/docs/modeling-your-data/modeling-your-data-with-dbt/dbt-models/dbt-unified-data-model/index.md). It supports Databricks and is part of a paid add-on. It builds these tables from the `events` table:
 
 - `snowplow_unified_views`: one row per page view or screen view
@@ -343,8 +345,8 @@ The example audience is lapsed engaged users: known users who had at least three
     *An audience page: its size, its size over time, and the rules that define it.*
 
 5. Sync the audience to Braze:
-    1. In CustomerLake, set up a connection to Braze.
-    2. Map the customer entity's user ID to the identifier Braze uses for the same user.
+    1. In CustomerLake, set up a connection to Braze, and create a new sync.
+    2. Configure the sync: choose **User properties** or **Cohort memberships**, and map the customer entity's user ID to the identifier Braze uses for the same user.
     3. Run the sync, manually or on a schedule. Match the schedule to how often your dbt models refresh. An audience is only as fresh as the tables behind it.
 
     ![Databricks CustomerLake, the Create connector page listing destinations, with Braze among them](images/customerlake-connector-braze.png)

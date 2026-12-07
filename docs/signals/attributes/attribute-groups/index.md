@@ -182,6 +182,7 @@ This table lists all available arguments for `StreamAttributeGroup`:
 | `description` | A description of the attribute group | `string` | | ❌ |
 | `ttl` | Time-to-live for attributes in the Profiles Store | `timedelta` | | ❌ |
 | `attributes` | List of attributes to calculate | list of `Attribute` | | ✅ |
+| `formula_attributes` | List of [formula attributes](/docs/signals/attributes/formula-attributes/index.md) to calculate when the group is read | list of `FormulaAttribute` | | ❌ |
 | `online` | Calculate attributes (`True`) or not (`False`) | `bool` | `True` | ❌ |
 | `backfill_since_tstamp` | How far in time to backfill from | `datetime` | | ❌ |
 

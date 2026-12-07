@@ -140,6 +140,7 @@ This table lists all available arguments for `ExternalBatchAttributeGroup`:
 | `backfill_since_tstamp` | The earliest timestamp from which to read rows on the first sync. Accepts tz-aware or naive UTC `datetime`; tz-aware is recommended. | `datetime` | ✅ |
 | `refresh_rate` | How frequently the attribute group should be synced (e.g. `timedelta(hours=1)`, `timedelta(hours=6)`, `timedelta(days=1)`). Defaults to hourly. | `timedelta` | ❌ |
 | `fields` | The list of `Field` objects defining which columns to sync | `list` | ✅ |
+| `formula_attributes` | The list of [`FormulaAttribute`](/docs/signals/attributes/formula-attributes/index.md) objects to calculate from the fields when the group is read | `list` | ❌ |
 | `description` | A description of the attribute group | `string` | ❌ |
 | `owner` | The owner of the attribute group | `string` | ❌ |
 

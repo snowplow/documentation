@@ -329,6 +329,8 @@ sp_signals.publish([
 ])
 ```
 
+Publishing an attribute group replaces its [formula attributes](/docs/signals/attributes/formula-attributes/index.md) with the ones in its `formula_attributes` list. A group published without `formula_attributes` loses any formula attributes added in Console.
+
 </TabItem>
 </Tabs>
 

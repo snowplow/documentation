@@ -20,6 +20,8 @@ import TabItem from '@theme/TabItem';
 
 Attribute calculation starts when the definitions are published, and values are not backdated.
 
+To combine attributes, for example as a ratio, see [Define formula attributes](/docs/signals/attributes/formula-attributes/index.md).
+
 ## Configure the attribute
 
 Every attribute requires an [aggregation](#choose-an-aggregation) to calculate. You can optionally restrict which [events](#select-events) are included — leave the event filter empty to include all event types. Most aggregations also operate on a [property](#select-a-property) of those events. The [time period](#set-the-period) and [criteria](#filter-with-criteria) settings are optional refinements.

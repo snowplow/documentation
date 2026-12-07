@@ -2,7 +2,7 @@
 title: "Define formula attributes"
 sidebar_position: 15
 sidebar_label: "Formula attributes"
-description: "Calculate a value from other attributes in the same attribute group each time the group is read, such as a ratio, a difference, or a true/false check. Formula attributes aren't stored."
+description: "Calculate a value from other attributes in the same attribute group each time the group is read, such as a ratio, a difference, or a true/false check."
 keywords: ["formula attributes", "derived attributes", "calculated attributes", "ratios", "attribute groups", "python sdk formula attributes"]
 date: "2026-12-04"
 content_type: how-to
@@ -13,12 +13,12 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 ```
 
-A formula attribute calculates a value from other attributes in the same [attribute group](/docs/signals/concepts/index.md#attribute-groups). Signals works out the formula attribute each time the group is read, from the values the other attributes have at that moment. Formula attributes aren't stored.
+A formula attribute calculates a value from other attributes in the same [attribute group](/docs/signals/concepts/index.md#attribute-groups). Signals works out the formula attribute each time the group is read, from the values the other attributes have at that moment.
 
 Use a formula attribute when the value you need is a combination of attributes you already calculate. For example:
 
 * A ratio: `purchases / page_views`
-* A difference that can't go below zero: `MAX(carts_created - purchases, 0)`
+* A difference with a minimum of zero: `MAX(carts_created - purchases, 0)`
 * A true/false check: `carts_abandoned > 0 AND purchases = 0`
 * A comparison with a text value: `plan = 'gold'`
 
@@ -33,27 +33,21 @@ To add a formula attribute, you'll need:
 
 {/* TODO: once the Python SDK release with FormulaAttribute is out, say "`snowplow-signals` version X or later" here. */}
 
-## Steps
-
-Formula attributes are saved, versioned, and published with the rest of the attribute group.
-
-<Steps>
-
-### Add the formula attribute
-
-Give the formula attribute a name, a formula, and optionally a fallback value and a description. The name must be unique among the group's attributes, fields, and formula attributes, and can contain letters, numbers, and underscores. The fallback value is returned when the formula can't produce a result, for example when it divides by zero.
+## Add formula attributes to the attribute group
 
 <Tabs groupId="signals-impl" queryString>
 <TabItem value="console" label="Console" default>
 
-Open the attribute group, go to the **Formula attributes** section, and click **Add formula attribute**. Fill in the **Name**, **Formula**, **Fallback value (optional)**, and **Description (optional)** fields.
+Open the attribute group, go to **Formula attributes**, and click **Add formula attribute**. Enter a **Name** and a **Formula**, and optionally a **Fallback value** and a **Description**. Console checks the formula as you type and shows its result type.
 
-Console checks the formula as you type. It underlines any part of the formula it can't read, and shows the type of the result: **Whole number**, **Decimal**, or **True/false**. Click **Formula help** to see examples of each kind of formula.
+![Formula attributes section of an attribute group, with a cart abandonment rate formula and a Decimal result type](../../images/formula-attributes-console.png)
+
+Click **Formula help** for examples of each kind of formula.
 
 </TabItem>
 <TabItem value="sdk" label="Python SDK">
 
-Pass a list of `FormulaAttribute` objects as the `formula_attributes` argument of the attribute group:
+Add `FormulaAttribute` objects to the group's `formula_attributes`:
 
 ```python
 from snowplow_signals import FormulaAttribute, StreamAttributeGroup, domain_userid
@@ -79,23 +73,21 @@ my_attribute_group = StreamAttributeGroup(
 )
 ```
 
-The [formula attributes reference](/docs/signals/attributes/formula-attributes/reference/index.md#formula-attribute-fields) lists the arguments of `FormulaAttribute`.
-
 </TabItem>
 </Tabs>
 
-### Publish the attribute group
+The fallback value is returned when the formula has no result, for example when it divides by zero or when none of the formula's attributes has a value for the user. The [reference](/docs/signals/attributes/formula-attributes/reference/index.md) lists every field and what a formula can contain.
 
-Publish the attribute group as usual. See [Publish attribute groups](/docs/signals/attributes/attribute-groups/index.md#publish-attribute-groups). Signals checks every formula when you publish, and rejects the group with an error for each formula it can't use.
+## Publish the attribute group
+
+[Publish the attribute group](/docs/signals/attributes/attribute-groups/index.md#publish-attribute-groups) as usual. Its formula attributes are versioned and published with it.
 
 {/* TODO: once the Python SDK release with FormulaAttribute is out, replace "Versions of the Python SDK without FormulaAttribute" with "Python SDK versions before X". */}
 
-:::warning[Publishing replaces formula attributes]
+:::warning[Publishing from the Python SDK replaces formula attributes]
 Publishing an attribute group replaces all its formula attributes with the ones you send. If you publish a group from the Python SDK without `formula_attributes`, the group loses any formula attributes added in Console. Versions of the Python SDK without `FormulaAttribute` always publish groups without them.
 :::
 
-### Check the formula attribute's value
+## Check the value
 
-[Retrieve the attribute group's attributes](/docs/signals/applications/retrieve-attributes/index.md) for a user you know has values for the formula's attributes. The response includes the formula attribute under its name, next to the group's other attributes.
-
-</Steps>
+[Retrieve the group's attributes](/docs/signals/applications/retrieve-attributes/index.md) for a user with values for the formula's attributes. The formula attribute appears under its name: for a user with `carts_created` of `4` and `purchases` of `1`, `cart_abandonment_rate` is `0.75`.

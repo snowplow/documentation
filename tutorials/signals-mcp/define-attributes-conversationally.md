@@ -110,6 +110,6 @@ Published tut_mcp_session_metrics version 1. Signals is now calculating the
 three attributes from your live event stream.
 ```
 
-Publishing deploys the configuration to the Signals streaming engine. From this moment on, every page view event flowing through your pipeline updates the three attributes for its session. Stream attribute groups only process events from the publish time onwards, unless you configured a [backfill](/docs/signals/attributes/attribute-groups/#backfill-attributes) — see the [configuration workflow](/docs/signals/attributes/#configuration-workflow) for how the lifecycle fits together.
+Publishing deploys the configuration to the Signals streaming engine. From this moment on, every page view event flowing through your pipeline updates the three attributes for its session. Stream attribute groups only process events from the publish time onwards, unless you configured a [backfill](/docs/signals/attributes/attribute-groups/#backfill-attributes) — see [Publish and manage Signals configuration](/docs/signals/publish/) for how the lifecycle fits together.
 
 The assistant says it's published. Next, you'll confirm that independently in Console, and watch the attribute values change in real time.

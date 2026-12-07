@@ -1,7 +1,7 @@
 ---
-title: "Retrieve predictive attribute scores in your application"
-sidebar_position: 26
-sidebar_label: "Retrieve predictive attribute scores"
+title: "Retrieve predictive attribute scores"
+sidebar_position: 40
+sidebar_label: "Retrieve predictive scores"
 description: "Score a session in real time with a published Snowplow Signals predictive attribute, using the Python SDK, Node.js SDK, or Signals API."
 keywords: ["predictive attribute", "propensity score", "real-time scoring", "signals python sdk", "signals node sdk"]
 date: "2026-10-26"

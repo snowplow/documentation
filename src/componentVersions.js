@@ -26,6 +26,9 @@ export const versions = {
   dataflowRunner: '0.7.10',
   snowbridge: '6.3.0',
 
+  // Identities
+  identities: '2.0.0',
+
   // Loaders
   bqLoader: '2.2.2',
   bqLoader1x: '1.7.2',

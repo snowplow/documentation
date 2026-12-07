@@ -150,6 +150,12 @@
       "component": "lakeLoader",
       "since": "0.16.0",
       "href": "/docs/api-reference/loaders-storage-targets/lake-loader/table-layout/"
+    },
+    "identities-corrections": {
+      "label": "Identities: corrections and correction events",
+      "component": "identities",
+      "since": "2.0.0",
+      "href": "/docs/identities/concepts/corrections/"
     }
   }
 }

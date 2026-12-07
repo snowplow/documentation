@@ -1,27 +1,40 @@
 ---
 title: "Define attributes in Signals"
 sidebar_position: 20
-sidebar_label: "Define attributes"
+sidebar_label: "Attributes overview"
 description: "Define attributes within attribute groups to calculate behavioral data from real-time streams or your warehouse, then test and publish the configuration to Signals."
 keywords: ["attributes", "attribute groups", "attribute keys", "warehouse configuration", "configuration workflow", "publish"]
+date: "2026-03-03"
 content_type: landing
 pagination_prev: signals/attributes/warehouse-config/index
 ---
 
+[Attributes](/docs/signals/concepts/index.md#attribute-groups) are the behavioral facts you want Signals to calculate, such as a user's page view count or lifetime value. You define attributes within attribute groups, then publish the groups so Signals starts populating the Profiles Store.
+
 You can define attributes in Console, with the [Python SDK](/docs/signals/connection/reference/index.md#python-sdk), or with your coding agent through the [Snowplow MCP server](/docs/ai/snowplow-mcp/index.md). The Node.js SDK only retrieves attribute values.
 
-[Attributes](/docs/signals/concepts/index.md#attribute-groups) are the behavioral facts you want Signals to calculate, such as a user's page view count or lifetime value.
-
-Attributes are defined within [attribute groups](/docs/signals/attributes/attribute-groups/index.md). Each group specifies an [attribute key](/docs/signals/attributes/attribute-keys/index.md) (the identifier to calculate against), the [attributes](/docs/signals/attributes/attributes/index.md) to compute, and a data source — either a real-time event stream or a [warehouse table](/docs/signals/attributes/warehouse-config/index.md).
-
-This section covers the definition workflow:
-* [Attribute groups](/docs/signals/attributes/attribute-groups/index.md): create a group, choose a data source, and publish it
-* [Attribute properties](/docs/signals/attributes/attributes/index.md): configure the individual calculations within a group
-* [Formula attributes](/docs/signals/attributes/formula-attributes/index.md): combine attributes in the same group, for example as a ratio
-* [Attribute keys](/docs/signals/attributes/attribute-keys/index.md): use built-in identifiers or define custom ones
-* [Warehouse configuration](/docs/signals/attributes/warehouse-config/index.md): sync pre-calculated warehouse tables to Signals
+| I want to | Go to |
+| --- | --- |
+| Choose the identifier attributes are calculated against | [Choose an attribute key](/docs/signals/attributes/attribute-keys/index.md) |
+| Create an attribute group, test it, and publish it | [Define attribute groups](/docs/signals/attributes/attribute-groups/index.md) |
+| Set the aggregation, events, property, period, and criteria for an attribute | [Configure attributes](/docs/signals/attributes/attributes/index.md) |
+| Calculate a value from other attributes in the group, such as a ratio | [Define formula attributes](/docs/signals/attributes/formula-attributes/index.md) |
+| Sync pre-calculated values from a warehouse table | [Sync warehouse tables to Signals](/docs/signals/attributes/warehouse-config/index.md) |
+| Calculate attributes per person across devices and identifiers | [Calculate attributes per person with identity resolution](/docs/signals/attributes/identity-resolution/index.md) |
+| Version, unpublish, or delete an attribute group | [Publish and manage Signals configuration](/docs/signals/publish/index.md) |
+| Score how likely each session is to reach a goal, such as a purchase | [Define predictive attributes in Signals](/docs/signals/predictive-attributes/index.md) |
 
 To consume the calculated values in your applications, see [Use in your application](/docs/signals/applications/index.md).
+
+## Plan an attribute group
+
+Make the decisions for an attribute group in this order, because each one limits the next:
+
+1. **Attribute key**: the identifier Signals calculates attributes against, such as a session, a device, a logged-in user, or a person. Your application reads the attributes by the same key. See [Choose an attribute key](/docs/signals/attributes/attribute-keys/index.md).
+2. **Data source**: a real-time event stream, optionally with a backfill from your warehouse, or a pre-calculated [warehouse table](/docs/signals/attributes/warehouse-config/index.md). Attribute groups keyed on `snowplow_id` can only use the event stream.
+3. **Attributes**: for a stream source, the [attributes](/docs/signals/attributes/attributes/index.md) to calculate. For a warehouse source, the table columns to sync.
+
+[Define attribute groups](/docs/signals/attributes/attribute-groups/index.md) walks through these decisions in Console and with the Python SDK, then tests and publishes the group.
 
 ## Ways to define attributes
 
@@ -35,18 +48,3 @@ You can also use the [Signals API](/docs/signals/connection/index.md#signals-api
 To define attributes by describing them in plain language, use the [Snowplow Assistant](/docs/ai/console-agent/index.md) in Console, or connect your own AI assistant to the [Snowplow MCP server](/docs/ai/snowplow-mcp/index.md). The assistant drafts, tests, and publishes attribute groups and services for you. In a coding agent, run `npx plugins add snowplow/skills` to install the MCP server and the Snowplow [skills](/docs/ai/skills/index.mdx). See the [conversational Signals tutorial](/tutorials/signals-mcp/introduction) for a walkthrough.
 
 ![Signals section of the Console navigation sidebar showing Overview, Attribute groups, Services, Attribute keys, and Interventions as menu items](../images/console-navbar.png)
-
-## Configuration workflow
-
-Attribute groups move through the same lifecycle whether you manage them in Console or with the Python SDK:
-
-1. **Define**: [create the attribute group](/docs/signals/attributes/attribute-groups/index.md#define-the-attribute-group), choosing its data source, attribute key, and attributes. In Console, new attribute groups are saved as drafts, so you can edit them freely before publishing.
-2. **Test**: [preview the attribute values](/docs/signals/attributes/attribute-groups/index.md#test-attribute-definitions) the group would produce, calculated from recent events in your warehouse. Without a warehouse connection, publish the group and check the values in the [Snowplow Inspector](/docs/testing/snowplow-inspector/signals-integration/index.md) instead.
-3. **Publish**: [apply the configuration](/docs/signals/attributes/attribute-groups/index.md#publish-attribute-groups) to your Signals infrastructure. Signals starts calculating attributes, or syncing warehouse tables, and populating the Profiles Store. Definitions only take effect once published: values are calculated from this point onwards, unless you've configured a backfill.
-4. **Update**: editing a published attribute group creates a new [version](/docs/signals/attributes/attribute-groups/index.md#versioning), leaving the published version unchanged. This means you can iterate on definitions without breaking downstream processes, then migrate consumers by updating your [service](/docs/signals/applications/services/index.md) definitions.
-5. **Unpublish**: [stop calculation](/docs/signals/attributes/attribute-groups/index.md#delete-an-attribute-group) for a specific version without losing its definition. Existing values remain in the Profiles Store, and you can republish later.
-6. **Delete**: permanently remove all versions of the group, along with its calculated values in the Profiles Store. Attribute groups must be unpublished before they can be deleted.
-
-[Interventions](/docs/signals/interventions/index.md) follow the same lifecycle. [Services](/docs/signals/applications/services/index.md) are simpler: they're published automatically as soon as they're created, and aren't versioned.
-
-Each page in this section, along with the services and interventions pages, documents the Console and Python SDK specifics for these steps. [Publish and manage Signals configuration](/docs/signals/publish/index.md) covers how the steps differ for each resource, and how resources depend on each other.

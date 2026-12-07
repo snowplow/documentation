@@ -34,6 +34,9 @@ export const componentInfo = {
   enrich: { label: 'Enrich', href: '/docs/api-reference/enrichment-components/' },
   snowbridge: { label: 'Snowbridge', href: '/docs/api-reference/snowbridge/' },
 
+  // Identities
+  identities: { label: 'Identities', href: '/docs/identities/' },
+
   // Loaders
   bqLoader: { label: 'BigQuery Loader', href: '/docs/api-reference/loaders-storage-targets/bigquery-loader/' },
   rdbLoader: { label: 'RDB Loader', href: '/docs/api-reference/loaders-storage-targets/snowplow-rdb-loader/' },

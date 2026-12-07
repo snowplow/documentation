@@ -1,7 +1,7 @@
 ---
 title: "Calculate attributes per person with identity resolution"
-sidebar_position: 25
-sidebar_label: "Identity resolution"
+sidebar_position: 40
+sidebar_label: "Calculate attributes per person"
 description: "Calculate attributes per person with the Snowplow ID from Identities, and read them in your application with whichever identifier it already has, such as a cookie ID or a user ID."
 keywords: ["identity resolution", "identity stitching", "snowplow_id", "Snowplow ID", "Identities", "lookup identifiers", "cross-device"]
 date: "2026-10-14"
@@ -27,6 +27,10 @@ Attributes start empty and build up from the events processed after you publish 
 
 Identity resolution works best today for people who browse anonymously and then log in on the same device, and for people who move between your own sites. Logging in to an existing account from another device is [partly supported](#cross-device), with full support coming soon. See [Supported use cases](#supported-use-cases) for what a read returns in each case.
 
+## Before you begin
+
+To use identity resolution, you need Identities set up on the same pipeline as your Signals deployment, with the identifiers you want to read by in its configuration, and that configuration finished deploying. You can set it up yourself in Console. See [Configure Identities](/docs/identities/configuration/index.md), and for advice on picking identifiers, [Choosing identifiers](/docs/identities/configuration/choosing-identifiers/index.md).
+
 ## How identity resolution works
 
 Identities resolves each event to a Snowplow ID and attaches it to the event in the [identity entity](/docs/identities/concepts/index.md#identity-entity). Signals includes a built-in `snowplow_id` [attribute key](/docs/signals/attributes/attribute-keys/index.md) that reads the Snowplow ID from that entity, so you can calculate attributes per person instead of per device or per session.
@@ -38,12 +42,6 @@ When you read by a lookup identifier, Signals returns the attributes of the pers
 ![Diagram: one person's domain_userid, user_id, and hashed_email arrive on events. Identities stamps a Snowplow ID on each event, Signals calculates attributes per Snowplow ID, and your application reads them by any lookup identifier instead of the Snowplow ID. Each lookup identifier reads the person it was most recently seen with.](../../images/identity-resolution-overview.svg)
 
 For examples of what a read returns, see [Supported use cases](#supported-use-cases).
-
-## Before you start
-
-To use identity resolution, you need Identities set up on the same pipeline as your Signals deployment, with the identifiers you want to read by in its configuration, and that configuration finished deploying. You can set it up yourself in Console. See [Configure Identities](/docs/identities/configuration/index.md), and for advice on picking identifiers, [Choosing identifiers](/docs/identities/configuration/choosing-identifiers/index.md).
-
-{/* TODO: add the minimum Signals and Python SDK versions. */}
 
 ## Configure the snowplow_id attribute key
 
@@ -162,33 +160,7 @@ person_attribute_group = StreamAttributeGroup(
 
 ## Retrieve attributes by a lookup identifier
 
-Read attributes keyed on `snowplow_id` the same way as any other attributes, using a [service or an attribute group](/docs/signals/applications/retrieve-attributes/index.md). Set `attribute_key` to the lookup identifier's name, such as `domain_userid`, and `identifier` to its value:
-
-<Tabs groupId="signals-retrieve" queryString>
-<TabItem value="python" label="Python" default>
-
-```python
-# sp_signals: the client from Connect to Signals
-attributes = sp_signals.get_service_attributes(
-    name="my_service",
-    attribute_key="domain_userid",
-    identifier="218e8926-3858-431d-b2ed-66da03a1cbe5",
-)
-```
-
-</TabItem>
-<TabItem value="nodejs" label="Node.js">
-
-```typescript
-const attributes = await signals.getServiceAttributes({
-  name: "my_service",
-  attribute_key: "domain_userid",
-  identifier: "218e8926-3858-431d-b2ed-66da03a1cbe5",
-});
-```
-
-</TabItem>
-</Tabs>
+Read attributes keyed on `snowplow_id` the same way as any other attributes, with the attribute key set to a lookup identifier's name, such as `domain_userid`, and the identifier set to its value. See [Read by a lookup identifier](/docs/signals/applications/retrieve-attributes/index.md#read-by-a-lookup-identifier) for the code.
 
 A read returns the attributes of the person the identifier was most recently seen with. If Signals hasn't seen the identifier on an event yet, or its link has [expired](#decide-which-identifiers-to-use), each attribute is `null`. Reading by any attribute key other than `snowplow_id` or one of its lookup identifiers returns an HTTP 400 error that lists the ones you can use.
 
@@ -201,7 +173,7 @@ After a [merge](#cross-device), an identifier keeps returning the Snowplow ID th
 :::warning[Only read by identifiers you've verified]
 Signals links an identifier to a person based on the identifiers that arrive on your events, and doesn't check who sent them. If someone sends events from their own browser that carry another user's identifier, such as that user's email address, Identities can link their browser's `domain_userid` to the other user's Snowplow ID. A read by that `domain_userid` then returns the other user's attributes.
 
-Reading attributes needs an API key, so reads run on your backend. Before your backend shows a person's attributes to the user, or acts on them in a reply, check that the identifier belongs to that user, for example a `user_id` from an authenticated session. Treat reads by an anonymous ID as unverified.
+Before your backend shows a person's attributes to the user, or acts on them in a reply, check that the identifier belongs to that user, for example a `user_id` from an authenticated session. Treat reads by an anonymous ID as unverified. A [public service](/docs/signals/applications/retrieve-attributes/index.md#retrieve-from-a-website-or-mobile-app) keyed on `snowplow_id` lets anyone who holds a lookup identifier read the whole person's attributes, so only include attributes that are safe to show to that browser or device.
 :::
 
 ## Supported use cases

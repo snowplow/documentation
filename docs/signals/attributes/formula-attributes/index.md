@@ -1,6 +1,6 @@
 ---
 title: "Define formula attributes"
-sidebar_position: 15
+sidebar_position: 35
 sidebar_label: "Formula attributes"
 description: "Calculate a value from other attributes in the same attribute group each time the group is read, such as a ratio, a difference, or a true/false check."
 keywords: ["formula attributes", "derived attributes", "calculated attributes", "ratios", "attribute groups", "python sdk formula attributes"]

@@ -265,7 +265,7 @@ Attributes [synced from warehouse tables](/docs/signals/attributes/warehouse-con
 
 Each update resets the expiry timer, so a profile that keeps returning stays in the Profiles Store while it's active. A visitor who views one page and never returns keeps their data for the full TTL or period. On many websites these one-off visitors are most of the profiles, so the longest-lived attribute in a group decides most of its memory. After you publish an attribute group, memory grows until the first keys expire, then levels off: for a group with a 90-day window, expect about three months of growth.
 
-To reduce the memory your attribute groups use, see [Reduce Profiles Store memory](/docs/signals/attributes/reduce-profiles-store-memory/index.md).
+To see how much memory each attribute group uses, open the **Storage** tab under **Signals** > **Overview** in Console. To reduce it, see [Reduce Profiles Store memory](/docs/signals/attributes/reduce-profiles-store-memory/index.md).
 
 For an overview of what these attributes are used for, see [real-time attributes](https://signals.snowplow.io/products/real-time-attributes?utm_source=docs.snowplow.io&utm_medium=referral) on the Signals site.
 

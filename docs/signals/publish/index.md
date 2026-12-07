@@ -141,7 +141,7 @@ sp_signals.unpublish([my_attribute_group])
 
 ### Delete a resource
 
-Deleting an attribute group permanently removes all its versions. Its attribute values stay in the Profiles Store until they expire.
+Deleting an attribute group permanently removes all its versions. Its attribute values stay in the Profiles Store until they expire, and the **Storage** tab under **Signals** > **Overview** shows them as deleted attributes until then.
 
 <Tabs groupId="signals-impl" queryString>
 <TabItem value="console" label="Console" default>

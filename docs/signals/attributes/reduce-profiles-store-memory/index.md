@@ -23,6 +23,14 @@ Changing an attribute's definition creates a new attribute in the Profiles Store
 
 <Steps>
 
+### Find what uses the most memory
+
+In Console, go to **Signals** > **Overview** and open the **Storage** tab. It shows how much of the Profiles Store's memory Signals data uses, and ranks your attribute groups and agentic contexts by memory. Expand an attribute group with several versions to see how much memory only that version uses, and how much it shares with other versions because their attribute definitions are the same. Under **Worth a look**, the tab points out older versions that are still published beside a newer one, and an attribute that takes far more memory per profile than the others.
+
+![Storage tab in Console: Signals data in Redis split into attribute groups, system data, and overhead; Worth a look naming an older published version and the attribute with the most memory per profile; attribute groups ranked by memory, with one group expanded into its two versions](../../images/storage-usage-tab.png)
+
+Start with the largest attribute groups and the items under **Worth a look**. The figures are estimates from a sample of keys that Signals takes once a day. The Storage tab needs Signals API version 0.15.17 or later.
+
 ### Calculate each attribute on one attribute key
 
 Each attribute key stores its own copy of an attribute, and an event updates every copy whose identifier it carries. Calculating the same attributes on `domain_userid`, on your own user ID, and on `snowplow_id` stores them three times.
@@ -49,7 +57,7 @@ Set the TTL of each lifetime attribute to how long your application uses the val
 
 [Test](/docs/signals/attributes/attribute-groups/index.md#test-attribute-definitions) and [publish](/docs/signals/attributes/attribute-groups/index.md#publish-attribute-groups) each new version, update your [services](/docs/signals/applications/services/index.md) to use it, then unpublish the old version. Changed attributes start empty, unless you [backfill](/docs/signals/attributes/attribute-groups/index.md#backfill-attributes) them from your warehouse.
 
-The old version's values stay in the Profiles Store until they expire, so memory falls gradually, over the longest TTL or period of the old version.
+The old version's values stay in the Profiles Store until they expire, so memory falls gradually, over the longest TTL or period of the old version. The **Storage** tab shows the fall with each daily estimate.
 
 ### Check that your application still gets the values it needs
 

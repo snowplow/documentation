@@ -250,6 +250,21 @@ The Profiles Store is a database where Signals saves all your calculated attribu
 
 The Profiles Store keeps track of current attribute values, and automatically removes old data based on the TTL settings you configure. It acts as the central source of truth for your Signals deployment.
 
+### How attributes are stored
+
+The Profiles Store is a Redis database, and its memory grows with the number of keys it holds. Signals stores each stream attribute separately for every profile, meaning every value of the attribute key, such as one `domain_userid`. How many keys an attribute uses depends on whether it has a [period](/docs/signals/attributes/attributes/index.md#set-the-period):
+
+* A lifetime attribute, one with no period, stores one key per profile. The key expires once its TTL passes without updates. If neither the attribute nor its group sets a TTL, the default is 7 days.
+* A windowed attribute, one with a period, splits the window into about 15 time buckets and stores each bucket as a separate key. A longer window has larger buckets, not more of them. Each bucket expires after the period, and the TTL setting doesn't apply. When your application reads the attribute, Signals combines the buckets inside the window.
+
+Attributes [synced from warehouse tables](/docs/signals/attributes/warehouse-config/index.md) are stored like lifetime attributes, with one key per profile and a default TTL of 365 days.
+
+![Diagram: one page view for domain_userid d123 matches three attributes. A lifetime counter stores one key. A 7-day category count stores up to 15 keys, one per 12-hour bucket. A 90-day unique list stores up to 14 keys, one per 7-day bucket. A read combines the buckets inside the window.](../images/attribute-storage-keys.svg)
+
+Each update resets the expiry timer, so a profile that keeps returning stays in the Profiles Store while it's active. A visitor who views one page and never returns keeps their data for the full TTL or period. On many websites these one-off visitors are most of the profiles, so the longest-lived attribute in a group decides most of its memory. After you publish an attribute group, memory grows until the first keys expire, then levels off: for a group with a 90-day window, expect about three months of growth.
+
+To reduce the memory your attribute groups use, see [Reduce Profiles Store memory](/docs/signals/attributes/reduce-profiles-store-memory/index.md).
+
 For an overview of what these attributes are used for, see [real-time attributes](https://signals.snowplow.io/products/real-time-attributes?utm_source=docs.snowplow.io&utm_medium=referral) on the Signals site.
 
 ## Workflow

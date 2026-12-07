@@ -22,7 +22,7 @@ Attribute groups and interventions move through these stages:
 3. **Publish**: send the configuration to your Signals infrastructure. Signals starts calculating attributes, syncing warehouse tables, or checking intervention criteria from this point. Stream attributes only include earlier events if you configured a [backfill](/docs/signals/attributes/attribute-groups/index.md#backfill-attributes).
 4. **Update**: editing a published resource creates a new version and leaves the published version unchanged. In Console the version number increments automatically. With the SDK, increment `version` yourself.
 5. **Unpublish**: stop one version without losing its definition. Calculated values stay in the Profiles Store, and you can publish the version again later.
-6. **Delete**: permanently remove every version. Deleting an attribute group also removes its values from the Profiles Store. Unpublish an attribute group before you delete it.
+6. **Delete**: permanently remove every version. Deleting an attribute group doesn't remove its values from the Profiles Store: they stay until they expire. Unpublish an attribute group before you delete it.
 
 ## How each resource is published
 

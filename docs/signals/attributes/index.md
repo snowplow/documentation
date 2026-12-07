@@ -17,7 +17,7 @@ Attributes are defined within [attribute groups](/docs/signals/attributes/attrib
 This section covers the definition workflow:
 * [Attribute groups](/docs/signals/attributes/attribute-groups/index.md): create a group, choose a data source, and publish it
 * [Attribute properties](/docs/signals/attributes/attributes/index.md): configure the individual calculations within a group
-* [Plan attribute storage](/docs/signals/attributes/plan-attribute-storage/index.md): understand how periods, TTLs, aggregations, and attribute keys affect memory in the Profiles Store
+* [Reduce Profiles Store memory](/docs/signals/attributes/reduce-profiles-store-memory/index.md): change attribute keys, periods, and criteria so your attribute groups use less memory
 * [Attribute keys](/docs/signals/attributes/attribute-keys/index.md): use built-in identifiers or define custom ones
 * [Warehouse configuration](/docs/signals/attributes/warehouse-config/index.md): sync pre-calculated warehouse tables to Signals
 
@@ -45,7 +45,7 @@ Attribute groups move through the same lifecycle whether you manage them in Cons
 3. **Publish**: [apply the configuration](/docs/signals/attributes/attribute-groups/index.md#publish-attribute-groups) to your Signals infrastructure. Signals starts calculating attributes, or syncing warehouse tables, and populating the Profiles Store. Definitions only take effect once published: values are calculated from this point onwards, unless you've configured a backfill.
 4. **Update**: editing a published attribute group creates a new [version](/docs/signals/attributes/attribute-groups/index.md#versioning), leaving the published version unchanged. This means you can iterate on definitions without breaking downstream processes, then migrate consumers by updating your [service](/docs/signals/applications/services/index.md) definitions.
 5. **Unpublish**: [stop calculation](/docs/signals/attributes/attribute-groups/index.md#delete-an-attribute-group) for a specific version without losing its definition. Existing values remain in the Profiles Store, and you can republish later.
-6. **Delete**: permanently remove all versions of the group, along with its calculated values in the Profiles Store. Attribute groups must be unpublished before they can be deleted.
+6. **Delete**: permanently remove all versions of the group. Its calculated values stay in the Profiles Store until they expire. Attribute groups must be unpublished before they can be deleted.
 
 [Interventions](/docs/signals/interventions/index.md) follow the same lifecycle. [Services](/docs/signals/applications/services/index.md) are simpler: they're published automatically as soon as they're created, and aren't versioned.
 

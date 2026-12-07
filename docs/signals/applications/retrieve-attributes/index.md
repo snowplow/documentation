@@ -19,8 +19,8 @@ Where the read runs decides how you retrieve attributes:
 
 | Read from | Use | Authentication | Identifiers |
 | --- | --- | --- | --- |
-| Your backend | The Python SDK, Node.js SDK, or Signals API | API key | Any attribute key, up to 100 identifiers per request |
-| A website or mobile app | A service with the `public` access mode, read with the browser plugin, the iOS or Android tracker, or the Signals API | None | UUID identifiers only, one per request |
+| [Your backend](#retrieve-from-your-backend) | The Python SDK, Node.js SDK, or Signals API | API key | Any attribute key, up to 100 identifiers per request |
+| [A website or mobile app](#retrieve-from-a-website-or-mobile-app) | A service with the `public` access mode, read with the browser plugin, the iOS or Android tracker, or the Signals API | None | UUID identifiers only, one per request |
 | An AI agent | The [Signals MCP server](/docs/signals/applications/mcp-server/index.md), or an [agentic context](/docs/signals/applications/agentic-contexts/index.md) | API key | See each page |
 
 The recommended way to read attributes is through a [service](/docs/signals/applications/services/index.md), which returns attributes from several attribute groups in one call, and pins the attribute group versions so your code doesn't change when the definitions do.

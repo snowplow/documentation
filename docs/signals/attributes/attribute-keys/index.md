@@ -15,6 +15,22 @@ import TabItem from '@theme/TabItem';
 
 An [attribute key](/docs/signals/concepts/index.md#attribute-keys) is the identifier that attributes are calculated against. All attribute groups need an attribute key.
 
+Choose the built-in key that matches what you want attributes for:
+
+| You want attributes for | Web key | Mobile key |
+| --- | --- | --- |
+| A session | `domain_sessionid` | `client_session_session_id` |
+| A browser or device user | `domain_userid` | `client_session_user_id` |
+| A logged-in user | `user_id` | `user_id` |
+| A person across devices and identifiers | `snowplow_id` | `snowplow_id` |
+
+The keys have these limits:
+
+* `snowplow_id` needs [Identities](/docs/identities/index.md) on your pipeline, and works with stream attribute groups only. Warehouse attribute groups and backfill can't use it. See [Calculate attributes per person with identity resolution](/docs/signals/attributes/identity-resolution/index.md).
+* Public services only accept UUID identifiers. A website or mobile app that reads without an API key can read by `domain_sessionid`, `domain_userid`, `client_session_session_id`, or `client_session_user_id`, but not by an identifier in another format. See [Choose a key your application can read by](#choose-a-key-your-application-can-read-by).
+
+If none of the built-in keys fit, define a [custom attribute key](#custom-attribute-keys).
+
 Signals includes seven built-in attribute keys:
 * `domain_userid`, `domain_sessionid`, `network_userid`, and `user_id`: based on commonly used identifiers from the atomic [user-related fields](/docs/fundamentals/canonical-event/index.md#user-fields) in all Snowplow events
 * `client_session_user_id` and `client_session_session_id`: based on the `userId` and `sessionId` in the [session entity](/docs/sources/mobile-trackers/tracking-events/session-tracking/index.md) that the mobile trackers add to events. These are the mobile equivalents of `domain_userid` and `domain_sessionid`, and the keys the [iOS and Android trackers](/docs/sources/mobile-trackers/signals/index.md) use to receive interventions.
@@ -50,7 +66,7 @@ from snowplow_signals import (
 Your application reads attributes by the same attribute key the attribute group is calculated on, so choose a key whose value your application has at read time. Where the read runs affects which keys work:
 
 * Backend reads use an API key and work with any attribute key: for example, `domain_sessionid` passed from the browser for session attributes, or `user_id` from an authenticated session for a logged-in user. See [Retrieve attributes](/docs/signals/applications/retrieve-attributes/index.md#handle-the-response).
-* Websites and mobile apps can read a [public service](/docs/signals/applications/public-services/index.md) without an API key. Public reads only accept UUID identifiers, such as `domain_userid`, `domain_sessionid`, `client_session_user_id`, or `client_session_session_id`.
+* Websites and mobile apps can read a [public service](/docs/signals/applications/retrieve-attributes/index.md#retrieve-from-a-website-or-mobile-app) without an API key. Public reads only accept UUID identifiers, such as `domain_userid`, `domain_sessionid`, `client_session_user_id`, or `client_session_session_id`.
 
 ## Custom attribute keys
 

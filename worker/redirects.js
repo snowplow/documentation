@@ -485,6 +485,9 @@ const fallbackRules = [
   ['/docs/api-reference/loaders-storage-targets/lake-loader/partitions/*', '/docs/api-reference/loaders-storage-targets/lake-loader/table-layout/:splat', 301],
   // Signals ML training datasets broadened to datasets for training and evaluating models
   ['/docs/signals/ml-training-datasets/*', '/docs/signals/datasets/:splat', 301],
+  // Signals public services merged into retrieve attributes
+  ['/docs/signals/applications/public-services.md', '/docs/signals/applications/retrieve-attributes.md', 301],
+  ['/docs/signals/applications/public-services/*', '/docs/signals/applications/retrieve-attributes/#retrieve-from-a-website-or-mobile-app', 301],
 ];
 
 function findInRules(rules, pathname) {

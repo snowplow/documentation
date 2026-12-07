@@ -141,7 +141,7 @@ sp_signals.unpublish([my_attribute_group])
 
 ### Delete a resource
 
-Deleting an attribute group permanently removes all its versions. Its attribute values stay in the Profiles Store until they expire, and the **Storage** tab under **Signals** > **Overview** shows them as deleted attributes until then.
+Deleting an attribute group version is permanent. Its attribute values stay in the Profiles Store until they expire, and the **Storage** tab under **Signals** > **Overview** shows them as deleted attributes until then.
 
 <Tabs groupId="signals-impl" queryString>
 <TabItem value="console" label="Console" default>
@@ -155,7 +155,7 @@ If an [intervention](/docs/signals/concepts/index.md#interventions) uses the att
 </TabItem>
 <TabItem value="sdk" label="Python SDK">
 
-Use `delete()` to permanently remove all versions of the attribute group. You must unpublish before deleting.
+Use `delete()` to permanently remove the attribute group versions you pass to it. Other versions of the attribute group stay. You must unpublish each version before deleting it.
 
 ```python
 # sp_signals and my_attribute_group: from Publish attribute groups
@@ -163,8 +163,6 @@ Use `delete()` to permanently remove all versions of the attribute group. You mu
 # Delete permanently (must unpublish first)
 sp_signals.delete([my_attribute_group])
 ```
-
-Each `delete()` call removes the attribute group versions you pass to it.
 
 </TabItem>
 </Tabs>

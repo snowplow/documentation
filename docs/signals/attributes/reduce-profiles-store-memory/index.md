@@ -55,7 +55,13 @@ Set the TTL of each lifetime attribute to how long your application uses the val
 
 ### Publish the new versions
 
-[Test](/docs/signals/attributes/attribute-groups/index.md#test-attribute-definitions) and [publish](/docs/signals/attributes/attribute-groups/index.md#publish-attribute-groups) each new version, update your [services](/docs/signals/applications/services/index.md) to use it, then unpublish the old version. Changed attributes start empty, unless you [backfill](/docs/signals/attributes/attribute-groups/index.md#backfill-attributes) them from your warehouse.
+[Test](/docs/signals/attributes/attribute-groups/index.md#test-attribute-definitions) and [publish](/docs/signals/attributes/attribute-groups/index.md#publish-attribute-groups) each new version, then move everything that uses the old version over to it:
+
+* [Services](/docs/signals/applications/services/index.md) that list the old version.
+* [Interventions](/docs/signals/concepts/index.md#interventions) whose payload includes the old version. Interventions whose criteria only read attributes the new version still has move to it on their own.
+* Predictive attributes that take the old version as input.
+
+Then unpublish the old version. Signals refuses to unpublish it while a published resource still uses it, and the error names that resource: see [Troubleshooting](/docs/signals/publish/index.md#troubleshooting). Changed attributes start empty, unless you [backfill](/docs/signals/attributes/attribute-groups/index.md#backfill-attributes) them from your warehouse.
 
 The old version's values stay in the Profiles Store until they expire, so memory falls gradually, over the longest TTL or period of the old version. The **Storage** tab shows the fall with each daily estimate.
 

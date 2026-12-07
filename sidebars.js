@@ -125,11 +125,13 @@ const sidebars = {
       sub('Web', [
         pick('sources/web-trackers'),
         pick('sources/google-tag-manager'),
-        pick('sources/cdn-trackers'),
         pick('sources/google-amp-tracker'),
         pick('sources/pixel-tracker'),
         pick('sources/webview-tracker'),
         pick('get-started/tracking/cookies-and-ad-blockers'),
+      ]),
+      sub('Edge', [
+        pick('sources/cdn-trackers', { hoist: true, indexLabel: 'Edge trackers overview' }),
       ]),
       sub('Mobile, TV, and games', [
         pick('sources/mobile-trackers'),
@@ -234,15 +236,13 @@ const sidebars = {
         indexLabel: 'Attributes overview',
         exclude: ['signals/attributes/warehouse-config'],
       }),
-      pick('signals/predictive-attributes', { label: 'Define predictive attributes' }),
       pick('signals/publish'),
+      pick('signals/predictive-attributes', { label: 'Define predictive attributes' }),
     ], { collapsible: true, collapsed: true }),
     group('Serve attributes', [
       pick('signals/applications', {
         hoist: true,
         indexLabel: 'Choose how to use attributes',
-        // The router page is linked from the overview, so its row stays hidden
-        indexClassName: 'hidden',
         exclude: [
           'signals/applications/agentic-contexts',
           'signals/applications/mcp-server',

@@ -1,6 +1,6 @@
 ---
 title: "Reduce Profiles Store memory"
-sidebar_position: 15
+sidebar_position: 50
 sidebar_label: "Reduce Profiles Store memory"
 description: "Change the attribute keys, periods, and criteria of your Signals attribute groups so they keep fewer keys in the Profiles Store, without losing the values your application reads."
 keywords: ["profiles store", "redis memory", "attribute storage", "ttl", "period", "signals cost"]
@@ -19,7 +19,7 @@ You need:
 
 ## Steps
 
-Changing an attribute's definition creates a new attribute in the Profiles Store, which starts empty. Make the changes in a new [version](/docs/signals/attributes/attribute-groups/index.md#versioning) of each attribute group.
+Changing an attribute's definition creates a new attribute in the Profiles Store, which starts empty. Make the changes in a new [version](/docs/signals/publish/index.md#publish-a-new-version) of each attribute group.
 
 <Steps>
 
@@ -43,7 +43,7 @@ Add [criteria](/docs/signals/attributes/attributes/index.md#filter-with-criteria
 
 ### Set TTLs on lifetime attributes
 
-Set the TTL of each lifetime attribute to how long your application uses the value after the profile's last event. The default for stream attribute groups is 7 days. See [Attribute lifetimes](/docs/signals/attributes/attribute-groups/index.md#attribute-lifetimes) for guidance by attribute key.
+Set the TTL of each lifetime attribute to how long your application uses the value after the profile's last event. The default for stream attribute groups is 7 days. See [Set attribute lifetimes](/docs/signals/attributes/attribute-groups/index.md#set-attribute-lifetimes-and-other-options) for guidance by attribute key.
 
 ### Publish the new versions
 

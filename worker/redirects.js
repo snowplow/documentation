@@ -417,7 +417,7 @@ const fallbackRules = [
   ['/docs/api-reference/loaders-storage-targets/snowplow-rdb-loader/loading-transformed-data/rdb-loader-configuration-reference/*', '/docs/api-reference/loaders-storage-targets/snowplow-rdb-loader/rdb-loader-configuration-reference/:splat', 301],
   // Sidebar reshuffle
   ['/docs/signals/define-attributes/*', '/docs/signals/attributes/:splat', 301],
-  ['/docs/signals/retrieve-attributes/*', '/docs/signals/attributes/:splat', 301],
+  ['/docs/signals/retrieve-attributes/*', '/docs/signals/applications/retrieve-attributes/', 301],
   ['/docs/signals/define-interventions/*', '/docs/signals/interventions/:splat', 301],
   ['/docs/signals/receive-interventions/*', '/docs/signals/applications/subscribe/:splat', 301],
   ['/docs/signals/resources/*', '/docs/signals/concepts/', 301],
@@ -426,6 +426,14 @@ const fallbackRules = [
   ['/docs/signals/attributes/services/*', '/docs/signals/applications/services/:splat', 301],
   ['/docs/signals/interventions/subscribe/*', '/docs/signals/applications/subscribe/:splat', 301],
   ['/docs/signals/interventions/using-python-sdk/*', '/docs/signals/interventions/:splat', 301],
+  // Signals Python SDK pages merged into the attribute pages
+  ['/docs/signals/attributes/using-python-sdk/attribute-groups/attributes/*', '/docs/signals/attributes/attributes/', 301],
+  ['/docs/signals/attributes/using-python-sdk/attribute-groups/attribute-keys/*', '/docs/signals/attributes/attribute-keys/', 301],
+  ['/docs/signals/attributes/using-python-sdk/attribute-groups/warehouse-config/*', '/docs/signals/attributes/warehouse-config/', 301],
+  ['/docs/signals/attributes/using-python-sdk/attribute-groups/*', '/docs/signals/attributes/attribute-groups/', 301],
+  ['/docs/signals/attributes/using-python-sdk/services/*', '/docs/signals/applications/services/', 301],
+  ['/docs/signals/attributes/using-python-sdk/batch-calculations/*', '/docs/signals/attributes/warehouse-config/', 301],
+  ['/docs/signals/attributes/using-python-sdk/*', '/docs/signals/attributes/', 301],
   ['/docs/resources/migration-guides/*', '/docs/migration-guides/:splat', 301],
   ['/docs/resources/*', '/docs/licensing/:splat', 301],
   ['/docs/licensing/copyright-license/*', '/docs/licensing/:splat', 301],
@@ -477,6 +485,9 @@ const fallbackRules = [
   ['/docs/api-reference/loaders-storage-targets/lake-loader/partitions/*', '/docs/api-reference/loaders-storage-targets/lake-loader/table-layout/:splat', 301],
   // Signals ML training datasets broadened to datasets for training and evaluating models
   ['/docs/signals/ml-training-datasets/*', '/docs/signals/datasets/:splat', 301],
+  // Signals public services merged into retrieve attributes
+  ['/docs/signals/applications/public-services.md', '/docs/signals/applications/retrieve-attributes.md', 301],
+  ['/docs/signals/applications/public-services/*', '/docs/signals/applications/retrieve-attributes/#retrieve-from-a-website-or-mobile-app', 301],
 ];
 
 function findInRules(rules, pathname) {

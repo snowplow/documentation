@@ -4,6 +4,7 @@ sidebar_position: 30
 sidebar_label: "Sync warehouse tables"
 description: "Connect Signals to existing warehouse tables to sync pre-calculated attributes. Configure table details, timestamp fields, and field mappings using the Console or the Python SDK."
 keywords: ["warehouse attributes", "batch source", "warehouse tables", "field mapping", "backfill", "timestamp sync", "ExternalBatchAttributeGroup"]
+date: "2026-06-23"
 content_type: how-to
 pagination_next: signals/attributes/index
 ---
@@ -28,6 +29,14 @@ You need:
 
 ## Configure a warehouse source
 
+The [attribute key](/docs/signals/attributes/attribute-keys/index.md) for the group must correspond to a column in the table that contains the key values. Warehouse attribute groups can't use the built-in `snowplow_id` key. To calculate attributes per person, use a stream attribute group, as described in [Calculate attributes per person with identity resolution](/docs/signals/attributes/identity-resolution/index.md).
+
+The batch engine uses a last-modified timestamp column as the change-watermark for incremental syncs. The column must reflect when a row was last written or updated in the table, for example a `load_tstamp` or `updated_at` column populated by your ETL process on every write. The column must be in UTC. A column in local time causes rows to be silently matched against the wrong sync window, with no error raised. If multiple rows exist for the same attribute key within a sync period, the engine uses the row with the latest timestamp.
+
+:::warning[Use a last-modified timestamp]
+Don't use a business or event timestamp that doesn't change when a row is reloaded or updated. The batch engine won't be able to tell the row has changed, and the data may be missed.
+:::
+
 <Tabs groupId="signals-impl" queryString>
 <TabItem value="console" label="Console" default>
 
@@ -37,7 +46,7 @@ When creating an attribute group, select **Warehouse** as the data source.
 
 ### Provide the basic configuration
 
-Select the **Attribute key** you have data for. The [attribute key](/docs/signals/attributes/attribute-keys/index.md) for the group must correspond to a column in the table that contains the key values.
+Select the **Attribute key** you have data for.
 
 Set the **TTL** to control how long the data persists in the Profiles Store.
 
@@ -51,11 +60,7 @@ You must also specify a **Backfill start date**: the earliest date from which Si
 
 Select which **Table** to sync from.
 
-Choose the **Modified date** column: the column that tells when a particular row was last written or updated in the table (for example, a `load_tstamp` or `updated_at` column populated by your ETL process on every write). The **Modified date** column must be in UTC. A column in local time causes rows to be silently matched against the wrong sync window, with no error raised. If multiple rows exist for the same attribute key within a sync period, the engine uses the row with the latest **Modified date** value.
-
-:::warning[Use a last-modified timestamp]
-Don't use a business or event timestamp that doesn't change when a row is reloaded or updated. The batch engine won't be able to tell the row has changed, and the data may be missed.
-:::
+Choose the **Modified date** column: the last-modified timestamp column, in UTC.
 
 Finally, select which **Table fields** you want to send to Signals.
 
@@ -91,21 +96,13 @@ This table lists all available arguments for a `BatchSource`:
 | `timestamp_field` | Primary timestamp of the attribute value, indicating data freshness | `string` | ✅ |
 | `owner` | The owner of the source | `string` | ❌ |
 
-The batch engine uses `timestamp_field` as the change-watermark for incremental syncs — it must reflect when a row was actually last written or updated in the table (for example, a `load_tstamp` or `updated_at` column populated by your ETL process on every write), not a business or event timestamp that stays fixed once set. `timestamp_field` must be in UTC. A column in local time causes rows to be silently matched against the wrong sync window, with no error raised.
+Set `timestamp_field` to the last-modified timestamp column, in UTC.
 
-If multiple rows exist for the same attribute key within a sync period, the engine uses the row with the greatest `timestamp_field` value.
-
-:::warning[Use a last-modified timestamp]
-Don't use a business or event timestamp that doesn't change when a row is reloaded or updated. The batch engine won't be able to tell the row has changed, and the data may be missed.
-:::
-
-### Define which fields to sync
-
-Use `ExternalBatchAttributeGroup` to define which source table and fields to use. Instead of `attributes`, this class uses `fields` — abstractions over the warehouse columns.
+Then use `ExternalBatchAttributeGroup` to define which source table and fields to use. Instead of `attributes`, this class uses `fields` — abstractions over the warehouse columns.
 
 You must set `backfill_since_tstamp` to tell the batch engine the earliest timestamp from which to read rows on the first sync. Without this, no historical data will be loaded.
 
-The attribute key must correspond to a column in the source table. The example below uses the built-in `domain_userid` key, so the table must have a `domain_userid` column. To key on a different column, [define a custom attribute key](/docs/signals/attributes/attribute-keys/index.md#custom-attribute-keys) with `external_column` set to the column name.
+This example uses the built-in `domain_userid` key, so the table must have a `domain_userid` column. To key on a different column, [define a custom attribute key](/docs/signals/attributes/attribute-keys/index.md#custom-attribute-keys) with `external_column` set to the column name.
 
 ```python
 from datetime import datetime, timedelta, timezone

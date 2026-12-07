@@ -100,7 +100,7 @@ Keep in mind that you will need to be able to:
 
 You can add a Delta Lake destination through the Snowplow Console. (For self-hosted customers, please refer to the [Loader API reference](/docs/api-reference/loaders-storage-targets/lake-loader/index.md) instead.)
 
-<SetupInstructions destinationName="Delta" connectionType="Delta" />
+<SetupInstructions destinationName="Delta" />
 
 The Lake Loader can lay out your events table in different ways, depending on how you query it. See [Choose a table layout for your lake](/docs/api-reference/loaders-storage-targets/lake-loader/table-layout/index.md).
 

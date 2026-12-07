@@ -70,7 +70,7 @@ Attributes can be categorized into four main types, depending on the type of use
 
 The period is configured on each attribute. For lifetime attributes, a TTL (time-to-live) controls how long stale values are retained. See [Set the period](/docs/signals/attributes/attributes/index.md#set-the-period) for details.
 
-Signals includes a range of different aggregations for calculating attributes, including `mean`, `counter`, or `unique_list`. See the full list in the [attribute configuration](/docs/signals/attributes/attributes/index.md) page.
+Signals includes a range of different aggregations for calculating attributes, including `mean`, `counter`, or `unique_list`. See the full list in [Aggregations](/docs/signals/attributes/attributes/reference/index.md#aggregations).
 
 Any of these types can aggregate a single event, entity, or atomic property, or a [calculated property](/docs/signals/attributes/attributes/index.md#calculated-properties): a value derived by combining several properties from the same event, such as adding a price and a tax together.
 
@@ -93,7 +93,7 @@ To demonstrate the necessity of attribute keys, consider the attribute `num_view
 
 Each of these is likely to have a different calculated value.
 
-You can [define your own attribute keys](/docs/signals/attributes/attribute-groups/index.md#attribute-keys), or use the built-in ones. Signals comes with five predefined attribute keys, for users, sessions, and people. Four of their identifiers are from the out-of-the-box atomic [user-related fields](/docs/fundamentals/canonical-event/index.md#user-fields) in all Snowplow events.
+You can [define your own attribute keys](/docs/signals/attributes/attribute-keys/index.md#custom-attribute-keys), or use the built-in ones. Signals comes with seven predefined attribute keys, for users, sessions, and people. Four of their identifiers are from the out-of-the-box atomic [user-related fields](/docs/fundamentals/canonical-event/index.md#user-fields) in all Snowplow events, and two are from the mobile trackers' session entity.
 
 | Attribute key      | Type     |
 | ------------------ | -------- |
@@ -101,6 +101,8 @@ You can [define your own attribute keys](/docs/signals/attributes/attribute-grou
 | `domain_userid`    | `uuid`   |
 | `network_userid`   | `uuid`   |
 | `domain_sessionid` | `uuid`   |
+| `client_session_user_id` | `uuid` |
+| `client_session_session_id` | `uuid` |
 | `snowplow_id`      | The [Snowplow ID](/docs/identities/concepts/index.md#snowplow-ids), when Identities is enabled. See [identity resolution](/docs/signals/attributes/identity-resolution/index.md). |
 
 ## Data sources
@@ -273,5 +275,5 @@ Using Signals follows these steps, and the rest of this documentation follows th
 
 1. [Set up Signals](/docs/signals/setup/index.md) in Snowplow Console. This one-time task deploys the Signals infrastructure. Connecting a warehouse is optional, but you'll need one to backfill stream attributes, sync warehouse tables, or test definitions before publishing.
 2. Plan your use case. Decide which attributes to calculate and at what level, whether they come from the stream or the warehouse, and whether your application will pull attributes, react to interventions, or ground an agent with an agentic context.
-3. Define and publish your configuration. Create [attribute groups](/docs/signals/attributes/index.md), [interventions](/docs/signals/interventions/index.md), [agentic contexts](/docs/signals/agentic-contexts/index.md), and [predictive attributes](/docs/signals/predictive-attributes/index.md) in Console or with the [Signals Python SDK](/docs/signals/connection/reference/index.md#python-sdk), and group attribute groups into [services](/docs/signals/applications/services/index.md). Signals only calculates attributes once you publish; see the [configuration workflow](/docs/signals/attributes/index.md#configuration-workflow).
+3. Define and publish your configuration. Create [attribute groups](/docs/signals/attributes/index.md), [interventions](/docs/signals/interventions/index.md), [agentic contexts](/docs/signals/agentic-contexts/index.md), and [predictive attributes](/docs/signals/predictive-attributes/index.md) in Console or with the [Signals Python SDK](/docs/signals/connection/reference/index.md#python-sdk), and group attribute groups into [services](/docs/signals/applications/services/index.md). Signals only calculates attributes once you publish; see [Publish and manage Signals configuration](/docs/signals/publish/index.md).
 4. Take action in your application. [Retrieve attributes](/docs/signals/applications/retrieve-attributes/index.md), [subscribe to interventions](/docs/signals/applications/subscribe/index.md), [retrieve an agentic context](/docs/signals/applications/agentic-contexts/index.md), or [score a predictive attribute](/docs/signals/applications/predictive-attributes/index.md) using the SDKs or API.

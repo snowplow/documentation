@@ -88,7 +88,7 @@ both versions are calculating now.
 Publishing version 2 doesn't retire version 1. Each version is a separate deployment that consumers ask for by name, as in `tut_mcp_session_metrics_v2:page_view_count`. Versioning exists so that applications reading version 1 carry on working while you test version 2. Attributes whose definitions haven't changed share their calculation between versions, so version 2's `page_view_count` reports the same values as version 1. Only the new `most_recent_page_title` attribute starts fresh, and it fills in from the next page view. Once nothing reads the old version any more, ask the assistant to unpublish it.
 
 :::note[Versioning is how you edit]
-Every attribute group starts at `v1`, and each edit-and-publish cycle on a live group produces the next version, so nothing in production changes underneath its consumers. Bear this in mind when you name a version in a [service](/docs/signals/applications/services/) or a retrieval call. Adding an attribute means there's a newer version to point at. See [versioning](/docs/signals/attributes/attribute-groups/#versioning) for how versions behave.
+Every attribute group starts at `v1`, and each edit-and-publish cycle on a live group produces the next version, so nothing in production changes underneath its consumers. Bear this in mind when you name a version in a [service](/docs/signals/applications/services/) or a retrieval call. Adding an attribute means there's a newer version to point at. See [Publish a new version](/docs/signals/publish/#publish-a-new-version) for how versions behave.
 :::
 
 Verify the change the same way as before. The new version's page in Console lists four attributes:

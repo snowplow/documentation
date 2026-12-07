@@ -14,7 +14,7 @@ import TabItem from '@theme/TabItem';
 ```
 
 The iOS and Android trackers can connect your app to [Signals](/docs/signals/index.md), so that it can react to the user's behavior in real time. Once configured, the tracker's Signals controller lets you:
-* Read the attributes of a [public service](/docs/signals/applications/public-services/index.md) for the current user or session
+* Read the attributes of a [public service](/docs/signals/applications/retrieve-attributes/index.md#retrieve-from-a-website-or-mobile-app) for the current user or session
 * [Subscribe to interventions](/docs/signals/applications/subscribe/index.md#subscribe-with-the-mobile-trackers) for the current user and session, and handle them in your app
 
 The app's user and session are identified by the `userId` and `sessionId` from the [session entity](/docs/sources/mobile-trackers/tracking-events/session-tracking/index.md). In Signals, these correspond to the built-in `client_session_user_id` and `client_session_session_id` [attribute keys](/docs/signals/attributes/attribute-keys/index.md). Define your attribute groups, services, and interventions with these keys to use them from your app. The tracker subscribes to interventions with these identifiers automatically. To read attributes, pass the attribute key and the identifier from `tracker.session`.
@@ -88,6 +88,6 @@ Requests go straight from the app to Signals, without cookies or caching.
 
 ## Use Signals in your app
 
-To read attributes, see [Read attributes from websites and apps](/docs/signals/applications/public-services/index.md#read-the-service). The service must have the `public` access mode.
+To read attributes, see [Retrieve from a website or mobile app](/docs/signals/applications/retrieve-attributes/index.md#read-the-service). The service must have the `public` access mode.
 
 To receive interventions, see [Subscribe with the mobile trackers](/docs/signals/applications/subscribe/index.md#subscribe-with-the-mobile-trackers).

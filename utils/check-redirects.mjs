@@ -67,7 +67,8 @@ function suggestTargets(urls) {
       .map((line) => line.split('\t').slice(1))
   )
   return urls.map((url) => {
-    const movedTo = urlOnBranch.get(renamedTo.get(main.pages.get(url)))
+    const file = main.pages.get(url)
+    const movedTo = urlOnBranch.get(renamedTo.get(file) ?? file)
     return [url, movedTo ?? nearestParentPage(url)]
   })
 }

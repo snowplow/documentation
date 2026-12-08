@@ -25,6 +25,8 @@ Each formula attribute has these fields. In the Python SDK, they're the argument
 
 ## Formula syntax
 
+### Operators and values
+
 A formula can contain these parts:
 
 | Part        | What you can use                                                                              |
@@ -41,7 +43,7 @@ Operators apply in this order: `*` and `/`, then `+` and `-`, then comparisons, 
 
 Attribute names are case-sensitive. If an attribute's name starts with a number, or is a reserved word such as `interval` or `select`, put it in double quotes: `"7d_views" / 7`.
 
-## Inputs
+### Inputs
 
 A formula can use attributes with these aggregations:
 
@@ -52,13 +54,13 @@ In a warehouse attribute group, a formula can use any field whose type is a numb
 
 A `time_since_first` or `time_since_last` attribute is in its own `time_unit`, so `minutes_since_last_view > 30` means 30 minutes when the attribute's unit is minutes.
 
-## Result type
+### Result type
 
 Signals works out the result type from the formula:
 
-* **True/false** (`bool`): the formula is a comparison, a logic expression, or a true/false attribute
-* **Whole number** (`int64`): every attribute and number in the formula is a whole number, and the formula uses only `+`, `-`, `*`, `MIN`, `MAX`, and `ABS`
-* **Decimal** (`double`): the formula divides, or uses a decimal number or an attribute with decimal values, such as a `mean`, `time_since_first`, or `time_since_last` attribute
+* True/false (`bool`): the formula is a comparison, a logic expression, or a true/false attribute
+* Whole number (`int64`): every attribute and number in the formula is a whole number, and the formula uses only `+`, `-`, `*`, `MIN`, `MAX`, and `ABS`
+* Decimal (`double`): the formula divides, or uses a decimal number or an attribute with decimal values, such as a `mean`, `time_since_first`, or `time_since_last` attribute
 
 ## Missing values and fallback values
 

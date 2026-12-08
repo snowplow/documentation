@@ -33,7 +33,11 @@ To add a formula attribute, you'll need:
 
 {/* TODO: once the Python SDK release with FormulaAttribute is out, say "`snowplow-signals` version X or later" here. */}
 
-## Add formula attributes to the attribute group
+## Add and publish formula attributes
+
+<Steps>
+
+### Add formula attributes to the attribute group
 
 <Tabs groupId="signals-impl" queryString>
 <TabItem value="console" label="Console" default>
@@ -78,7 +82,7 @@ my_attribute_group = StreamAttributeGroup(
 
 The fallback value is returned when the formula has no result, for example when it divides by zero or when none of the formula's attributes has a value for the user. The [reference](/docs/signals/attributes/formula-attributes/reference/index.md) lists every field and what a formula can contain.
 
-## Publish the attribute group
+### Publish the attribute group
 
 [Publish the attribute group](/docs/signals/attributes/attribute-groups/index.md#publish-attribute-groups) as usual. Its formula attributes are versioned and published with it.
 
@@ -88,6 +92,8 @@ The fallback value is returned when the formula has no result, for example when 
 Publishing an attribute group replaces all its formula attributes with the ones you send. If you publish a group from the Python SDK without `formula_attributes`, the group loses any formula attributes added in Console. Versions of the Python SDK without `FormulaAttribute` always publish groups without them.
 :::
 
-## Check the value
+### Check the value
 
 [Retrieve the group's attributes](/docs/signals/applications/retrieve-attributes/index.md) for a user with values for the formula's attributes. The formula attribute appears under its name: for a user with `carts_created` of `4` and `purchases` of `1`, `cart_abandonment_rate` is `0.75`.
+
+</Steps>

@@ -271,6 +271,8 @@ disableAnonymousTracking({
 If configuring the tracker with `stateStorageStrategy: 'localStorage'` and anonymous tracking using `withSessionTracking: true`, then if you change to a `stateStorageStrategy` which prefer cookies such as `cookie` or `cookieAndLocalStorage` then the session identifiers will reset. To maintain session identifiers, ensure you use the same `stateStorageStrategy`.
 :::
 
+If you passed a [`domainUserId`](/docs/sources/web-trackers/cookies-and-local-storage/index.md#use-a-domain-user-id-from-your-server) when initializing the tracker, the tracker starts using that ID when you disable anonymous tracking, unless an ID was stored in the meantime.
+
 ### Clear user data
 
 If you wish to clear all the cookies (except for the Collector `sp` cookie) and local storage values which contain user data when switching on anonymous tracking, or triggered by other actions on your site, you can call the following:

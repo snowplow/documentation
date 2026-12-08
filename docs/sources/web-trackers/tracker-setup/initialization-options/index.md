@@ -94,7 +94,7 @@ The following table shows all the configuration parameters. These are **all opti
 | [`resetActivityTrackingOnPageView`](/docs/sources/web-trackers/tracking-events/activity-page-pings/index.md#reset-page-pings-on-page-view)  | Reset page ping timers when a page view is tracked.                                                  | `true`                                | `boolean`                  |
 | [`connectionTimeout`](/docs/sources/web-trackers/configuring-how-events-sent/index.md#connection-timeout)                                   | Request timeout in milliseconds.                                                                     | 5000                                  | `int`                      |
 | [`anonymousTracking`](/docs/sources/web-trackers/anonymous-tracking/index.md)                                                               | Enable anonymous tracking (do not track user identifiers).                                           | `false`                               | `boolean` or `object`      |
-| [`domainUserId`](/docs/sources/web-trackers/cookies-and-local-storage/index.md#use-a-domain-user-id-from-your-server)                    | Domain user ID to use instead of a generated one, when none is stored yet. Must be a UUID.            |                                       | `string`                   |
+| [`domainUserId`](/docs/sources/web-trackers/cookies-and-local-storage/server-side-domain-user-id/index.md)                    | Domain user ID to use instead of a generated one, when none is stored yet. Must be a UUID.            |                                       | `string`                   |
 | [`customHeaders`](/docs/sources/web-trackers/configuring-how-events-sent/index.md#custom-request-headers)                                   | Custom headers to add to POST requests.                                                              |                                       | `object`                   |
 | [`credentials`](/docs/sources/web-trackers/configuring-how-events-sent/index.md#disabling-sending-credentials-with-requests)                | Whether to send credentials (cookies) with requests.                                                 | `include`                             | `string` enum              |
 | [`contexts`](/docs/sources/web-trackers/tracking-events/index.md#add-contextual-data-with-entities)                                         | Configure context entities to add to all events.                                                     | `{ webPage: true }`                   | `object`                   |
@@ -158,7 +158,7 @@ snowplow('newTracker', 'sp', '{{collector_url_here}}', {
   anonymousTracking: false,
   // anonymousTracking: { withSessionTracking: true },
   // anonymousTracking: { withSessionTracking: true, withServerAnonymisation: true },
-  domainUserId: undefined, // Available in v4.NEXT+
+  domainUserId: undefined, // Available in v4.11.0+
   customHeaders: {}, // Use with caution. Available from v3.2.0+
   credentials: 'include', // Available from v4+
   contexts: {
@@ -223,7 +223,7 @@ newTracker('sp', '{{collector_url_here}}', {
   anonymousTracking: false,
   // anonymousTracking: { withSessionTracking: true },
   // anonymousTracking: { withSessionTracking: true, withServerAnonymisation: true },
-  domainUserId: undefined, // Available in v4.NEXT+
+  domainUserId: undefined, // Available in v4.11.0+
   customHeaders: {}, // Use with caution. Available from v3.2.0+
   credentials: 'include', // Available from v4+
   contexts: {

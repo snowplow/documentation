@@ -156,6 +156,12 @@
       "component": "identities",
       "since": "2.0.0",
       "href": "/docs/identities/concepts/corrections/"
+    },
+    "javascript-tracker-domain-user-id": {
+      "label": "JavaScript tracker: domain user ID from your server",
+      "component": "javaScriptTracker",
+      "since": "4.11.0",
+      "href": "/docs/sources/web-trackers/cookies-and-local-storage/server-side-domain-user-id/"
     }
   }
 }

@@ -13,9 +13,7 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 ```
 
-:::note[Tracker version]
-This feature is available since version 4.11.0 of the tracker.
-:::
+<AppliesTo feature="javascript-tracker-domain-user-id" />
 
 By default, the JavaScript tracker generates a random domain user ID on the user's first visit, and stores it in the [`_sp_id` cookie](/docs/sources/web-trackers/cookies-and-local-storage/index.md#domain-id-cookie-_sp_id). With server-side rendering, your server may need the ID before the page reaches the browser, for example to get the user's experiment variant and render it. On a first visit there's no `_sp_id` cookie yet, so the server creates the ID itself and passes it to the tracker with the `domainUserId` configuration option. The server and the browser then use the same `domain_userid`.
 

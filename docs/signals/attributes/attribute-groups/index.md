@@ -25,9 +25,7 @@ You need:
 * To use the Python SDK, a Signals client. See [Connect to Signals](/docs/signals/connection/index.md).
 * Events that carry the identifier your attribute key uses. See [Send events to Signals](/docs/signals/data-sources/events/index.md).
 * A Snowflake, BigQuery, or Databricks warehouse connection, if you want to test attribute definitions, backfill stream attributes, or sync a warehouse table.
-* To add formula attributes with the Python SDK, a version of the `snowplow-signals` package that includes `FormulaAttribute`.
-
-{/* TODO: once the Python SDK release with FormulaAttribute is out, say "`snowplow-signals` version X or later" here. */}
+* To add formula attributes with the Python SDK, `snowplow-signals` version 0.5.0 or later.
 
 ## Define and publish an attribute group
 

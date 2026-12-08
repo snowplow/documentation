@@ -247,7 +247,7 @@ When you handle the response:
 
 * An attribute is `null` if Signals hasn't seen the identifier on an event yet, or the value has expired after the attribute group's lifetime
 * Warehouse attributes are `null` until the first sync after the identifier appears in the table
-* [Formula attributes](/docs/signals/attributes/formula-attributes/index.md) are a number, `true` or `false`, or `null`. For an identifier Signals hasn't seen, each formula attribute is its fallback value, or `null` without one
+* [Formula attributes](/docs/signals/attributes/attributes/formula-reference/index.md) are a number, `true` or `false`, or `null`. For an identifier Signals hasn't seen, each formula attribute is its fallback value, or `null` without one
 
 ## Retrieve from a website or mobile app
 

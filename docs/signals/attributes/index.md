@@ -18,7 +18,7 @@ You can define attributes in Console, with the [Python SDK](/docs/signals/connec
 | Choose the identifier attributes are calculated against | [Choose an attribute key](/docs/signals/attributes/attribute-keys/index.md) |
 | Create an attribute group, test it, and publish it | [Define attribute groups](/docs/signals/attributes/attribute-groups/index.md) |
 | Set the aggregation, events, property, period, and criteria for an attribute | [Configure attributes](/docs/signals/attributes/attributes/index.md) |
-| Calculate a value from other attributes in the group, such as a ratio | [Define formula attributes](/docs/signals/attributes/formula-attributes/index.md) |
+| Calculate a value from other attributes in the group, such as a ratio | [Add formula attributes](/docs/signals/attributes/attribute-groups/index.md#add-formula-attributes) |
 | Sync pre-calculated values from a warehouse table | [Sync warehouse tables to Signals](/docs/signals/attributes/warehouse-config/index.md) |
 | Calculate attributes per person across devices and identifiers | [Calculate attributes per person with identity resolution](/docs/signals/attributes/identity-resolution/index.md) |
 | Version, unpublish, or delete an attribute group | [Publish and manage Signals configuration](/docs/signals/publish/index.md) |

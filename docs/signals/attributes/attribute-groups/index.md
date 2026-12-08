@@ -2,8 +2,8 @@
 title: "Define attribute groups"
 sidebar_position: 20
 sidebar_label: "Define attribute groups"
-description: "Define attribute groups to calculate behavioral data from real-time event streams or sync pre-calculated warehouse tables. Configure attributes, attribute keys, TTL lifetimes, and test definitions before publishing."
-keywords: ["attribute groups", "stream attributes", "warehouse attributes", "attribute keys", "ttl", "backfill", "python sdk attribute groups", "stream attribute group"]
+description: "Define attribute groups to calculate behavioral data from real-time event streams or sync pre-calculated warehouse tables. Configure attributes, formula attributes, attribute keys, TTL lifetimes, and test definitions before publishing."
+keywords: ["attribute groups", "stream attributes", "warehouse attributes", "attribute keys", "ttl", "backfill", "python sdk attribute groups", "stream attribute group", "formula attributes", "derived attributes", "ratios"]
 date: "2026-03-03"
 content_type: how-to
 ---
@@ -25,6 +25,9 @@ You need:
 * To use the Python SDK, a Signals client. See [Connect to Signals](/docs/signals/connection/index.md).
 * Events that carry the identifier your attribute key uses. See [Send events to Signals](/docs/signals/data-sources/events/index.md).
 * A Snowflake, BigQuery, or Databricks warehouse connection, if you want to test attribute definitions, backfill stream attributes, or sync a warehouse table.
+* To add formula attributes with the Python SDK, a version of the `snowplow-signals` package that includes `FormulaAttribute`.
+
+{/* TODO: once the Python SDK release with FormulaAttribute is out, say "`snowplow-signals` version X or later" here. */}
 
 ## Define and publish an attribute group
 
@@ -220,7 +223,7 @@ In Console, you set the attribute group options in the attribute group form, as 
 | `description` | A description of the attribute group | `string` | | ❌ |
 | `ttl` | Time-to-live for attributes in the Profiles Store | `timedelta` | | ❌ |
 | `attributes` | List of attributes to calculate | list of `Attribute` | | ✅ |
-| `formula_attributes` | List of [formula attributes](/docs/signals/attributes/formula-attributes/index.md) to calculate when the group is read | list of `FormulaAttribute` | | ❌ |
+| `formula_attributes` | List of [formula attributes](/docs/signals/attributes/attributes/formula-reference/index.md) to calculate when the group is read | list of `FormulaAttribute` | | ❌ |
 | `online` | Calculate attributes (`True`) or not (`False`) | `bool` | `True` | ❌ |
 | `backfill_since_tstamp` | How far in time to backfill from | `datetime` | | ❌ |
 
@@ -228,9 +231,63 @@ Use the `online` property to control whether Signals should actively compute the
 
 For the `ExternalBatchAttributeGroup` arguments, see [Sync warehouse tables](/docs/signals/attributes/warehouse-config/index.md).
 
+### Add formula attributes
+
+This step is optional. A formula attribute calculates a value from other attributes or fields in the same attribute group, such as a ratio, a difference, or a true/false check. Signals works it out each time the group is read, from the values the other attributes have at that moment. For example:
+
+* A ratio: `button_click_counter / page_view_count`
+* A difference with a minimum of zero: `MAX(carts_created - purchases, 0)`
+* A true/false check: `carts_abandoned > 0 AND purchases = 0`
+* A comparison with a text value: `plan = 'gold'`
+
+<Tabs groupId="signals-impl" queryString>
+<TabItem value="console" label="Console" default>
+
+Open the attribute group, go to **Formula attributes**, and click **Add formula attribute**. Enter a **Name** and a **Formula**, and optionally a **Fallback value** and a **Description**. Console checks the formula as you type and shows its result type.
+
+![Formula attributes section of an attribute group, with a cart abandonment rate formula and a Decimal result type](../../images/formula-attributes-console.png)
+
+Click **Formula help** for examples of each kind of formula.
+
+</TabItem>
+<TabItem value="sdk" label="Python SDK">
+
+Add `FormulaAttribute` objects to the group's `formula_attributes`:
+
+```python
+from snowplow_signals import FormulaAttribute, StreamAttributeGroup, domain_sessionid
+
+# page_view_count and button_click_counter: the attributes from Add attributes
+my_attribute_group = StreamAttributeGroup(
+    name="my_attribute_group",
+    version=1,
+    attribute_key=domain_sessionid,
+    owner="user@company.com",
+    attributes=[
+        page_view_count,
+        button_click_counter,
+    ],
+    formula_attributes=[
+        FormulaAttribute(
+            name="clicks_per_page_view",
+            expression="button_click_counter / page_view_count",
+            default_value=0,
+            description="Button clicks per page view in the session",
+        ),
+    ],
+)
+```
+
+</TabItem>
+</Tabs>
+
+The fallback value is returned when the formula has no result, for example when it divides by zero or when none of the formula's attributes has a value yet. Formula attributes are published and versioned with their group, and your application [retrieves them](/docs/signals/applications/retrieve-attributes/index.md) under their names like any other attribute. For a session with a `page_view_count` of `4` and a `button_click_counter` of `1`, `clicks_per_page_view` is `0.25`.
+
+For every field, operator, and function, and how a formula handles missing values, see the [formula attributes reference](/docs/signals/attributes/attributes/formula-reference/index.md).
+
 ### Test attribute definitions
 
-After defining one or more [attributes](/docs/signals/attributes/attributes/index.md) for stream attribute groups, you can test the configuration before publishing. This outputs a table of attributes calculated from your `atomic` events table, using a random subset of events from the last hour.
+After defining one or more [attributes](/docs/signals/attributes/attributes/index.md) for stream attribute groups, you can test the configuration before publishing. This outputs a table of attributes calculated from your `atomic` events table, using a random subset of events from the last hour. The table doesn't include formula attributes: check those after publishing.
 
 :::note[Warehouse connection]
 A warehouse connection is required to test attribute definitions. Without one, publish the attribute group and use the [Snowplow Inspector](/docs/testing/snowplow-inspector/signals-integration/index.md) to watch the attribute values update as you generate events. The events must carry the identifiers your attribute key uses, such as `domain_userid`.
@@ -324,8 +381,6 @@ sp_signals.publish([
     my_other_attribute_group,
 ])
 ```
-
-Publishing an attribute group replaces its [formula attributes](/docs/signals/attributes/formula-attributes/index.md) with the ones in its `formula_attributes` list. A group published without `formula_attributes` loses any formula attributes added in Console.
 
 </TabItem>
 </Tabs>

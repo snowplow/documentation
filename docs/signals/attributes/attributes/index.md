@@ -29,7 +29,7 @@ To configure an attribute, you need:
 * An [attribute group](/docs/signals/attributes/attribute-groups/index.md) to add the attribute to
 * To use the Python SDK, a Signals client: see [Connect with SDKs or API](/docs/signals/connection/index.md)
 
-To combine attributes, for example as a ratio, see [Define formula attributes](/docs/signals/attributes/formula-attributes/index.md).
+To combine attributes, for example as a ratio, see [Add formula attributes](/docs/signals/attributes/attribute-groups/index.md#add-formula-attributes).
 
 ## Configure the attribute
 

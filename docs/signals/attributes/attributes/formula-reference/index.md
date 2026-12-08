@@ -1,6 +1,6 @@
 ---
 title: "Formula attributes reference"
-sidebar_position: 10
+sidebar_position: 15
 sidebar_label: "Formula reference"
 description: "Reference for Signals formula attributes: fields, formula syntax, which attributes a formula can use, result types, fallback values, and limits."
 keywords: ["formula attributes", "formula syntax", "formula result type", "fallback value", "FormulaAttribute"]
@@ -8,7 +8,7 @@ date: "2026-12-04"
 content_type: reference
 ---
 
-This page lists what a formula attribute can contain and how Signals calculates it. To add a formula attribute step by step, see [Define formula attributes](/docs/signals/attributes/formula-attributes/index.md).
+This page lists what a formula attribute can contain and how Signals calculates it. To add a formula attribute step by step, see [Add formula attributes](/docs/signals/attributes/attribute-groups/index.md#add-formula-attributes).
 
 A formula attribute belongs to one attribute group, and uses the attributes or fields of that group.
 

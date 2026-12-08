@@ -35,6 +35,8 @@ To add a formula attribute, you'll need:
 
 ## Add and publish formula attributes
 
+Follow these steps in Console or with the Python SDK.
+
 <Steps>
 
 ### Add formula attributes to the attribute group

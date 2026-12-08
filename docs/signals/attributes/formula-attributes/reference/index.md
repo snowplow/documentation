@@ -25,6 +25,8 @@ Each formula attribute has these fields. In the Python SDK, they're the argument
 
 ## Formula syntax
 
+A formula combines the group's attributes with operators, functions, and values. Signals works out the result type from what the formula contains.
+
 ### Operators and values
 
 A formula can contain these parts:

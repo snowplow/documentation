@@ -93,9 +93,12 @@ Reload the page. The server now reads the same ID from the `_sp_id` cookie, and 
 
 ## Troubleshooting
 
-If events don't carry the ID your server created, check these cases:
+If events don't carry the ID your server created, find the symptom in this table:
 
-* **The console shows `Snowplow: domainUserId must be a UUID, ignoring it`:** the value isn't a UUID. The tracker ignores it and generates a random ID. Pass a UUID, such as one from `randomUUID()`.
-* **Events carry a different ID:** a domain user ID was already stored in the `_sp_id` cookie or in local storage. The stored ID always wins. Make sure your server reads the cookie before it creates an ID. A stored cookie with an empty ID field counts as no ID, so the server should create one in that case too.
-* **Events carry no `domain_userid`:** [anonymous tracking](/docs/sources/web-trackers/anonymous-tracking/index.md) is enabled, or `stateStorageStrategy` is `none`. With anonymous tracking, the tracker doesn't send or store the supplied ID. It uses the ID once you call `disableAnonymousTracking()`, unless an ID was stored in the meantime. With `none`, the tracker sends no `domain_userid` at all, so the option has no effect.
-* **The ID changes after `clearUserData()`:** [`clearUserData()`](/docs/sources/web-trackers/anonymous-tracking/index.md#clear-user-data) discards the supplied ID, unless you pass `preserveUser: true`. The tracker then generates a random ID.
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| The console shows `Snowplow: domainUserId must be a UUID, ignoring it` | The `domainUserId` value isn't a UUID, so the tracker ignores it and generates a random ID | Pass a UUID, such as one from `randomUUID()` |
+| Events carry a different ID than the one your server created | A domain user ID was already stored in the `_sp_id` cookie or in local storage. The stored ID always wins | Make sure your server reads the cookie before it creates an ID. A stored cookie with an empty ID field counts as no ID, so create one in that case too |
+| Events carry no `domain_userid` while anonymous tracking is enabled | With [anonymous tracking](/docs/sources/web-trackers/anonymous-tracking/index.md), the tracker doesn't send or store the supplied ID | Call `disableAnonymousTracking()`, for example when the user consents to tracking. The tracker then uses the supplied ID, unless an ID was stored in the meantime |
+| Events carry no `domain_userid` at all | `stateStorageStrategy` is `none`, so the tracker sends no `domain_userid`, and the option has no effect | Set `stateStorageStrategy` to `cookie` or `cookieAndLocalStorage` |
+| The ID changes after `clearUserData()` | [`clearUserData()`](/docs/sources/web-trackers/anonymous-tracking/index.md#clear-user-data) discards the supplied ID, and the tracker generates a random ID | This is expected. To keep the user's ID, pass `preserveUser: true` to `clearUserData()` |

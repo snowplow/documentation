@@ -1332,7 +1332,7 @@ Sign in once, then get this project and your coding agent ready for Snowplow Sig
 
 The Snowplow MCP signs in with your Snowplow account the first time your agent uses it.
 
-Requires Node.js 18 or later.
+Requires Node.js 24.15 or later.
 
 ```
 snowplow-cli signals setup [flags]

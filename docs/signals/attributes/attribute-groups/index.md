@@ -43,7 +43,7 @@ There are two [data sources](/docs/signals/concepts/index.md#choose-a-data-sourc
 <Tabs groupId="signals-impl" queryString>
 <TabItem value="console" label="Console" default>
 
-To create an attribute group, go to **Signals** > **Attribute groups** in Snowplow Console and follow the instructions.
+To create an attribute group, go to **Signals** > **Attribute groups** in Snowplow Console and follow the instructions. You can also start from an [attribute group template](/docs/signals/attributes/templated-attribute-groups/index.md) for common use cases like web analytics, marketing attribution, or ecommerce.
 
 ![Create attribute group form with name, description, data source, and owner fields](../../images/attribute-group-create.png)
 

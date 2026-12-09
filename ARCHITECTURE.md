@@ -204,7 +204,7 @@ One component set, in `src/components/`, styled from the tokens in `src/css/kit.
 | `FeatureMatrix` | Hand-written comparison tables |
 | `AppliesTo` | "Available since version X" notes |
 | `PageActions` | The Phase 0 page actions in `DocItem/Layout` |
-| `Feedback` | The third-party feedback side tab on doc pages (removed) |
+| `Feedback` | The "Was this page helpful?" block at the end of doc pages, with a link to leave feedback on GitHub |
 
 Icons come from `lucide-react`. FontAwesome and `@mui/icons-material` are no longer dependencies.
 

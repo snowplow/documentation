@@ -49,7 +49,7 @@ function send(action: string, path: string, property: string) {
  * thank-you and a link to their cookie preferences instead.
  *
  * After answering, the reader is invited to leave written feedback as a
- * GitHub issue labelled "feedback".
+ * GitHub issue labeled "feedback".
  */
 export default function Feedback(): JSX.Element {
   const { pathname } = useLocation()

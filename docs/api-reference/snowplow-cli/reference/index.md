@@ -1,7 +1,7 @@
 ---
 title: "Snowplow CLI command reference"
 sidebar_label: "Command reference"
-date: 2026-11-18
+date: 2026-12-09
 sidebar_position: 0
 description: "Complete reference for Snowplow CLI commands including data-products and data-structures subcommands with options and usage examples."
 keywords: ["Snowplow CLI reference", "CLI commands", "command options", "CLI documentation"]
@@ -30,7 +30,7 @@ $ snowplow-cli data-products validate
 ```
 -S, --api-key string        Snowplow Console api key
 -a, --api-key-id string     Snowplow Console api key id
--h, --help                  help for data-products
+-h, --help[=true|false]     help for data-products
 -H, --host string           Snowplow Console host (default "https://console.snowplowanalytics.com")
 -m, --managed-from string   Link to a github repo where the data structure is managed
 -o, --org-id string         Your organization id
@@ -39,20 +39,20 @@ $ snowplow-cli data-products validate
 ### Options inherited from parent commands
 
 ```
-    --config string     Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
-                        Then on:
-                          Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
-                          Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
-                          Windows %AppData%\snowplow\snowplow.yml
-    --debug             Log output level to Debug
-    --env-file string   Environment file (.env). Defaults to .env in current directory
-                        Then on:
-                          Unix $HOME/.config/snowplow/.env
-                          Darwin $HOME/Library/Application Support/snowplow/.env
-                          Windows %AppData%\snowplow\.env
-    --json-output       Log output as json
--q, --quiet             Log output level to Warn
--s, --silent            Disable output
+    --config string              Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
+                                 Then on:
+                                   Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
+                                   Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
+                                   Windows %AppData%\snowplow\snowplow.yml
+    --debug[=true|false]         Log output level to Debug
+    --env-file string            Environment file (.env). Defaults to .env in current directory
+                                 Then on:
+                                   Unix $HOME/.config/snowplow/.env
+                                   Darwin $HOME/Library/Application Support/snowplow/.env
+                                   Windows %AppData%\snowplow\.env
+    --json-output[=true|false]   Log output as json
+-q, --quiet[=true|false]         Log output level to Warn
+-s, --silent[=true|false]        Disable output
 ```
 
 
@@ -83,32 +83,32 @@ $ snowplow-cli dp add-es ./data-products/analytics.yaml -e "checkout_completed" 
 
 ```
 -e, --event-spec stringArray   Name of event spec to add
--h, --help                     help for add-event-spec
+-h, --help[=true|false]        help for add-event-spec
 -f, --output-format string     Format of stdout output. Only applicable when the file in not specified. Json or yaml are supported (default "yaml")
 ```
 
 ### Options inherited from parent commands
 
 ```
--S, --api-key string        Snowplow Console api key
--a, --api-key-id string     Snowplow Console api key id
-    --config string         Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
-                            Then on:
-                              Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
-                              Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
-                              Windows %AppData%\snowplow\snowplow.yml
-    --debug                 Log output level to Debug
-    --env-file string       Environment file (.env). Defaults to .env in current directory
-                            Then on:
-                              Unix $HOME/.config/snowplow/.env
-                              Darwin $HOME/Library/Application Support/snowplow/.env
-                              Windows %AppData%\snowplow\.env
--H, --host string           Snowplow Console host (default "https://console.snowplowanalytics.com")
-    --json-output           Log output as json
--m, --managed-from string   Link to a github repo where the data structure is managed
--o, --org-id string         Your organization id
--q, --quiet                 Log output level to Warn
--s, --silent                Disable output
+-S, --api-key string             Snowplow Console api key
+-a, --api-key-id string          Snowplow Console api key id
+    --config string              Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
+                                 Then on:
+                                   Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
+                                   Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
+                                   Windows %AppData%\snowplow\snowplow.yml
+    --debug[=true|false]         Log output level to Debug
+    --env-file string            Environment file (.env). Defaults to .env in current directory
+                                 Then on:
+                                   Unix $HOME/.config/snowplow/.env
+                                   Darwin $HOME/Library/Application Support/snowplow/.env
+                                   Windows %AppData%\snowplow\.env
+-H, --host string                Snowplow Console host (default "https://console.snowplowanalytics.com")
+    --json-output[=true|false]   Log output as json
+-m, --managed-from string        Link to a github repo where the data structure is managed
+-o, --org-id string              Your organization id
+-q, --quiet[=true|false]         Log output level to Warn
+-s, --silent[=true|false]        Disable output
 ```
 
 
@@ -138,34 +138,34 @@ $ snowplow-cli dp download ./my-data-products
 ### Options
 
 ```
--h, --help                   help for download
--f, --output-format string   Format of the files to read/write. json or yaml are supported (default "yaml")
-    --plain                  Don't include any comments in yaml files
-    --versions               Write the current version of each event specification. Tracking plans whose local file already declares versions keep them without this flag
+-h, --help[=true|false]       help for download
+-f, --output-format string    Format of the files to read/write. json or yaml are supported (default "yaml")
+    --plain[=true|false]      Don't include any comments in yaml files
+    --versions[=true|false]   Write the current version of each event specification. Tracking plans whose local file already declares versions keep them without this flag
 ```
 
 ### Options inherited from parent commands
 
 ```
--S, --api-key string        Snowplow Console api key
--a, --api-key-id string     Snowplow Console api key id
-    --config string         Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
-                            Then on:
-                              Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
-                              Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
-                              Windows %AppData%\snowplow\snowplow.yml
-    --debug                 Log output level to Debug
-    --env-file string       Environment file (.env). Defaults to .env in current directory
-                            Then on:
-                              Unix $HOME/.config/snowplow/.env
-                              Darwin $HOME/Library/Application Support/snowplow/.env
-                              Windows %AppData%\snowplow\.env
--H, --host string           Snowplow Console host (default "https://console.snowplowanalytics.com")
-    --json-output           Log output as json
--m, --managed-from string   Link to a github repo where the data structure is managed
--o, --org-id string         Your organization id
--q, --quiet                 Log output level to Warn
--s, --silent                Disable output
+-S, --api-key string             Snowplow Console api key
+-a, --api-key-id string          Snowplow Console api key id
+    --config string              Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
+                                 Then on:
+                                   Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
+                                   Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
+                                   Windows %AppData%\snowplow\snowplow.yml
+    --debug[=true|false]         Log output level to Debug
+    --env-file string            Environment file (.env). Defaults to .env in current directory
+                                 Then on:
+                                   Unix $HOME/.config/snowplow/.env
+                                   Darwin $HOME/Library/Application Support/snowplow/.env
+                                   Windows %AppData%\snowplow\.env
+-H, --host string                Snowplow Console host (default "https://console.snowplowanalytics.com")
+    --json-output[=true|false]   Log output as json
+-m, --managed-from string        Link to a github repo where the data structure is managed
+-o, --org-id string              Your organization id
+-q, --quiet[=true|false]         Log output level to Warn
+-s, --silent[=true|false]        Disable output
 ```
 
 
@@ -202,9 +202,9 @@ $ snowplow-cli dp generate --source-app "Mobile app" --source-app "Web app" --da
 ```
     --data-product stringArray         Name of tracking plan to generate
     --data-products-directory string   Directory to write tracking plans to (default "data-products")
--h, --help                             help for generate
+-h, --help[=true|false]                help for generate
     --output-format string             File format (yaml|json) (default "yaml")
-    --plain                            Don't include any comments in yaml files
+    --plain[=true|false]               Don't include any comments in yaml files
     --source-app stringArray           Name of source app to generate
     --source-apps-directory string     Directory to write source apps to (default "data-products/source-apps")
 ```
@@ -212,25 +212,25 @@ $ snowplow-cli dp generate --source-app "Mobile app" --source-app "Web app" --da
 ### Options inherited from parent commands
 
 ```
--S, --api-key string        Snowplow Console api key
--a, --api-key-id string     Snowplow Console api key id
-    --config string         Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
-                            Then on:
-                              Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
-                              Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
-                              Windows %AppData%\snowplow\snowplow.yml
-    --debug                 Log output level to Debug
-    --env-file string       Environment file (.env). Defaults to .env in current directory
-                            Then on:
-                              Unix $HOME/.config/snowplow/.env
-                              Darwin $HOME/Library/Application Support/snowplow/.env
-                              Windows %AppData%\snowplow\.env
--H, --host string           Snowplow Console host (default "https://console.snowplowanalytics.com")
-    --json-output           Log output as json
--m, --managed-from string   Link to a github repo where the data structure is managed
--o, --org-id string         Your organization id
--q, --quiet                 Log output level to Warn
--s, --silent                Disable output
+-S, --api-key string             Snowplow Console api key
+-a, --api-key-id string          Snowplow Console api key id
+    --config string              Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
+                                 Then on:
+                                   Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
+                                   Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
+                                   Windows %AppData%\snowplow\snowplow.yml
+    --debug[=true|false]         Log output level to Debug
+    --env-file string            Environment file (.env). Defaults to .env in current directory
+                                 Then on:
+                                   Unix $HOME/.config/snowplow/.env
+                                   Darwin $HOME/Library/Application Support/snowplow/.env
+                                   Windows %AppData%\snowplow\.env
+-H, --host string                Snowplow Console host (default "https://console.snowplowanalytics.com")
+    --json-output[=true|false]   Log output as json
+-m, --managed-from string        Link to a github repo where the data structure is managed
+-o, --org-id string              Your organization id
+-q, --quiet[=true|false]         Log output level to Warn
+-s, --silent[=true|false]        Disable output
 ```
 
 
@@ -260,32 +260,32 @@ $ snowplow-cli dp purge ./my-data-products
 ### Options
 
 ```
--h, --help   help for purge
--y, --yes    commit to purge
+-h, --help[=true|false]   help for purge
+-y, --yes[=true|false]    commit to purge
 ```
 
 ### Options inherited from parent commands
 
 ```
--S, --api-key string        Snowplow Console api key
--a, --api-key-id string     Snowplow Console api key id
-    --config string         Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
-                            Then on:
-                              Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
-                              Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
-                              Windows %AppData%\snowplow\snowplow.yml
-    --debug                 Log output level to Debug
-    --env-file string       Environment file (.env). Defaults to .env in current directory
-                            Then on:
-                              Unix $HOME/.config/snowplow/.env
-                              Darwin $HOME/Library/Application Support/snowplow/.env
-                              Windows %AppData%\snowplow\.env
--H, --host string           Snowplow Console host (default "https://console.snowplowanalytics.com")
-    --json-output           Log output as json
--m, --managed-from string   Link to a github repo where the data structure is managed
--o, --org-id string         Your organization id
--q, --quiet                 Log output level to Warn
--s, --silent                Disable output
+-S, --api-key string             Snowplow Console api key
+-a, --api-key-id string          Snowplow Console api key id
+    --config string              Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
+                                 Then on:
+                                   Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
+                                   Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
+                                   Windows %AppData%\snowplow\snowplow.yml
+    --debug[=true|false]         Log output level to Debug
+    --env-file string            Environment file (.env). Defaults to .env in current directory
+                                 Then on:
+                                   Unix $HOME/.config/snowplow/.env
+                                   Darwin $HOME/Library/Application Support/snowplow/.env
+                                   Windows %AppData%\snowplow\.env
+-H, --host string                Snowplow Console host (default "https://console.snowplowanalytics.com")
+    --json-output[=true|false]   Log output as json
+-m, --managed-from string        Link to a github repo where the data structure is managed
+-o, --org-id string              Your organization id
+-q, --quiet[=true|false]         Log output level to Warn
+-s, --silent[=true|false]        Disable output
 ```
 
 
@@ -319,34 +319,34 @@ $ snowplow-cli dp release ./my-data-products
 ### Options
 
 ```
--c, --concurrency int   The number of validation requests to perform at once (maximum 10) (default 3)
--d, --dry-run           Only print planned changes without performing them
-    --gh-annotate       Output suitable for github workflow annotation (ignores -s)
--h, --help              help for release
+-c, --concurrency int            The number of validation requests to perform at once (maximum 10) (default 3)
+-d, --dry-run[=true|false]       Only print planned changes without performing them
+    --gh-annotate[=true|false]   Output suitable for github workflow annotation (ignores -s)
+-h, --help[=true|false]          help for release
 ```
 
 ### Options inherited from parent commands
 
 ```
--S, --api-key string        Snowplow Console api key
--a, --api-key-id string     Snowplow Console api key id
-    --config string         Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
-                            Then on:
-                              Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
-                              Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
-                              Windows %AppData%\snowplow\snowplow.yml
-    --debug                 Log output level to Debug
-    --env-file string       Environment file (.env). Defaults to .env in current directory
-                            Then on:
-                              Unix $HOME/.config/snowplow/.env
-                              Darwin $HOME/Library/Application Support/snowplow/.env
-                              Windows %AppData%\snowplow\.env
--H, --host string           Snowplow Console host (default "https://console.snowplowanalytics.com")
-    --json-output           Log output as json
--m, --managed-from string   Link to a github repo where the data structure is managed
--o, --org-id string         Your organization id
--q, --quiet                 Log output level to Warn
--s, --silent                Disable output
+-S, --api-key string             Snowplow Console api key
+-a, --api-key-id string          Snowplow Console api key id
+    --config string              Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
+                                 Then on:
+                                   Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
+                                   Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
+                                   Windows %AppData%\snowplow\snowplow.yml
+    --debug[=true|false]         Log output level to Debug
+    --env-file string            Environment file (.env). Defaults to .env in current directory
+                                 Then on:
+                                   Unix $HOME/.config/snowplow/.env
+                                   Darwin $HOME/Library/Application Support/snowplow/.env
+                                   Windows %AppData%\snowplow\.env
+-H, --host string                Snowplow Console host (default "https://console.snowplowanalytics.com")
+    --json-output[=true|false]   Log output as json
+-m, --managed-from string        Link to a github repo where the data structure is managed
+-o, --org-id string              Your organization id
+-q, --quiet[=true|false]         Log output level to Warn
+-s, --silent[=true|false]        Disable output
 ```
 
 
@@ -380,34 +380,34 @@ $ snowplow-cli dp sync ./my-data-products
 ### Options
 
 ```
--c, --concurrency int   The number of validation requests to perform at once (maximum 10) (default 3)
--d, --dry-run           Only print planned changes without performing them
-    --gh-annotate       Output suitable for github workflow annotation (ignores -s)
--h, --help              help for sync
+-c, --concurrency int            The number of validation requests to perform at once (maximum 10) (default 3)
+-d, --dry-run[=true|false]       Only print planned changes without performing them
+    --gh-annotate[=true|false]   Output suitable for github workflow annotation (ignores -s)
+-h, --help[=true|false]          help for sync
 ```
 
 ### Options inherited from parent commands
 
 ```
--S, --api-key string        Snowplow Console api key
--a, --api-key-id string     Snowplow Console api key id
-    --config string         Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
-                            Then on:
-                              Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
-                              Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
-                              Windows %AppData%\snowplow\snowplow.yml
-    --debug                 Log output level to Debug
-    --env-file string       Environment file (.env). Defaults to .env in current directory
-                            Then on:
-                              Unix $HOME/.config/snowplow/.env
-                              Darwin $HOME/Library/Application Support/snowplow/.env
-                              Windows %AppData%\snowplow\.env
--H, --host string           Snowplow Console host (default "https://console.snowplowanalytics.com")
-    --json-output           Log output as json
--m, --managed-from string   Link to a github repo where the data structure is managed
--o, --org-id string         Your organization id
--q, --quiet                 Log output level to Warn
--s, --silent                Disable output
+-S, --api-key string             Snowplow Console api key
+-a, --api-key-id string          Snowplow Console api key id
+    --config string              Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
+                                 Then on:
+                                   Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
+                                   Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
+                                   Windows %AppData%\snowplow\snowplow.yml
+    --debug[=true|false]         Log output level to Debug
+    --env-file string            Environment file (.env). Defaults to .env in current directory
+                                 Then on:
+                                   Unix $HOME/.config/snowplow/.env
+                                   Darwin $HOME/Library/Application Support/snowplow/.env
+                                   Windows %AppData%\snowplow\.env
+-H, --host string                Snowplow Console host (default "https://console.snowplowanalytics.com")
+    --json-output[=true|false]   Log output as json
+-m, --managed-from string        Link to a github repo where the data structure is managed
+-o, --org-id string              Your organization id
+-q, --quiet[=true|false]         Log output level to Warn
+-s, --silent[=true|false]        Disable output
 ```
 
 
@@ -435,35 +435,35 @@ $ snowplow-cli dp validate ./src
 ### Options
 
 ```
--c, --concurrency int   The number of validation requests to perform at once (maximum 10) (default 3)
-    --fix               Write the version Snowplow Console will assign into each event specification, replacing a declared one that differs and adding it where none is declared and it can be known
-    --full              Perform compatibility check on all files, not only the ones that were changed
-    --gh-annotate       Output suitable for github workflow annotation (ignores -s)
--h, --help              help for validate
+-c, --concurrency int            The number of validation requests to perform at once (maximum 10) (default 3)
+    --fix[=true|false]           Write the version Snowplow Console will assign into each event specification, replacing a declared one that differs and adding it where none is declared and it can be known
+    --full[=true|false]          Perform compatibility check on all files, not only the ones that were changed
+    --gh-annotate[=true|false]   Output suitable for github workflow annotation (ignores -s)
+-h, --help[=true|false]          help for validate
 ```
 
 ### Options inherited from parent commands
 
 ```
--S, --api-key string        Snowplow Console api key
--a, --api-key-id string     Snowplow Console api key id
-    --config string         Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
-                            Then on:
-                              Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
-                              Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
-                              Windows %AppData%\snowplow\snowplow.yml
-    --debug                 Log output level to Debug
-    --env-file string       Environment file (.env). Defaults to .env in current directory
-                            Then on:
-                              Unix $HOME/.config/snowplow/.env
-                              Darwin $HOME/Library/Application Support/snowplow/.env
-                              Windows %AppData%\snowplow\.env
--H, --host string           Snowplow Console host (default "https://console.snowplowanalytics.com")
-    --json-output           Log output as json
--m, --managed-from string   Link to a github repo where the data structure is managed
--o, --org-id string         Your organization id
--q, --quiet                 Log output level to Warn
--s, --silent                Disable output
+-S, --api-key string             Snowplow Console api key
+-a, --api-key-id string          Snowplow Console api key id
+    --config string              Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
+                                 Then on:
+                                   Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
+                                   Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
+                                   Windows %AppData%\snowplow\snowplow.yml
+    --debug[=true|false]         Log output level to Debug
+    --env-file string            Environment file (.env). Defaults to .env in current directory
+                                 Then on:
+                                   Unix $HOME/.config/snowplow/.env
+                                   Darwin $HOME/Library/Application Support/snowplow/.env
+                                   Windows %AppData%\snowplow\.env
+-H, --host string                Snowplow Console host (default "https://console.snowplowanalytics.com")
+    --json-output[=true|false]   Log output as json
+-m, --managed-from string        Link to a github repo where the data structure is managed
+-o, --org-id string              Your organization id
+-q, --quiet[=true|false]         Log output level to Warn
+-s, --silent[=true|false]        Disable output
 ```
 
 
@@ -491,34 +491,34 @@ $ snowplow-cli dp validate offline --base-ref origin/main --fix ./data-products
 ### Options
 
 ```
-    --base-ref string   The git ref whose merge base with HEAD holds the versions to check against
-    --fix               Write the version each event specification will get into its file, replacing a declared one that differs and adding it where none is declared and it can be known from the base
-    --gh-annotate       Output suitable for github workflow annotation (ignores -s)
--h, --help              help for offline
+    --base-ref string            The git ref whose merge base with HEAD holds the versions to check against
+    --fix[=true|false]           Write the version each event specification will get into its file, replacing a declared one that differs and adding it where none is declared and it can be known from the base
+    --gh-annotate[=true|false]   Output suitable for github workflow annotation (ignores -s)
+-h, --help[=true|false]          help for offline
 ```
 
 ### Options inherited from parent commands
 
 ```
--S, --api-key string        Snowplow Console api key
--a, --api-key-id string     Snowplow Console api key id
-    --config string         Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
-                            Then on:
-                              Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
-                              Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
-                              Windows %AppData%\snowplow\snowplow.yml
-    --debug                 Log output level to Debug
-    --env-file string       Environment file (.env). Defaults to .env in current directory
-                            Then on:
-                              Unix $HOME/.config/snowplow/.env
-                              Darwin $HOME/Library/Application Support/snowplow/.env
-                              Windows %AppData%\snowplow\.env
--H, --host string           Snowplow Console host (default "https://console.snowplowanalytics.com")
-    --json-output           Log output as json
--m, --managed-from string   Link to a github repo where the data structure is managed
--o, --org-id string         Your organization id
--q, --quiet                 Log output level to Warn
--s, --silent                Disable output
+-S, --api-key string             Snowplow Console api key
+-a, --api-key-id string          Snowplow Console api key id
+    --config string              Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
+                                 Then on:
+                                   Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
+                                   Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
+                                   Windows %AppData%\snowplow\snowplow.yml
+    --debug[=true|false]         Log output level to Debug
+    --env-file string            Environment file (.env). Defaults to .env in current directory
+                                 Then on:
+                                   Unix $HOME/.config/snowplow/.env
+                                   Darwin $HOME/Library/Application Support/snowplow/.env
+                                   Windows %AppData%\snowplow\.env
+-H, --host string                Snowplow Console host (default "https://console.snowplowanalytics.com")
+    --json-output[=true|false]   Log output as json
+-m, --managed-from string        Link to a github repo where the data structure is managed
+-o, --org-id string              Your organization id
+-q, --quiet[=true|false]         Log output level to Warn
+-s, --silent[=true|false]        Disable output
 ```
 
 
@@ -541,7 +541,7 @@ $ snowplow-cli ds publish dev
 ```
 -S, --api-key string        Snowplow Console api key
 -a, --api-key-id string     Snowplow Console api key id
--h, --help                  help for data-structures
+-h, --help[=true|false]     help for data-structures
 -H, --host string           Snowplow Console host (default "https://console.snowplowanalytics.com")
 -m, --managed-from string   Link to a github repo where the data structure is managed
 -o, --org-id string         Your organization id
@@ -550,20 +550,20 @@ $ snowplow-cli ds publish dev
 ### Options inherited from parent commands
 
 ```
-    --config string     Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
-                        Then on:
-                          Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
-                          Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
-                          Windows %AppData%\snowplow\snowplow.yml
-    --debug             Log output level to Debug
-    --env-file string   Environment file (.env). Defaults to .env in current directory
-                        Then on:
-                          Unix $HOME/.config/snowplow/.env
-                          Darwin $HOME/Library/Application Support/snowplow/.env
-                          Windows %AppData%\snowplow\.env
-    --json-output       Log output as json
--q, --quiet             Log output level to Warn
--s, --silent            Disable output
+    --config string              Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
+                                 Then on:
+                                   Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
+                                   Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
+                                   Windows %AppData%\snowplow\snowplow.yml
+    --debug[=true|false]         Log output level to Debug
+    --env-file string            Environment file (.env). Defaults to .env in current directory
+                                 Then on:
+                                   Unix $HOME/.config/snowplow/.env
+                                   Darwin $HOME/Library/Application Support/snowplow/.env
+                                   Windows %AppData%\snowplow\.env
+    --json-output[=true|false]   Log output as json
+-q, --quiet[=true|false]         Log output level to Warn
+-s, --silent[=true|false]        Disable output
 ```
 
 
@@ -605,36 +605,36 @@ $ snowplow-cli ds download --include-legacy
 ### Options
 
 ```
--h, --help                   help for download
-    --include-drafts         Include drafts data structures
-    --include-legacy         Include legacy data structures with empty schemaType (will be set to 'entity')
-    --match stringArray      Match for specific data structure to download (eg. --match com.example/event_name or --match com.example)
--f, --output-format string   Format of the files to read/write. json or yaml are supported (default "yaml")
-    --plain                  Don't include any comments in yaml files
+-h, --help[=true|false]             help for download
+    --include-drafts[=true|false]   Include drafts data structures
+    --include-legacy[=true|false]   Include legacy data structures with empty schemaType (will be set to 'entity')
+    --match stringArray             Match for specific data structure to download (eg. --match com.example/event_name or --match com.example)
+-f, --output-format string          Format of the files to read/write. json or yaml are supported (default "yaml")
+    --plain[=true|false]            Don't include any comments in yaml files
 ```
 
 ### Options inherited from parent commands
 
 ```
--S, --api-key string        Snowplow Console api key
--a, --api-key-id string     Snowplow Console api key id
-    --config string         Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
-                            Then on:
-                              Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
-                              Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
-                              Windows %AppData%\snowplow\snowplow.yml
-    --debug                 Log output level to Debug
-    --env-file string       Environment file (.env). Defaults to .env in current directory
-                            Then on:
-                              Unix $HOME/.config/snowplow/.env
-                              Darwin $HOME/Library/Application Support/snowplow/.env
-                              Windows %AppData%\snowplow\.env
--H, --host string           Snowplow Console host (default "https://console.snowplowanalytics.com")
-    --json-output           Log output as json
--m, --managed-from string   Link to a github repo where the data structure is managed
--o, --org-id string         Your organization id
--q, --quiet                 Log output level to Warn
--s, --silent                Disable output
+-S, --api-key string             Snowplow Console api key
+-a, --api-key-id string          Snowplow Console api key id
+    --config string              Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
+                                 Then on:
+                                   Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
+                                   Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
+                                   Windows %AppData%\snowplow\snowplow.yml
+    --debug[=true|false]         Log output level to Debug
+    --env-file string            Environment file (.env). Defaults to .env in current directory
+                                 Then on:
+                                   Unix $HOME/.config/snowplow/.env
+                                   Darwin $HOME/Library/Application Support/snowplow/.env
+                                   Windows %AppData%\snowplow\.env
+-H, --host string                Snowplow Console host (default "https://console.snowplowanalytics.com")
+    --json-output[=true|false]   Log output as json
+-m, --managed-from string        Link to a github repo where the data structure is managed
+-o, --org-id string              Your organization id
+-q, --quiet[=true|false]         Log output level to Warn
+-s, --silent[=true|false]        Disable output
 ```
 
 
@@ -671,11 +671,11 @@ $ snowplow-cli ds generate my-ds ./my-data-structures
 ### Options
 
 ```
-    --entity                 Generate data structure as an entity
-    --event                  Generate data structure as an event (default true)
--h, --help                   help for generate
+    --entity[=true|false]    Generate data structure as an entity
+    --event[=true|false]     Generate data structure as an event (default true)
+-h, --help[=true|false]      help for generate
     --output-format string   Format for the file (yaml|json) (default "yaml")
-    --plain                  Don't include any comments in yaml files
+    --plain[=true|false]     Don't include any comments in yaml files
     --vendor string          A vendor for the data structure.
                              Must conform to the regex pattern [a-zA-Z0-9-_.]+
 ```
@@ -683,25 +683,25 @@ $ snowplow-cli ds generate my-ds ./my-data-structures
 ### Options inherited from parent commands
 
 ```
--S, --api-key string        Snowplow Console api key
--a, --api-key-id string     Snowplow Console api key id
-    --config string         Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
-                            Then on:
-                              Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
-                              Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
-                              Windows %AppData%\snowplow\snowplow.yml
-    --debug                 Log output level to Debug
-    --env-file string       Environment file (.env). Defaults to .env in current directory
-                            Then on:
-                              Unix $HOME/.config/snowplow/.env
-                              Darwin $HOME/Library/Application Support/snowplow/.env
-                              Windows %AppData%\snowplow\.env
--H, --host string           Snowplow Console host (default "https://console.snowplowanalytics.com")
-    --json-output           Log output as json
--m, --managed-from string   Link to a github repo where the data structure is managed
--o, --org-id string         Your organization id
--q, --quiet                 Log output level to Warn
--s, --silent                Disable output
+-S, --api-key string             Snowplow Console api key
+-a, --api-key-id string          Snowplow Console api key id
+    --config string              Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
+                                 Then on:
+                                   Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
+                                   Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
+                                   Windows %AppData%\snowplow\snowplow.yml
+    --debug[=true|false]         Log output level to Debug
+    --env-file string            Environment file (.env). Defaults to .env in current directory
+                                 Then on:
+                                   Unix $HOME/.config/snowplow/.env
+                                   Darwin $HOME/Library/Application Support/snowplow/.env
+                                   Windows %AppData%\snowplow\.env
+-H, --host string                Snowplow Console host (default "https://console.snowplowanalytics.com")
+    --json-output[=true|false]   Log output as json
+-m, --managed-from string        Link to a github repo where the data structure is managed
+-o, --org-id string              Your organization id
+-q, --quiet[=true|false]         Log output level to Warn
+-s, --silent[=true|false]        Disable output
 ```
 
 
@@ -721,31 +721,31 @@ Publish local data structures to Snowplow Console.
 ### Options
 
 ```
--h, --help   help for publish
+-h, --help[=true|false]   help for publish
 ```
 
 ### Options inherited from parent commands
 
 ```
--S, --api-key string        Snowplow Console api key
--a, --api-key-id string     Snowplow Console api key id
-    --config string         Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
-                            Then on:
-                              Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
-                              Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
-                              Windows %AppData%\snowplow\snowplow.yml
-    --debug                 Log output level to Debug
-    --env-file string       Environment file (.env). Defaults to .env in current directory
-                            Then on:
-                              Unix $HOME/.config/snowplow/.env
-                              Darwin $HOME/Library/Application Support/snowplow/.env
-                              Windows %AppData%\snowplow\.env
--H, --host string           Snowplow Console host (default "https://console.snowplowanalytics.com")
-    --json-output           Log output as json
--m, --managed-from string   Link to a github repo where the data structure is managed
--o, --org-id string         Your organization id
--q, --quiet                 Log output level to Warn
--s, --silent                Disable output
+-S, --api-key string             Snowplow Console api key
+-a, --api-key-id string          Snowplow Console api key id
+    --config string              Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
+                                 Then on:
+                                   Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
+                                   Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
+                                   Windows %AppData%\snowplow\snowplow.yml
+    --debug[=true|false]         Log output level to Debug
+    --env-file string            Environment file (.env). Defaults to .env in current directory
+                                 Then on:
+                                   Unix $HOME/.config/snowplow/.env
+                                   Darwin $HOME/Library/Application Support/snowplow/.env
+                                   Windows %AppData%\snowplow\.env
+-H, --host string                Snowplow Console host (default "https://console.snowplowanalytics.com")
+    --json-output[=true|false]   Log output as json
+-m, --managed-from string        Link to a github repo where the data structure is managed
+-o, --org-id string              Your organization id
+-q, --quiet[=true|false]         Log output level to Warn
+-s, --silent[=true|false]        Disable output
 ```
 
 
@@ -778,33 +778,33 @@ $ snowplow-cli ds publish dev --dry-run ./my-data-structures ./my-other-data-str
 ### Options
 
 ```
--d, --dry-run       Only print planned changes without performing them
-    --gh-annotate   Output suitable for github workflow annotation (ignores -s)
--h, --help          help for dev
+-d, --dry-run[=true|false]       Only print planned changes without performing them
+    --gh-annotate[=true|false]   Output suitable for github workflow annotation (ignores -s)
+-h, --help[=true|false]          help for dev
 ```
 
 ### Options inherited from parent commands
 
 ```
--S, --api-key string        Snowplow Console api key
--a, --api-key-id string     Snowplow Console api key id
-    --config string         Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
-                            Then on:
-                              Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
-                              Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
-                              Windows %AppData%\snowplow\snowplow.yml
-    --debug                 Log output level to Debug
-    --env-file string       Environment file (.env). Defaults to .env in current directory
-                            Then on:
-                              Unix $HOME/.config/snowplow/.env
-                              Darwin $HOME/Library/Application Support/snowplow/.env
-                              Windows %AppData%\snowplow\.env
--H, --host string           Snowplow Console host (default "https://console.snowplowanalytics.com")
-    --json-output           Log output as json
--m, --managed-from string   Link to a github repo where the data structure is managed
--o, --org-id string         Your organization id
--q, --quiet                 Log output level to Warn
--s, --silent                Disable output
+-S, --api-key string             Snowplow Console api key
+-a, --api-key-id string          Snowplow Console api key id
+    --config string              Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
+                                 Then on:
+                                   Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
+                                   Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
+                                   Windows %AppData%\snowplow\snowplow.yml
+    --debug[=true|false]         Log output level to Debug
+    --env-file string            Environment file (.env). Defaults to .env in current directory
+                                 Then on:
+                                   Unix $HOME/.config/snowplow/.env
+                                   Darwin $HOME/Library/Application Support/snowplow/.env
+                                   Windows %AppData%\snowplow\.env
+-H, --host string                Snowplow Console host (default "https://console.snowplowanalytics.com")
+    --json-output[=true|false]   Log output as json
+-m, --managed-from string        Link to a github repo where the data structure is managed
+-o, --org-id string              Your organization id
+-q, --quiet[=true|false]         Log output level to Warn
+-s, --silent[=true|false]        Disable output
 ```
 
 
@@ -837,32 +837,32 @@ $ snowplow-cli ds publish prod --dry-run ./my-data-structures ./my-other-data-st
 ### Options
 
 ```
--d, --dry-run   Only print planned changes without performing them
--h, --help      help for prod
+-d, --dry-run[=true|false]   Only print planned changes without performing them
+-h, --help[=true|false]      help for prod
 ```
 
 ### Options inherited from parent commands
 
 ```
--S, --api-key string        Snowplow Console api key
--a, --api-key-id string     Snowplow Console api key id
-    --config string         Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
-                            Then on:
-                              Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
-                              Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
-                              Windows %AppData%\snowplow\snowplow.yml
-    --debug                 Log output level to Debug
-    --env-file string       Environment file (.env). Defaults to .env in current directory
-                            Then on:
-                              Unix $HOME/.config/snowplow/.env
-                              Darwin $HOME/Library/Application Support/snowplow/.env
-                              Windows %AppData%\snowplow\.env
--H, --host string           Snowplow Console host (default "https://console.snowplowanalytics.com")
-    --json-output           Log output as json
--m, --managed-from string   Link to a github repo where the data structure is managed
--o, --org-id string         Your organization id
--q, --quiet                 Log output level to Warn
--s, --silent                Disable output
+-S, --api-key string             Snowplow Console api key
+-a, --api-key-id string          Snowplow Console api key id
+    --config string              Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
+                                 Then on:
+                                   Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
+                                   Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
+                                   Windows %AppData%\snowplow\snowplow.yml
+    --debug[=true|false]         Log output level to Debug
+    --env-file string            Environment file (.env). Defaults to .env in current directory
+                                 Then on:
+                                   Unix $HOME/.config/snowplow/.env
+                                   Darwin $HOME/Library/Application Support/snowplow/.env
+                                   Windows %AppData%\snowplow\.env
+-H, --host string                Snowplow Console host (default "https://console.snowplowanalytics.com")
+    --json-output[=true|false]   Log output as json
+-m, --managed-from string        Link to a github repo where the data structure is managed
+-o, --org-id string              Your organization id
+-q, --quiet[=true|false]         Log output level to Warn
+-s, --silent[=true|false]        Disable output
 ```
 
 
@@ -890,32 +890,32 @@ $ snowplow-cli ds validate ./my-data-structures ./my-other-data-structures
 ### Options
 
 ```
-    --gh-annotate   Output suitable for github workflow annotation (ignores -s)
--h, --help          help for validate
+    --gh-annotate[=true|false]   Output suitable for github workflow annotation (ignores -s)
+-h, --help[=true|false]          help for validate
 ```
 
 ### Options inherited from parent commands
 
 ```
--S, --api-key string        Snowplow Console api key
--a, --api-key-id string     Snowplow Console api key id
-    --config string         Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
-                            Then on:
-                              Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
-                              Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
-                              Windows %AppData%\snowplow\snowplow.yml
-    --debug                 Log output level to Debug
-    --env-file string       Environment file (.env). Defaults to .env in current directory
-                            Then on:
-                              Unix $HOME/.config/snowplow/.env
-                              Darwin $HOME/Library/Application Support/snowplow/.env
-                              Windows %AppData%\snowplow\.env
--H, --host string           Snowplow Console host (default "https://console.snowplowanalytics.com")
-    --json-output           Log output as json
--m, --managed-from string   Link to a github repo where the data structure is managed
--o, --org-id string         Your organization id
--q, --quiet                 Log output level to Warn
--s, --silent                Disable output
+-S, --api-key string             Snowplow Console api key
+-a, --api-key-id string          Snowplow Console api key id
+    --config string              Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
+                                 Then on:
+                                   Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
+                                   Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
+                                   Windows %AppData%\snowplow\snowplow.yml
+    --debug[=true|false]         Log output level to Debug
+    --env-file string            Environment file (.env). Defaults to .env in current directory
+                                 Then on:
+                                   Unix $HOME/.config/snowplow/.env
+                                   Darwin $HOME/Library/Application Support/snowplow/.env
+                                   Windows %AppData%\snowplow\.env
+-H, --host string                Snowplow Console host (default "https://console.snowplowanalytics.com")
+    --json-output[=true|false]   Log output as json
+-m, --managed-from string        Link to a github repo where the data structure is managed
+-o, --org-id string              Your organization id
+-q, --quiet[=true|false]         Log output level to Warn
+-s, --silent[=true|false]        Disable output
 ```
 
 
@@ -934,26 +934,26 @@ $ snowplow-cli events send --collector collector.example.com --sdjson '{"schema"
 ### Options
 
 ```
--h, --help   help for events
+-h, --help[=true|false]   help for events
 ```
 
 ### Options inherited from parent commands
 
 ```
-    --config string     Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
-                        Then on:
-                          Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
-                          Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
-                          Windows %AppData%\snowplow\snowplow.yml
-    --debug             Log output level to Debug
-    --env-file string   Environment file (.env). Defaults to .env in current directory
-                        Then on:
-                          Unix $HOME/.config/snowplow/.env
-                          Darwin $HOME/Library/Application Support/snowplow/.env
-                          Windows %AppData%\snowplow\.env
-    --json-output       Log output as json
--q, --quiet             Log output level to Warn
--s, --silent            Disable output
+    --config string              Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
+                                 Then on:
+                                   Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
+                                   Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
+                                   Windows %AppData%\snowplow\snowplow.yml
+    --debug[=true|false]         Log output level to Debug
+    --env-file string            Environment file (.env). Defaults to .env in current directory
+                                 Then on:
+                                   Unix $HOME/.config/snowplow/.env
+                                   Darwin $HOME/Library/Application Support/snowplow/.env
+                                   Windows %AppData%\snowplow\.env
+    --json-output[=true|false]   Log output as json
+-q, --quiet[=true|false]         Log output level to Warn
+-s, --silent[=true|false]        Disable output
 ```
 
 
@@ -987,7 +987,7 @@ $ snowplow-cli events send -c collector.example.com -J '{"schema":"iglu:com.snow
 -a, --app-id string       Application ID (default "snowplowcli")
 -c, --collector string    Collector domain, e.g. collector.example.com (required)
 -e, --entities string     JSON array of self-describing JSON entities to attach (default "[]")
--h, --help                help for send
+-h, --help[=true|false]   help for send
 -i, --ip-address string   Custom IP address to track
 -j, --json string         Non-self-describing JSON data of the form {...}
 -m, --method string       HTTP method [POST|GET] (default "POST")
@@ -999,20 +999,20 @@ $ snowplow-cli events send -c collector.example.com -J '{"schema":"iglu:com.snow
 ### Options inherited from parent commands
 
 ```
-    --config string     Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
-                        Then on:
-                          Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
-                          Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
-                          Windows %AppData%\snowplow\snowplow.yml
-    --debug             Log output level to Debug
-    --env-file string   Environment file (.env). Defaults to .env in current directory
-                        Then on:
-                          Unix $HOME/.config/snowplow/.env
-                          Darwin $HOME/Library/Application Support/snowplow/.env
-                          Windows %AppData%\snowplow\.env
-    --json-output       Log output as json
--q, --quiet             Log output level to Warn
--s, --silent            Disable output
+    --config string              Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
+                                 Then on:
+                                   Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
+                                   Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
+                                   Windows %AppData%\snowplow\snowplow.yml
+    --debug[=true|false]         Log output level to Debug
+    --env-file string            Environment file (.env). Defaults to .env in current directory
+                                 Then on:
+                                   Unix $HOME/.config/snowplow/.env
+                                   Darwin $HOME/Library/Application Support/snowplow/.env
+                                   Windows %AppData%\snowplow\.env
+    --json-output[=true|false]   Log output as json
+-q, --quiet[=true|false]         Log output level to Warn
+-s, --silent[=true|false]        Disable output
 ```
 
 
@@ -1046,7 +1046,7 @@ $ snowplow-cli login
 -a, --api-key-id string     Snowplow Console api key id
     --auth0-domain string   Auth0 domain (default "id.snowplowanalytics.com")
     --client-id string      Auth0 Client ID for device auth (default "EXQ3csSDr6D7wTIiebNPhXpgkSsOzCzi")
--h, --help                  help for login
+-h, --help[=true|false]     help for login
 -H, --host string           Snowplow Console host (default "https://console.snowplowanalytics.com")
 -m, --managed-from string   Link to a github repo where the data structure is managed
 -o, --org-id string         Your organization id
@@ -1055,20 +1055,20 @@ $ snowplow-cli login
 ### Options inherited from parent commands
 
 ```
-    --config string     Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
-                        Then on:
-                          Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
-                          Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
-                          Windows %AppData%\snowplow\snowplow.yml
-    --debug             Log output level to Debug
-    --env-file string   Environment file (.env). Defaults to .env in current directory
-                        Then on:
-                          Unix $HOME/.config/snowplow/.env
-                          Darwin $HOME/Library/Application Support/snowplow/.env
-                          Windows %AppData%\snowplow\.env
-    --json-output       Log output as json
--q, --quiet             Log output level to Warn
--s, --silent            Disable output
+    --config string              Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
+                                 Then on:
+                                   Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
+                                   Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
+                                   Windows %AppData%\snowplow\snowplow.yml
+    --debug[=true|false]         Log output level to Debug
+    --env-file string            Environment file (.env). Defaults to .env in current directory
+                                 Then on:
+                                   Unix $HOME/.config/snowplow/.env
+                                   Darwin $HOME/Library/Application Support/snowplow/.env
+                                   Windows %AppData%\snowplow\.env
+    --json-output[=true|false]   Log output as json
+-q, --quiet[=true|false]         Log output level to Warn
+-s, --silent[=true|false]        Disable output
 ```
 
 
@@ -1098,26 +1098,26 @@ $ snowplow-cli logout
 ### Options
 
 ```
--h, --help   help for logout
+-h, --help[=true|false]   help for logout
 ```
 
 ### Options inherited from parent commands
 
 ```
-    --config string     Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
-                        Then on:
-                          Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
-                          Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
-                          Windows %AppData%\snowplow\snowplow.yml
-    --debug             Log output level to Debug
-    --env-file string   Environment file (.env). Defaults to .env in current directory
-                        Then on:
-                          Unix $HOME/.config/snowplow/.env
-                          Darwin $HOME/Library/Application Support/snowplow/.env
-                          Windows %AppData%\snowplow\.env
-    --json-output       Log output as json
--q, --quiet             Log output level to Warn
--s, --silent            Disable output
+    --config string              Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
+                                 Then on:
+                                   Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
+                                   Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
+                                   Windows %AppData%\snowplow\snowplow.yml
+    --debug[=true|false]         Log output level to Debug
+    --env-file string            Environment file (.env). Defaults to .env in current directory
+                                 Then on:
+                                   Unix $HOME/.config/snowplow/.env
+                                   Darwin $HOME/Library/Application Support/snowplow/.env
+                                   Windows %AppData%\snowplow\.env
+    --json-output[=true|false]   Log output as json
+-q, --quiet[=true|false]         Log output level to Warn
+-s, --silent[=true|false]        Disable output
 ```
 
 
@@ -1184,33 +1184,33 @@ Setup options:
 ### Options
 
 ```
--S, --api-key string          Snowplow Console api key
--a, --api-key-id string       Snowplow Console api key id
-    --base-directory string   The base path to use for relative file lookups. Useful for clients that pass in relative file paths.
-    --dump-context            Dumps the result of the get_context tool to stdout and exits.
--h, --help                    help for mcp
--H, --host string             Snowplow Console host (default "https://console.snowplowanalytics.com")
--m, --managed-from string     Link to a github repo where the data structure is managed
--o, --org-id string           Your organization id
+-S, --api-key string              Snowplow Console api key
+-a, --api-key-id string           Snowplow Console api key id
+    --base-directory string       The base path to use for relative file lookups. Useful for clients that pass in relative file paths.
+    --dump-context[=true|false]   Dumps the result of the get_context tool to stdout and exits.
+-h, --help[=true|false]           help for mcp
+-H, --host string                 Snowplow Console host (default "https://console.snowplowanalytics.com")
+-m, --managed-from string         Link to a github repo where the data structure is managed
+-o, --org-id string               Your organization id
 ```
 
 ### Options inherited from parent commands
 
 ```
-    --config string     Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
-                        Then on:
-                          Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
-                          Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
-                          Windows %AppData%\snowplow\snowplow.yml
-    --debug             Log output level to Debug
-    --env-file string   Environment file (.env). Defaults to .env in current directory
-                        Then on:
-                          Unix $HOME/.config/snowplow/.env
-                          Darwin $HOME/Library/Application Support/snowplow/.env
-                          Windows %AppData%\snowplow\.env
-    --json-output       Log output as json
--q, --quiet             Log output level to Warn
--s, --silent            Disable output
+    --config string              Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
+                                 Then on:
+                                   Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
+                                   Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
+                                   Windows %AppData%\snowplow\snowplow.yml
+    --debug[=true|false]         Log output level to Debug
+    --env-file string            Environment file (.env). Defaults to .env in current directory
+                                 Then on:
+                                   Unix $HOME/.config/snowplow/.env
+                                   Darwin $HOME/Library/Application Support/snowplow/.env
+                                   Windows %AppData%\snowplow\.env
+    --json-output[=true|false]   Log output as json
+-q, --quiet[=true|false]         Log output level to Warn
+-s, --silent[=true|false]        Disable output
 ```
 
 
@@ -1223,6 +1223,19 @@ Set up Snowplow CLI with device authentication
 ### Synopsis
 
 Authenticate with Snowplow Console using device authentication flow and create an API key
+
+The key gets only the permissions snowplow-cli needs:
+  - tracking plans: list, view, create, edit (edit includes delete)
+  - data structures: list, view, create, edit, publish
+  - environments: list (to check data structure changes against your destinations)
+
+With --read-only the key can only list and view tracking plans and data structures,
+and list environments. That is enough to download and validate.
+
+You need to be allowed to create API keys and to hold these permissions yourself.
+If you don't, create an API key with the permissions you have in Console and
+configure it for the other commands with --api-key-id and --api-key, or run
+'snowplow-cli login' to work without an API key.
 
 ```
 snowplow-cli setup [flags]
@@ -1238,35 +1251,35 @@ $ snowplow-cli setup --read-only
 ### Options
 
 ```
--S, --api-key string        Snowplow Console api key
--a, --api-key-id string     Snowplow Console api key id
-    --auth0-domain string   Auth0 domain (default "id.snowplowanalytics.com")
-    --client-id string      Auth0 Client ID for device auth (default "EXQ3csSDr6D7wTIiebNPhXpgkSsOzCzi")
-    --dotenv                Store as .env file in current working directory
--h, --help                  help for setup
--H, --host string           Snowplow Console host (default "https://console.snowplowanalytics.com")
--m, --managed-from string   Link to a github repo where the data structure is managed
--o, --org-id string         Your organization id
-    --read-only             Create a read-only API key
+-S, --api-key string           Snowplow Console api key
+-a, --api-key-id string        Snowplow Console api key id
+    --auth0-domain string      Auth0 domain (default "id.snowplowanalytics.com")
+    --client-id string         Auth0 Client ID for device auth (default "EXQ3csSDr6D7wTIiebNPhXpgkSsOzCzi")
+    --dotenv[=true|false]      Store as .env file in current working directory
+-h, --help[=true|false]        help for setup
+-H, --host string              Snowplow Console host (default "https://console.snowplowanalytics.com")
+-m, --managed-from string      Link to a github repo where the data structure is managed
+-o, --org-id string            Your organization id
+    --read-only[=true|false]   Create an API key that can only download and validate tracking plans and data structures
 ```
 
 ### Options inherited from parent commands
 
 ```
-    --config string     Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
-                        Then on:
-                          Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
-                          Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
-                          Windows %AppData%\snowplow\snowplow.yml
-    --debug             Log output level to Debug
-    --env-file string   Environment file (.env). Defaults to .env in current directory
-                        Then on:
-                          Unix $HOME/.config/snowplow/.env
-                          Darwin $HOME/Library/Application Support/snowplow/.env
-                          Windows %AppData%\snowplow\.env
-    --json-output       Log output as json
--q, --quiet             Log output level to Warn
--s, --silent            Disable output
+    --config string              Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
+                                 Then on:
+                                   Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
+                                   Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
+                                   Windows %AppData%\snowplow\snowplow.yml
+    --debug[=true|false]         Log output level to Debug
+    --env-file string            Environment file (.env). Defaults to .env in current directory
+                                 Then on:
+                                   Unix $HOME/.config/snowplow/.env
+                                   Darwin $HOME/Library/Application Support/snowplow/.env
+                                   Windows %AppData%\snowplow\.env
+    --json-output[=true|false]   Log output as json
+-q, --quiet[=true|false]         Log output level to Warn
+-s, --silent[=true|false]        Disable output
 ```
 
 
@@ -1279,27 +1292,27 @@ Work with Snowplow Signals
 ### Options
 
 ```
--h, --help          help for signals
--H, --host string   Snowplow Console host (default "https://console.snowplowanalytics.com")
+-h, --help[=true|false]   help for signals
+-H, --host string         Snowplow Console host (default "https://console.snowplowanalytics.com")
 ```
 
 ### Options inherited from parent commands
 
 ```
-    --config string     Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
-                        Then on:
-                          Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
-                          Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
-                          Windows %AppData%\snowplow\snowplow.yml
-    --debug             Log output level to Debug
-    --env-file string   Environment file (.env). Defaults to .env in current directory
-                        Then on:
-                          Unix $HOME/.config/snowplow/.env
-                          Darwin $HOME/Library/Application Support/snowplow/.env
-                          Windows %AppData%\snowplow\.env
-    --json-output       Log output as json
--q, --quiet             Log output level to Warn
--s, --silent            Disable output
+    --config string              Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
+                                 Then on:
+                                   Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
+                                   Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
+                                   Windows %AppData%\snowplow\snowplow.yml
+    --debug[=true|false]         Log output level to Debug
+    --env-file string            Environment file (.env). Defaults to .env in current directory
+                                 Then on:
+                                   Unix $HOME/.config/snowplow/.env
+                                   Darwin $HOME/Library/Application Support/snowplow/.env
+                                   Windows %AppData%\snowplow\.env
+    --json-output[=true|false]   Log output as json
+-q, --quiet[=true|false]         Log output level to Warn
+-s, --silent[=true|false]        Disable output
 ```
 
 
@@ -1336,28 +1349,28 @@ $ npx @snowplow/snowplow-cli signals setup
 ### Options
 
 ```
--h, --help              help for setup
-    --pipeline string   Name or ID of the pipeline whose Signals environment to use
+-h, --help[=true|false]   help for setup
+    --pipeline string     Name or ID of the pipeline whose Signals environment to use
 ```
 
 ### Options inherited from parent commands
 
 ```
-    --config string     Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
-                        Then on:
-                          Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
-                          Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
-                          Windows %AppData%\snowplow\snowplow.yml
-    --debug             Log output level to Debug
-    --env-file string   Environment file (.env). Defaults to .env in current directory
-                        Then on:
-                          Unix $HOME/.config/snowplow/.env
-                          Darwin $HOME/Library/Application Support/snowplow/.env
-                          Windows %AppData%\snowplow\.env
--H, --host string       Snowplow Console host (default "https://console.snowplowanalytics.com")
-    --json-output       Log output as json
--q, --quiet             Log output level to Warn
--s, --silent            Disable output
+    --config string              Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
+                                 Then on:
+                                   Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
+                                   Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
+                                   Windows %AppData%\snowplow\snowplow.yml
+    --debug[=true|false]         Log output level to Debug
+    --env-file string            Environment file (.env). Defaults to .env in current directory
+                                 Then on:
+                                   Unix $HOME/.config/snowplow/.env
+                                   Darwin $HOME/Library/Application Support/snowplow/.env
+                                   Windows %AppData%\snowplow\.env
+-H, --host string                Snowplow Console host (default "https://console.snowplowanalytics.com")
+    --json-output[=true|false]   Log output as json
+-q, --quiet[=true|false]         Log output level to Warn
+-s, --silent[=true|false]        Disable output
 ```
 
 
@@ -1389,28 +1402,28 @@ $ snowplow-cli signals status --json-output
 ### Options
 
 ```
-    --env string   The .env file holding the SNOWPLOW_SIGNALS_* values (default ".env")
--h, --help         help for status
+    --env string          The .env file holding the SNOWPLOW_SIGNALS_* values (default ".env")
+-h, --help[=true|false]   help for status
 ```
 
 ### Options inherited from parent commands
 
 ```
-    --config string     Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
-                        Then on:
-                          Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
-                          Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
-                          Windows %AppData%\snowplow\snowplow.yml
-    --debug             Log output level to Debug
-    --env-file string   Environment file (.env). Defaults to .env in current directory
-                        Then on:
-                          Unix $HOME/.config/snowplow/.env
-                          Darwin $HOME/Library/Application Support/snowplow/.env
-                          Windows %AppData%\snowplow\.env
--H, --host string       Snowplow Console host (default "https://console.snowplowanalytics.com")
-    --json-output       Log output as json
--q, --quiet             Log output level to Warn
--s, --silent            Disable output
+    --config string              Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
+                                 Then on:
+                                   Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
+                                   Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
+                                   Windows %AppData%\snowplow\snowplow.yml
+    --debug[=true|false]         Log output level to Debug
+    --env-file string            Environment file (.env). Defaults to .env in current directory
+                                 Then on:
+                                   Unix $HOME/.config/snowplow/.env
+                                   Darwin $HOME/Library/Application Support/snowplow/.env
+                                   Windows %AppData%\snowplow\.env
+-H, --host string                Snowplow Console host (default "https://console.snowplowanalytics.com")
+    --json-output[=true|false]   Log output as json
+-q, --quiet[=true|false]         Log output level to Warn
+-s, --silent[=true|false]        Disable output
 ```
 
 
@@ -1439,7 +1452,7 @@ $ snowplow-cli status
 ```
 -S, --api-key string        Snowplow Console api key
 -a, --api-key-id string     Snowplow Console api key id
--h, --help                  help for status
+-h, --help[=true|false]     help for status
 -H, --host string           Snowplow Console host (default "https://console.snowplowanalytics.com")
 -m, --managed-from string   Link to a github repo where the data structure is managed
 -o, --org-id string         Your organization id
@@ -1448,20 +1461,20 @@ $ snowplow-cli status
 ### Options inherited from parent commands
 
 ```
-    --config string     Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
-                        Then on:
-                          Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
-                          Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
-                          Windows %AppData%\snowplow\snowplow.yml
-    --debug             Log output level to Debug
-    --env-file string   Environment file (.env). Defaults to .env in current directory
-                        Then on:
-                          Unix $HOME/.config/snowplow/.env
-                          Darwin $HOME/Library/Application Support/snowplow/.env
-                          Windows %AppData%\snowplow\.env
-    --json-output       Log output as json
--q, --quiet             Log output level to Warn
--s, --silent            Disable output
+    --config string              Config file. Defaults to $HOME/.config/snowplow/snowplow.yml
+                                 Then on:
+                                   Unix $XDG_CONFIG_HOME/snowplow/snowplow.yml
+                                   Darwin $HOME/Library/Application Support/snowplow/snowplow.yml
+                                   Windows %AppData%\snowplow\snowplow.yml
+    --debug[=true|false]         Log output level to Debug
+    --env-file string            Environment file (.env). Defaults to .env in current directory
+                                 Then on:
+                                   Unix $HOME/.config/snowplow/.env
+                                   Darwin $HOME/Library/Application Support/snowplow/.env
+                                   Windows %AppData%\snowplow\.env
+    --json-output[=true|false]   Log output as json
+-q, --quiet[=true|false]         Log output level to Warn
+-s, --silent[=true|false]        Disable output
 ```
 
 

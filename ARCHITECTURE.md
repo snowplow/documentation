@@ -20,7 +20,7 @@ An overview of how the docs site is built. For writing guidelines see [`CONTRIBU
 - [Mermaid](#mermaid)
 - [Tutorials](#tutorials)
 - [LLM support](#llm-support)
-- [Page feedback and Product Fruits](#page-feedback-and-product-fruits)
+- [Page feedback](#page-feedback)
 - [Snowplow event-sending component](#snowplow-event-sending-component)
 
 ## Overview
@@ -204,7 +204,7 @@ One component set, in `src/components/`, styled from the tokens in `src/css/kit.
 | `FeatureMatrix` | Hand-written comparison tables |
 | `AppliesTo` | "Available since version X" notes |
 | `PageActions` | The Phase 0 page actions in `DocItem/Layout` |
-| `Feedback` | The Product Fruits side tab on doc pages |
+| `Feedback` | The third-party feedback side tab on doc pages (removed) |
 
 Icons come from `lucide-react`. FontAwesome and `@mui/icons-material` are no longer dependencies.
 
@@ -252,11 +252,11 @@ As well as the [custom `llms.txt` and JSON-LD schema plugins](#custom-plugins), 
 - `docsearch:product` (the page's sidebar) and `docsearch:content_type` meta tags on every docs page, for the Algolia crawler. They have no effect until the crawler config maps them to record attributes.
 - Ask AI in the search modal, switched on by setting `ALGOLIA_ASKAI_ASSISTANT_ID` at build time.
 
-## Page feedback and Product Fruits
+## Page feedback
 
 Every page under `/docs/` ends with "Was this page helpful?" (`src/components/Feedback`). The answer is a Snowplow structured event (category `docs`, action `page_feedback`, label = path, property = `yes` or `no`), and an optional reason is a second event (action `page_feedback_reason`). Events are only sent when the reader has granted the analytics purpose in Ketch (`src/helpers/consent.js`).
 
-[Product Fruits](https://productfruits.com/) still loads outside `/docs/` (tutorials, release notes, and other pages). It's initialized in `src/theme/Root.js` and reads user and session IDs from the Snowplow `_sp_biz1_id` cookie.
+After answering, the reader can leave written feedback on GitHub. The link opens a new issue from `.github/ISSUE_TEMPLATE/feedback.yml`, which adds the `feedback` label, with the page URL and title filled in. Pages outside `/docs/` have no feedback widget.
 
 ## Color mode and MUI
 

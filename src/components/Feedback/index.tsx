@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { useLocation } from '@docusaurus/router'
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext'
 import { ThumbsUp, ThumbsDown } from 'lucide-react'
 import { trackStructEvent } from '@snowplow/browser-tracker'
 import { hasAnalyticsConsent, showCookiePreferences } from '@site/src/helpers/consent'
@@ -9,6 +10,22 @@ type Answer = 'yes' | 'no'
 const REASONS: Record<Answer, string[]> = {
   yes: ['Easy to follow', 'Solved my problem', 'Good examples'],
   no: ['Hard to follow', 'Missing information', 'Code or steps didn’t work', 'Out of date'],
+}
+
+const ISSUES_URL = 'https://github.com/snowplow/documentation/issues/new'
+
+/**
+ * Link to a new GitHub issue from the feedback template
+ * (.github/ISSUE_TEMPLATE/feedback.yml), which adds the "feedback" label.
+ * The page URL and the title are filled in from the current page.
+ */
+function issueLink(pageUrl: string, path: string): string {
+  const params = new URLSearchParams({
+    template: 'feedback.yml',
+    title: `Feedback: ${path}`,
+    page: pageUrl,
+  })
+  return `${ISSUES_URL}?${params.toString()}`
 }
 
 /**
@@ -31,10 +48,13 @@ function send(action: string, path: string, property: string) {
  * = answer). Nothing is sent without analytics consent: the reader sees a
  * thank-you and a link to their cookie preferences instead.
  *
- * Replaces the Product Fruits feedback side tab on doc pages.
+ * After answering, the reader is invited to leave written feedback as a
+ * GitHub issue labelled "feedback".
  */
 export default function Feedback(): JSX.Element {
   const { pathname } = useLocation()
+  const { siteConfig } = useDocusaurusContext()
+  const pageUrl = siteConfig.url.replace(/\/$/, '') + pathname
   const [answer, setAnswer] = useState<Answer | null>(null)
   const [reason, setReason] = useState<string | null>(null)
   const [consented, setConsented] = useState(true)
@@ -92,11 +112,6 @@ export default function Feedback(): JSX.Element {
                     </button>
                   ))}
                 </div>
-                {answer === 'no' && (
-                  <p className="sp-feedback__prompt">
-                    For anything else, <a href="https://github.com/snowplow/documentation/issues/new">open an issue on GitHub</a>.
-                  </p>
-                )}
               </>
             ) : null
           ) : (
@@ -107,6 +122,13 @@ export default function Feedback(): JSX.Element {
               </button>
             </p>
           )}
+          <p className="sp-feedback__prompt">
+            Want to tell us more?{' '}
+            <a href={issueLink(pageUrl, pathname)} target="_blank" rel="noopener noreferrer">
+              Leave feedback on GitHub
+            </a>
+            .
+          </p>
         </div>
       )}
     </section>

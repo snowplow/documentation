@@ -71,9 +71,9 @@ Purging deletes the stored values of an unpublished attribute group version from
 
 In Console, open the old version of the attribute group, click the `⋮` button, and select **Purge data**. The confirmation dialog shows how many attributes it deletes values for. Signals keeps the values of attributes that a published attribute group version shares with the old one, because their definitions are the same, and the dialog names them. The deletion runs in the background, and the page shows **Deleting stored data** until it finishes. The **Storage** tab shows the freed memory in its next daily estimate.
 
-Purging needs Signals API version 0.15.19 or later, and works only on unpublished versions. Signals purges one attribute group version at a time: **Purge data** is unavailable while another purge runs.
+![The attribute group page's actions menu, open on Purge data](../../images/purge-attribute-group-data.png)
 
-To purge through the Signals API, send a `DELETE` request to `/api/v1/registry/attribute_groups/{name}/versions/{version}/data`. A `GET` request to the same path returns whether the version still has stored data, and whether its deletion is still running.
+Purging works only on unpublished versions, and Signals purges one attribute group version at a time: **Purge data** is unavailable while another purge runs.
 
 ### Check that your application still gets the values it needs
 

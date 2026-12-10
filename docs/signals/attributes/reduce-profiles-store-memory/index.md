@@ -8,6 +8,9 @@ date: "2026-12-07"
 content_type: how-to
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 The Profiles Store keeps one key per profile for each lifetime attribute, and up to about 15 keys per profile for each windowed attribute. Most of its memory goes to profiles that are seen once and then kept for the full TTL or period. These steps reduce the number of keys your attribute groups keep, starting with the changes that usually have the most effect. For how Signals stores attributes, see [How attributes are stored](/docs/signals/concepts/index.md#how-attributes-are-stored).
 
 ## Before you begin
@@ -29,7 +32,7 @@ In Console, go to **Signals** > **Overview** and open the **Storage** tab. It sh
 
 ![Storage tab in Console: Signals data in Redis split into attribute groups, system data, and overhead; Worth a look naming an older published version and the attribute with the most memory per profile; attribute groups ranked by memory, with one group expanded into its two versions](../../images/storage-usage-tab.png)
 
-Start with the largest attribute groups and the items under **Worth a look**. The figures are estimates from a sample of keys that Signals takes once a day. The Storage tab needs Signals API version 0.15.17 or later.
+Start with the largest attribute groups and the items under **Worth a look**. The figures are estimates from a sample of keys that Signals takes once a day.
 
 ### Calculate each attribute on one attribute key
 
@@ -69,11 +72,35 @@ The old version's values stay in the Profiles Store until they expire, so memory
 
 Purging deletes the stored values of an unpublished attribute group version from the Profiles Store, so you don't wait for its TTLs and periods to run out. The attribute group version stays, and you can publish it again later: its attributes start empty.
 
-In Console, open the old version of the attribute group, click the `⋮` button, and select **Purge data**. The confirmation dialog shows how many attributes it deletes values for. Signals keeps the values of attributes that a published attribute group version shares with the old one, because their definitions are the same, and the dialog names them. The deletion runs in the background, and the page shows **Deleting stored data** until it finishes. The **Storage** tab shows the freed memory in its next daily estimate.
+Signals keeps the values of attributes that a published attribute group version shares with the old one, because their definitions are the same. The deletion runs in the background.
+
+<Tabs groupId="signals-impl" queryString>
+<TabItem value="console" label="Console" default>
+
+Open the old version of the attribute group, click the `⋮` button, and select **Purge data**. The confirmation dialog shows how many attributes it deletes values for, and names the attributes it keeps. The page shows **Deleting stored data** until the deletion finishes.
 
 ![Actions menu on the attribute group page, open on Purge data](../../images/purge-attribute-group-data.png)
 
-Purging works only on unpublished versions, and Signals purges one attribute group version at a time: **Purge data** is unavailable while another purge runs.
+</TabItem>
+<TabItem value="sdk" label="Python SDK">
+
+Call `purge_attribute_group_data()` with the name and version of the old attribute group version. It returns the attributes whose values it deletes, and those it keeps. To follow the deletion, call `get_attribute_group_data_status()` until its `status` is `none`. These methods need `snowplow-signals` version 0.6.0 or later.
+
+```python
+# sp_signals: the client from Connect to Signals
+purge = sp_signals.purge_attribute_group_data(name="my_attribute_group", version=1)
+print(purge.deleted_attributes, purge.kept_attributes)
+
+status = sp_signals.get_attribute_group_data_status(name="my_attribute_group", version=1)
+print(status.status)  # "purging" while the deletion runs, "none" once it's done
+```
+
+</TabItem>
+</Tabs>
+
+The **Storage** tab shows the freed memory in its next daily estimate.
+
+Purging works only on unpublished versions, and Signals purges one attribute group version at a time: while another purge runs, **Purge data** is unavailable in Console, and `purge_attribute_group_data()` raises a `SignalsAPIError` with status code 409.
 
 ### Check that your application still gets the values it needs
 

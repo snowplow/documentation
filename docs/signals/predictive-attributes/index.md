@@ -35,7 +35,7 @@ Signals calculates the score and serves it to your application through the Signa
 
 Before you start, you'll need:
 * A Snowflake warehouse connected to Signals, as described in [warehouse configuration](/docs/signals/attributes/warehouse-config/index.md). Predictive attribute training supports Snowflake.
-* At least one published [stream attribute group](/docs/signals/attributes/attribute-groups/index.md#stream) whose attributes describe the behavior you want the model to learn from
+* At least one published [stream attribute group](/docs/signals/attributes/attribute-groups/index.md#choose-a-data-source) whose attributes describe the behavior you want the model to learn from
 * Enough history in your warehouse: at least 50 sessions that reach the goal and 50 that don't, in both the training and evaluation data
 
 There are two methods for defining predictive attributes in Signals:

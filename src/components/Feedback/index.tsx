@@ -30,8 +30,6 @@ function send(action: string, path: string, property: string) {
  * action page_feedback and page_feedback_reason, label = page path, property
  * = answer). Nothing is sent without analytics consent: the reader sees a
  * thank-you and a link to their cookie preferences instead.
- *
- * Replaces the Product Fruits feedback side tab on doc pages.
  */
 export default function Feedback(): JSX.Element {
   const { pathname } = useLocation()
@@ -92,11 +90,6 @@ export default function Feedback(): JSX.Element {
                     </button>
                   ))}
                 </div>
-                {answer === 'no' && (
-                  <p className="sp-feedback__prompt">
-                    For anything else, <a href="https://github.com/snowplow/documentation/issues/new">open an issue on GitHub</a>.
-                  </p>
-                )}
               </>
             ) : null
           ) : (

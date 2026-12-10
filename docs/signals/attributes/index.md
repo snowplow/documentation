@@ -20,6 +20,7 @@ You can define attributes in Console, with the [Python SDK](/docs/signals/connec
 | Set the aggregation, events, property, period, and criteria for an attribute | [Configure attributes](/docs/signals/attributes/attributes/index.md) |
 | Sync pre-calculated values from a warehouse table | [Sync warehouse tables to Signals](/docs/signals/attributes/warehouse-config/index.md) |
 | Calculate attributes per person across devices and identifiers | [Calculate attributes per person with identity resolution](/docs/signals/attributes/identity-resolution/index.md) |
+| Reduce the memory your attribute groups use in the Profiles Store | [Reduce Profiles Store memory](/docs/signals/attributes/reduce-profiles-store-memory/index.md) |
 | Version, unpublish, or delete an attribute group | [Publish and manage Signals configuration](/docs/signals/publish/index.md) |
 | Score how likely each session is to reach a goal, such as a purchase | [Define predictive attributes in Signals](/docs/signals/predictive-attributes/index.md) |
 

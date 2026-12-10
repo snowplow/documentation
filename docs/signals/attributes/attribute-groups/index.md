@@ -170,11 +170,17 @@ For every aggregation, event filter, property, period, and criteria option, see 
 
 ### Set attribute lifetimes and other options
 
-For stream attribute groups, data retention is controlled by the [period](/docs/signals/attributes/attributes/index.md#set-the-period) configured on each attribute. Attributes with a rolling period retain data for the duration of that period. Attributes with a **Lifetime** period use a configurable TTL (time-to-live) to control how long stale values persist.
+For stream attribute groups, data retention is controlled by the [period](/docs/signals/attributes/attributes/index.md#set-the-period) configured on each attribute. Attributes with a rolling period keep their data for the length of the period. Attributes with a **Lifetime** period use a configurable TTL (time-to-live) to control how long stale values persist. If neither the attribute nor the stream attribute group sets a TTL, the default is 7 days. To see how these settings affect memory, see [How attributes are stored](/docs/signals/concepts/index.md#how-attributes-are-stored).
 
 For warehouse attribute groups, TTL is configured at the group level. The default is 365 days.
 
 When an attribute has not been updated for its defined TTL, its value is deleted: fetching it will return a `None` value. If Signals then processes a new event that updates the attribute, or syncs new data from the warehouse, the expiration timer is reset.
+
+Choose a TTL based on how long your application uses the value after the profile's last event:
+
+* Attributes keyed on `domain_sessionid`: a session ends after a period of inactivity, so a TTL of a few hours is usually enough
+* Attributes for returning visitors, keyed on `domain_userid` or `snowplow_id`: match the TTL to how far back you personalize. If you only personalize for people who visited in the last 30 days, a 30-day TTL drops everyone else.
+* `time_since_first` attributes: the value restarts when the key expires, so a profile that's inactive for longer than the TTL counts as new when it returns. Pick a TTL longer than the gap you need to measure.
 
 <Tabs groupId="signals-impl" queryString>
 <TabItem value="console" label="Console" default>

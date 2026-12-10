@@ -109,6 +109,8 @@ Choose the calculation Signals performs over the matching events, such as `count
 
 A property isn't used for `counter` aggregation. To only count events with a specific property value, use a [criteria filter](#filter-with-criteria).
 
+Most frequent, least frequent, category count, unique list, and approx count distinct keep many values per profile, and an approx count distinct sketch can reach 12 KB. A windowed attribute keeps a separate copy in each of its [time buckets](/docs/signals/concepts/index.md#how-attributes-are-stored), so a 90-day unique list can hold up to 1,400 values per profile. For properties with many distinct values, such as article IDs, tags, or search terms, use a lifetime attribute, a short period, or a [criteria filter](#filter-with-criteria).
+
 <Tabs groupId="signals-impl" queryString>
 <TabItem value="console" label="Console" default>
 
@@ -178,6 +180,17 @@ To transform a timestamp property, for example into an hour of day, see [Apply a
 ### Set the period
 
 Every stream attribute has a period that controls the time window for the calculation. Choose a rolling time window (for example, 7 days or 15 minutes) to aggregate over recent events, or select **Lifetime** to aggregate over all available data.
+
+A lifetime attribute and a windowed attribute answer different questions, and they need different amounts of memory in the Profiles Store:
+
+| | Lifetime attribute | Windowed attribute |
+| --- | --- | --- |
+| Value | Everything since the profile was first seen, while it stays active | Only events inside the window |
+| Keys per active profile | One | About 15, whatever the length of the window |
+| How long an inactive profile's data stays | The TTL | The period |
+| Use it for | Totals, first and last values, time since an event | Recent behavior, trends, interests that change |
+
+A counter with a long TTL and a counter with a long window can look alike, but the lifetime counter keeps adding up for as long as the profile returns, while the windowed counter drops old events. If your application only needs to know whether something happened recently, a lifetime `time_since_last` attribute does it with one key. See [How attributes are stored](/docs/signals/concepts/index.md#how-attributes-are-stored) for details.
 
 <Tabs groupId="signals-impl" queryString>
 <TabItem value="console" label="Console" default>

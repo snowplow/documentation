@@ -32,7 +32,7 @@ Attribute groups and interventions move through these stages:
 3. **Publish**: send the configuration to your Signals infrastructure. Signals starts calculating attributes, syncing warehouse tables, or checking intervention criteria from this point. Stream attributes only include earlier events if you configured a [backfill](/docs/signals/attributes/attribute-groups/index.md#backfill-attributes).
 4. **Update**: editing a published resource creates a new version and leaves the published version unchanged. In Console the version number increments automatically. With the SDK, increment `version` yourself.
 5. **Unpublish**: stop one version without losing its definition. Calculated values stay in the Profiles Store, and you can publish the version again later.
-6. **Delete**: permanently remove every version. Deleting an attribute group also removes its values from the Profiles Store. Unpublish an attribute group before you delete it.
+6. **Delete**: permanently remove every version. Deleting an attribute group doesn't remove its values from the Profiles Store: they stay until they expire. Unpublish an attribute group before you delete it.
 
 ### How each resource is published
 
@@ -141,12 +141,12 @@ sp_signals.unpublish([my_attribute_group])
 
 ### Delete a resource
 
-Deleting an attribute group permanently removes it, along with its attribute values in your Profiles Store.
+Deleting an attribute group version is permanent. Its attribute values stay in the Profiles Store until they expire, and the **Storage** tab under **Signals** > **Overview** shows them as deleted attributes until then.
 
 <Tabs groupId="signals-impl" queryString>
 <TabItem value="console" label="Console" default>
 
-Click the `⋮` button on the group details page, then choose **Delete** to permanently delete all versions of the attribute group, along with attribute values in your Profiles Store for this group.
+Click the `⋮` button on the group details page, then choose **Delete** to permanently delete all versions of the attribute group.
 
 If the attribute group version is used by a [service](/docs/signals/concepts/index.md#services), you'll need to update the service definition before deleting.
 
@@ -155,7 +155,7 @@ If an [intervention](/docs/signals/concepts/index.md#interventions) uses the att
 </TabItem>
 <TabItem value="sdk" label="Python SDK">
 
-Use `delete()` to permanently remove the attribute group and its calculated attribute values from the Profiles Store. You must unpublish before deleting.
+Use `delete()` to permanently remove the attribute group versions you pass to it. Other versions of the attribute group stay. You must unpublish each version before deleting it.
 
 ```python
 # sp_signals and my_attribute_group: from Publish attribute groups
@@ -163,8 +163,6 @@ Use `delete()` to permanently remove the attribute group and its calculated attr
 # Delete permanently (must unpublish first)
 sp_signals.delete([my_attribute_group])
 ```
-
-Each `delete()` call removes the attribute group versions you pass to it.
 
 </TabItem>
 </Tabs>

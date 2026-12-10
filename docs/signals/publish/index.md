@@ -112,7 +112,7 @@ To move an application to the new version, update the attribute group version in
 
 ### Unpublish a version
 
-Unpublishing is version specific. It stops Signals from calculating attributes for that version, but existing attribute values remain in your Profiles Store until they expire. To remove them sooner, [purge the version's stored data](/docs/signals/attributes/reduce-profiles-store-memory/index.md#purge-the-old-versions-stored-data). You can republish it later if needed.
+Unpublishing is version specific. It stops Signals from calculating attributes for that version, but existing attribute values remain in your Profiles Store until they expire. To remove them sooner, [purge the version's stored data](#purge-an-attribute-group-versions-stored-data). You can republish it later if needed.
 
 <Tabs groupId="signals-impl" queryString>
 <TabItem value="console" label="Console" default>
@@ -138,33 +138,48 @@ sp_signals.unpublish([my_attribute_group])
 </TabItem>
 </Tabs>
 
-### Delete a resource
+### Purge an attribute group version's stored data
 
-Deleting an attribute group version is permanent. Its attribute values stay in the Profiles Store until they expire, and the **Storage** tab under **Signals** > **Overview** shows them as deleted attributes until then. To free that memory, [purge the version's stored data](/docs/signals/attributes/reduce-profiles-store-memory/index.md#purge-the-old-versions-stored-data) before you delete it.
+Purging deletes an unpublished attribute group version's values from the Profiles Store, instead of leaving them there until they expire. The version itself stays, and you can publish it again: the purged attributes start empty. Signals keeps the values of attributes that a published version shares with the purged one.
 
 <Tabs groupId="signals-impl" queryString>
 <TabItem value="console" label="Console" default>
 
-Console doesn't delete attribute groups. To remove an unpublished version's stored values, click the `⋮` button on the group details page, then choose **Purge data**. To delete the attribute group version itself, use the Python SDK.
-
-If the attribute group version is used by a [service](/docs/signals/concepts/index.md#services), you'll need to update the service definition before deleting.
-
-If an [intervention](/docs/signals/concepts/index.md#interventions) uses the attribute group version, unpublish and delete the intervention first, or update it so it no longer uses that version.
+Select the unpublished version on the group details page, click the `⋮` button, then choose **Purge data**.
 
 </TabItem>
 <TabItem value="sdk" label="Python SDK">
 
-Use `delete()` to permanently remove the attribute group versions you pass to it. Other versions of the attribute group stay. You must unpublish each version before deleting it. Call `purge_attribute_group_data()` first if you want its stored values gone before they expire.
+Call `purge_attribute_group_data()` with the attribute group's name and the version to purge.
 
 ```python
-# sp_signals and my_attribute_group: from Publish attribute groups
-
-# Delete permanently (must unpublish first)
-sp_signals.delete([my_attribute_group])
+# sp_signals: the client from Connect to Signals
+sp_signals.purge_attribute_group_data(name="my_attribute_group", version=1)
 ```
 
 </TabItem>
 </Tabs>
+
+For what the purge keeps, how to follow it, and its limits, see [Reduce Profiles Store memory](/docs/signals/attributes/reduce-profiles-store-memory/index.md#purge-the-old-versions-stored-data).
+
+### Delete an attribute group version
+
+Deleting an attribute group version permanently removes its definition. Other versions of the attribute group stay. Console doesn't delete attribute groups, so use the Python SDK.
+
+Deleting doesn't remove the version's values from the Profiles Store: they stay until they expire, and the **Storage** tab under **Signals** > **Overview** shows them as deleted attributes until then. To remove them straight away, [purge the version's stored data](#purge-an-attribute-group-versions-stored-data) before you delete it.
+
+Before you delete a version:
+
+* Unpublish it.
+* If a [service](/docs/signals/concepts/index.md#services) uses it, update the service definition so it no longer refers to that version.
+* If an [intervention](/docs/signals/concepts/index.md#interventions) uses it, unpublish and delete the intervention, or update it so it no longer uses that version.
+
+Then pass the versions to delete to `delete()`:
+
+```python
+# sp_signals and my_attribute_group: from Publish attribute groups
+sp_signals.delete([my_attribute_group])
+```
 
 ## Troubleshooting
 

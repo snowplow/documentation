@@ -27,7 +27,7 @@ export const versions = {
   snowbridge: '6.3.0',
 
   // Identities
-  identities: '2.0.0',
+  identities: '2.1.0',
 
   // Loaders
   bqLoader: '2.2.2',
@@ -46,7 +46,7 @@ export const versions = {
   // dbt
   dbtSnowplowAttribution: '1.0.1',
   dbtSnowplowUnified: '1.0.0',
-  dbtSnowplowIdentities: '0.2.0',
+  dbtSnowplowIdentities: '0.3.0',
   dbtSnowplowWeb: '1.0.1',
   dbtSnowplowMobile: '1.0.0',
   dbtSnowplowMediaPlayer: '1.1.0',

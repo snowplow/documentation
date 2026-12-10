@@ -83,7 +83,7 @@ Purging permanently deletes the stored values. The attribute group version stays
 
 Open the old version of the attribute group, click the `⋮` button, and select **Purge data**. The confirmation dialog shows how many attributes it deletes values for, and names the attributes it keeps. The page shows **Deleting stored data** until the deletion finishes.
 
-![Actions menu on the attribute group page, open on Purge data](../../images/purge-attribute-group-data.png)
+![Attribute group page header with the actions menu open on Purge data](../../images/purge-attribute-group-data.png)
 
 </TabItem>
 <TabItem value="sdk" label="Python SDK">

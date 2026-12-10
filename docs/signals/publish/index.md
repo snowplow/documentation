@@ -15,7 +15,7 @@ import TabItem from '@theme/TabItem';
 
 Signals only acts on configuration that you've published. Until you publish an attribute group, Signals doesn't calculate its attributes, and until you publish an intervention, Signals doesn't check its criteria. This page explains the lifecycle that every Signals resource follows, how the resources depend on each other, and how to publish, version, unpublish, and delete them.
 
-The steps are the same in Snowplow Console and the [Signals Python SDK](/docs/signals/connection/reference/index.md#python-sdk). In Console you use the **Publish**, **Edit**, **Unpublish**, and **Delete** actions on a resource's details page. With the SDK you call `publish()`, `unpublish()`, and `delete()`.
+The steps are the same in Snowplow Console and the [Signals Python SDK](/docs/signals/connection/reference/index.md#python-sdk). In Console you use the **Publish**, **Edit**, **Unpublish**, and **Delete** actions on a resource's details page, and **Purge data** in place of **Delete** for attribute groups. With the SDK you call `publish()`, `unpublish()`, and `delete()`.
 
 ## Before you begin
 
@@ -32,7 +32,8 @@ Attribute groups and interventions move through these stages:
 3. **Publish**: send the configuration to your Signals infrastructure. Signals starts calculating attributes, syncing warehouse tables, or checking intervention criteria from this point. Stream attributes only include earlier events if you configured a [backfill](/docs/signals/attributes/attribute-groups/index.md#backfill-attributes).
 4. **Update**: editing a published resource creates a new version and leaves the published version unchanged. In Console the version number increments automatically. With the SDK, increment `version` yourself.
 5. **Unpublish**: stop one version without losing its definition. Calculated values stay in the Profiles Store, and you can publish the version again later.
-6. **Delete**: permanently remove every version. Deleting an attribute group doesn't remove its values from the Profiles Store: they stay until they expire. Unpublish an attribute group before you delete it.
+6. **Purge data**: for an unpublished attribute group version, delete its stored values from the Profiles Store instead of waiting for them to expire. The version stays, and you can publish it again.
+7. **Delete**: permanently remove a version. Deleting an attribute group doesn't remove its values from the Profiles Store: they stay until they expire, so purge its data first. Unpublish an attribute group before you delete it.
 
 ### How each resource is published
 
@@ -111,14 +112,12 @@ To move an application to the new version, update the attribute group version in
 
 ### Unpublish a version
 
-Unpublishing is version specific. It stops Signals from calculating attributes for that version, but existing attribute values remain in your Profiles Store. You can republish it later if needed.
+Unpublishing is version specific. It stops Signals from calculating attributes for that version, but existing attribute values remain in your Profiles Store until they expire. To remove them sooner, [purge the version's stored data](#purge-an-attribute-group-versions-stored-data). You can republish it later if needed.
 
 <Tabs groupId="signals-impl" queryString>
 <TabItem value="console" label="Console" default>
 
-To unpublish an attribute group version, click the `⋮` button on the group details page, then **Unpublish**.
-
-![Attribute group management menu showing Edit, Unpublish, and Delete options](../images/attribute-group-edit-delete.png)
+To unpublish an attribute group version, select the version on the group details page, then click **Unpublish** in the page header.
 
 If the attribute group version is used by a [service](/docs/signals/concepts/index.md#services), you'll need to update the service definition before unpublishing.
 
@@ -139,33 +138,48 @@ sp_signals.unpublish([my_attribute_group])
 </TabItem>
 </Tabs>
 
-### Delete a resource
+### Purge an attribute group version's stored data
 
-Deleting an attribute group version is permanent. Its attribute values stay in the Profiles Store until they expire, and the **Storage** tab under **Signals** > **Overview** shows them as deleted attributes until then.
+Once you unpublish an attribute group version, nothing reads its values, but they keep using memory and adding to the cost of the Profiles Store until they expire. Purging deletes them straight away, which frees that memory. The version itself stays, and you can publish it again: the purged attributes start empty. Signals keeps the values of attributes that a published version shares with the purged one.
 
 <Tabs groupId="signals-impl" queryString>
 <TabItem value="console" label="Console" default>
 
-Click the `⋮` button on the group details page, then choose **Delete** to permanently delete all versions of the attribute group.
-
-If the attribute group version is used by a [service](/docs/signals/concepts/index.md#services), you'll need to update the service definition before deleting.
-
-If an [intervention](/docs/signals/concepts/index.md#interventions) uses the attribute group version, unpublish and delete the intervention first, or update it so it no longer uses that version.
+Select the unpublished version on the group details page, click the `⋮` button, then choose **Purge data**.
 
 </TabItem>
 <TabItem value="sdk" label="Python SDK">
 
-Use `delete()` to permanently remove the attribute group versions you pass to it. Other versions of the attribute group stay. You must unpublish each version before deleting it.
+Call `purge_attribute_group_data()` with the attribute group's name and the version to purge.
 
 ```python
-# sp_signals and my_attribute_group: from Publish attribute groups
-
-# Delete permanently (must unpublish first)
-sp_signals.delete([my_attribute_group])
+# sp_signals: the client from Connect to Signals
+sp_signals.purge_attribute_group_data(name="my_attribute_group", version=1)
 ```
 
 </TabItem>
 </Tabs>
+
+For what the purge keeps, how to follow it, and its limits, see [Reduce Profiles Store memory](/docs/signals/attributes/reduce-profiles-store-memory/index.md#purge-the-old-versions-stored-data).
+
+### Delete an attribute group version
+
+Deleting an attribute group version permanently removes its definition. Other versions of the attribute group stay. Console doesn't delete attribute groups, so use the Python SDK.
+
+Deleting doesn't remove the version's values from the Profiles Store: they stay until they expire, and the **Storage** tab under **Signals** > **Overview** shows them as deleted attributes until then. To remove them straight away, [purge the version's stored data](#purge-an-attribute-group-versions-stored-data) before you delete it.
+
+Before you delete a version:
+
+* Unpublish it.
+* If a [service](/docs/signals/concepts/index.md#services) uses it, update the service definition so it no longer refers to that version.
+* If an [intervention](/docs/signals/concepts/index.md#interventions) uses it, unpublish and delete the intervention, or update it so it no longer uses that version.
+
+Then pass the versions to delete to `delete()`:
+
+```python
+# sp_signals and my_attribute_group: from Publish attribute groups
+sp_signals.delete([my_attribute_group])
+```
 
 ## Troubleshooting
 

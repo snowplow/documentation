@@ -140,7 +140,7 @@ sp_signals.unpublish([my_attribute_group])
 
 ### Purge an attribute group version's stored data
 
-Purging deletes an unpublished attribute group version's values from the Profiles Store, instead of leaving them there until they expire. The version itself stays, and you can publish it again: the purged attributes start empty. Signals keeps the values of attributes that a published version shares with the purged one.
+Once you unpublish an attribute group version, nothing reads its values, but they keep using memory and adding to the cost of the Profiles Store until they expire. Purging deletes them straight away, which frees that memory. The version itself stays, and you can publish it again: the purged attributes start empty. Signals keeps the values of attributes that a published version shares with the purged one.
 
 <Tabs groupId="signals-impl" queryString>
 <TabItem value="console" label="Console" default>

@@ -72,7 +72,7 @@ The old version's values stay in the Profiles Store until they expire, so memory
 
 This step is optional: the old version's memory falls on its own as its values expire. Purging deletes the stored values of an unpublished attribute group version from the Profiles Store, so you don't wait for its TTLs and periods to run out.
 
-Signals keeps the values of attributes that a published attribute group version shares with the old one, because their definitions are the same. The deletion runs in the background.
+Signals keeps the values of attributes that a published attribute group version shares with the old one, because their definitions are the same. The deletion runs in the background. A purge reads every key in the Profiles Store, so it takes from seconds on a small store to around half an hour on a very large one. You can leave the page while it runs.
 
 :::warning[Purged values can't be restored]
 Purging permanently deletes the stored values. The attribute group version stays, and you can publish it again later: the attributes whose values were purged start empty, and the attributes shared with a published version keep their values.

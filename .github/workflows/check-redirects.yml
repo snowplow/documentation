@@ -1,0 +1,28 @@
+name: Check redirects
+
+# Fails a pull request if a page on main no longer resolves. A page that moves
+# or goes away needs a rule in worker/redirects.js; the log prints the rule to
+# add. Runs on every pull request, so it can be a required check.
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-redirects-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check-redirects:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node utils/check-redirects.mjs

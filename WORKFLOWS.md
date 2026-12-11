@@ -24,6 +24,8 @@ Other `package.json` scripts:
 - `yarn clear`: clear the Docusaurus build cache.
 - `yarn format`: Prettier.
 - `yarn lint:css`: stylelint over `src/**/*.css`. The `site-quality.yml` workflow fails the PR if it reports errors.
+- `yarn check:redirects`: checks that every page on `main` still resolves with your changes, and prints the redirect rule to add for each page that has none.
+- `yarn check:page-urls`: after a build, checks that `utils/site-urls.mjs` maps source files to the same page URLs as the build.
 - `yarn check:sidebars`: after a build, checks that every docs page is in exactly one sidebar. See [`ARCHITECTURE.md`](ARCHITECTURE.md).
 - `yarn qa:a11y`, `yarn qa:visual`: Playwright accessibility and visual regression checks against a built site. See [`quality/README.md`](quality/README.md).
 
@@ -33,9 +35,10 @@ CI workflows live in `.github/workflows/`.
 
 | Workflow                   | Description                                                                                                                                                                                                                                                                          |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `check-redirects.yml`      | Runs on every PR. Fails if a page on `main` no longer resolves with the PR's changes, and prints the redirect rule to add to `worker/redirects.js`. |
 | `claude-code-review.yml`   | Runs on every opened PR. Reviews writing quality against the style guide and leaves the review as a PR comment.                                                                                                                                                                      |
 | `claude.yml`               | Triggered by `@claude` mentions in issue comments, PR review comments, and new issues. Dispatches Claude to work on the issue or PR.                                                                                                                                                 |
-| `site-quality.yml`         | Runs on PRs that change `src/**`, `static/**`, the site config, `package.json`, `yarn.lock`, `quality/**`, or `stylelint.config.mjs`. Runs stylelint, axe accessibility checks, and visual regression screenshots against the base branch. Stylelint failures block merges; axe and visual regression report problems without blocking. |
+| `site-quality.yml`         | Runs on PRs that change `src/**`, `static/**`, the site config, `package.json`, `yarn.lock`, `quality/**`, or `stylelint.config.mjs`. Runs stylelint, axe accessibility checks, visual regression screenshots against the base branch, and `yarn check:page-urls`. Stylelint and page URL failures block merges; axe and visual regression report problems without blocking. |
 | `validate-frontmatter.yml` | Runs on PR opened against any `.md` or `.mdx` file. Validates frontmatter of changed files and leaves results as a PR comment.                                                                                                                                                       |
 | `validate_schema.yml`      | Runs on PR changes to `src/components/JsonSchemaValidator/**`. Validates JSON Schema files against `dbt-variables-meta-schema.json`.                                                                                                                                                 |
 | `update-dbt-docs.yml`      | Runs weekly and on manual dispatch. Refreshes dbt package version metadata and opens a PR if anything changed.                                                                                                                                                                       |

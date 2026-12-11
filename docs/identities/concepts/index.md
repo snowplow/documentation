@@ -158,7 +158,7 @@ The `affected_snowplow_ids` array lists the Snowplow IDs this correction changed
 
 <AppliesTo feature="identities-failed-merge-corrections" />
 
-A correction of type `"failed_merge"` retracts a failed merge, so its `merges` and `merged` are empty, and `affected_snowplow_ids` holds the Snowplow ID that Identities answered with and the one that the graph refused. See [How Identities retracts a failed merge](/docs/identities/concepts/corrections/index.md#how-identities-retracts-a-failed-merge).
+A correction of type `"failed_merge"` retracts a failed merge, so its `merges` and `merged` are empty, and `affected_snowplow_ids` holds the Snowplow ID that Identities assigned and the one that the graph refused. See [How Identities retracts a failed merge](/docs/identities/concepts/corrections/index.md#how-identities-retracts-a-failed-merge).
 
 <SchemaProperties
   overview={{event: true}}

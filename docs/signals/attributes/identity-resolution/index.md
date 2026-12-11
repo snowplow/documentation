@@ -25,7 +25,7 @@ If Identities is already set up on your pipeline, setting up identity resolution
 
 Attributes start empty and build up from the events processed after you publish the attribute group, so a lifetime attribute covers only the activity since then.
 
-Identity resolution works best today for people who browse anonymously and then log in on the same device, and for people who move between your own sites. Logging in to an existing account from another device is [partly supported](#cross-device), with full support coming soon. See [Supported use cases](#supported-use-cases) for what a read returns in each case.
+Identity resolution covers people who browse anonymously and then log in, on the same device or another one, and people who move between your own sites. See [Supported use cases](#supported-use-cases) for what a read returns in each case.
 
 ## Before you begin
 
@@ -168,7 +168,7 @@ A read returns the attributes of the person the identifier was most recently see
 If your pipeline uses the [PII pseudonymization enrichment](/docs/pipeline/enrichments/available-enrichments/pii-pseudonymization-enrichment/index.md) on a lookup identifier, such as `user_id` or `domain_userid`, Signals receives the pseudonymized value and links that to the Snowplow ID. Read by the value as it appears in your enriched events. A read by the original value returns `null` for each attribute. The same applies to any attribute key whose field is pseudonymized.
 :::
 
-After a [merge](#cross-device), an identifier keeps returning the Snowplow ID that isn't kept until it appears on another event.
+After a [merge](#cross-device), every lookup identifier linked to either Snowplow ID returns the whole person, including identifiers that haven't appeared on an event since the merge.
 
 :::warning[Only read by identifiers you've verified]
 Signals links an identifier to a person based on the identifiers that arrive on your events, and doesn't check who sent them. If someone sends events from their own browser that carry another user's identifier, such as that user's email address, Identities can link their browser's `domain_userid` to the other user's Snowplow ID. A read by that `domain_userid` then returns the other user's attributes.
@@ -183,9 +183,9 @@ Identity resolution is being released in stages. This table shows which use case
 | Use case | Scenario | Status |
 | --- | --- | --- |
 | [Anonymous to known](#anonymous-to-known) | A user browses anonymously, then logs in | ✅ Supported |
-| [Cross-domain](#cross-domain) | A user moves between your sites | ✅ Supported for first visits. ⚠️ Partly supported for returning visitors |
+| [Cross-domain](#cross-domain) | A user moves between your sites | ✅ Supported |
 | [Shared device](#shared-device) | Several people use the same device | ✅ Supported, with `user_id` as a unique identifier |
-| [Cross-device](#cross-device) | A user switches between devices or browsers | ⚠️ Partly supported |
+| [Cross-device](#cross-device) | A user switches between devices or browsers | ✅ Supported |
 
 The [known limitations](#known-limitations) at the end of this section apply to all of them.
 
@@ -218,7 +218,7 @@ Supported. A user browses anonymously, then logs in to a new account, or to an a
 
 Supported. A user moves from one of your sites to another with a different cookie domain. With [cross-domain tracking](/docs/events/cross-navigation/index.md#identities-and-cross-domain-tracking) enabled in Identities, the second site's `domain_userid` is linked to the first site's Snowplow ID, so the activity on both sites counts toward one Snowplow ID.
 
-If the user has visited the second site before, its `domain_userid` already has its own Snowplow ID, and Identities merges the two. In that case, the [cross-device](#cross-device) limitations apply.
+If the user has visited the second site before, its `domain_userid` already has its own Snowplow ID, and Identities merges the two. Signals then combines their attributes, as in [cross-device](#cross-device).
 
 ![Diagram: a user logs in on brandA.com with domain_userid dA1 and user_id u001, then follows a link to brandB.com, where cross-domain tracking passes dA1 along as refr_domain_userid next to the new domain_userid dB1. Both sites' activity counts toward Snowplow ID sp_001.](../../images/identity-resolution-cross-domain.svg)
 
@@ -264,14 +264,13 @@ To stop one person's anonymous activity counting toward the next, [reset identif
 
 ### Cross-device
 
-Partly supported. A user browses anonymously on a device or browser that isn't linked to their account yet, for example a new phone or a browser with cleared cookies, then logs in to their existing account. The device already has its own Snowplow ID, so Identities [merges](/docs/identities/concepts/merges/index.md) the two and keeps the older one. All new activity counts toward the Snowplow ID that's kept.
+Supported. A user browses anonymously on a device or browser that isn't linked to their account yet, for example a new phone or a browser with cleared cookies, then logs in to their existing account. The device already has its own Snowplow ID, so Identities [merges](/docs/identities/concepts/merges/index.md) the two and keeps the older one.
 
-What isn't supported:
+Signals adds the attributes calculated for the Snowplow ID that isn't kept to the one that's kept, when it processes the event that carries the merge. Every lookup identifier linked to either Snowplow ID then returns the whole person, including the activity from before the merge. That includes identifiers that haven't appeared on an event since, such as a hashed email the user gave a week ago.
 
-* Activity from before the merge stays split: attributes calculated under the Snowplow ID that isn't kept aren't added to the one that's kept.
-* Identifiers switch over only when they next appear: an identifier that hasn't appeared on an event since the merge keeps returning the Snowplow ID that isn't kept until it does. For an anonymous ID, this is usually the first event of a returning visit. For an occasional ID, such as a hashed email, it can last until the user next provides it.
+Combined attributes have the same values as if every event had counted toward one Snowplow ID. The exceptions are `most_frequent`, `least_frequent`, and `category_count`: once either Snowplow ID has seen more than [100 different values](/docs/signals/attributes/attributes/index.md#choose-an-aggregation), the combined counts are approximate.
 
-![Diagram: on a laptop, earlier, the website's domain_userid d123, user_id u001, and hashed_email belong to sp_001. A new phone browses as domain_userid p456 under sp_002, then logs in with user_id u001. Identities merges sp_002 into sp_001, which is kept. Each identifier reads the Snowplow ID it was last seen with, so from the login on, the phone's p456 reads sp_001, and the phone browsing from before the login stays under sp_002. Adding sp_002's attribute values to sp_001 on a merge is coming soon.](../../images/identity-resolution-cross-device.svg)
+![Diagram: on a laptop, earlier, the website's domain_userid d123, user_id u001, and hashed_email belong to sp_001. A new phone browses as domain_userid p456 under sp_002, then logs in with user_id u001. Identities merges sp_002 into sp_001, which is kept, and Signals adds sp_002's attribute values to sp_001. Every lookup identifier, including the phone's p456, then reads the whole person.](../../images/identity-resolution-cross-device.svg)
 
 <details>
 <summary>Example: log in on a new phone</summary>
@@ -284,10 +283,10 @@ What isn't supported:
 
 | Read by | Returns |
 | --- | --- |
-| `domain_userid` (`d123`), `user_id` (`u001`), or `hashed_email` (`3f9a…c21e`) | `sp_001`: the website activity and everything from the login onward, without the phone browsing from before the login |
+| `domain_userid` (`d123`), `user_id` (`u001`), or `hashed_email` (`3f9a…c21e`) | Before the login, `sp_001`: the website activity. From the login onward, `sp_001`: the website activity, the phone browsing from before the login, and everything since |
 | `domain_userid` (`p456`) | Before the login, `sp_002`: the phone browsing only. From the login onward, the same as the row above |
 
-If the device's Snowplow ID is the older one, for example because the user browsed the app before creating their account on the website, the device's ID is kept instead. The account's activity from before the merge is then the part that's missing.
+If the device's Snowplow ID is the older one, for example because the user browsed the app before creating their account on the website, the device's ID is kept instead, and the account's attributes are added to it. Reads return the same.
 
 </details>
 
@@ -301,11 +300,11 @@ If the device's Snowplow ID is the older one, for example because the user brows
 | Tuesday: log in on the phone, which has an older Snowplow ID | `domain_userid` (`p012`), `user_id` (`u001`) | `sp_001`, after merging `sp_002` into it |
 | Wednesday: first page view back on the laptop | `domain_userid` (`l789`) | `sp_001` |
 
-| Read by | Returns on Wednesday |
+| Read by | Returns from Tuesday's login onward |
 | --- | --- |
-| `user_id` (`u001`) or `domain_userid` (`p012`) | `sp_001`: the phone activity and everything since Tuesday, without Monday's laptop activity |
-| `domain_userid` (`l789`) | Before the page view, `sp_002`: Monday's laptop activity only. After it, the same as the row above |
-| `hashed_email` (`3f9a…c21e`) | `sp_002`: Monday's laptop activity only, until an event with the hashed email arrives |
+| `user_id` (`u001`), `domain_userid` (`p012`), `domain_userid` (`l789`), or `hashed_email` (`3f9a…c21e`) | `sp_001`: the phone activity, Monday's laptop activity, and everything since |
+
+The laptop's `domain_userid` and the hashed email return the whole person from the login on the phone, before they appear on another event.
 
 </details>
 
@@ -317,4 +316,7 @@ The following limitations apply to every use case. They're temporary, and Snowpl
 * Occasional IDs can expire: an identifier that doesn't appear on an event for longer than your attributes keep their data stops resolving. See [Decide which identifiers to use](#decide-which-identifiers-to-use).
 * Stream attribute groups only: attribute groups keyed on `snowplow_id` can't use a [warehouse source](/docs/signals/attributes/warehouse-config/index.md) or [backfill](/docs/signals/attributes/attribute-groups/index.md#backfill-attributes).
 * Interventions can't target `snowplow_id`: an [intervention](/docs/signals/interventions/index.md) with criteria on attributes keyed on `snowplow_id` needs a target your application has, such as `domain_userid`. Signals delivers it to the device whose event triggered it. If you don't set a target, Signals rejects the intervention.
-* Deleting by identifier doesn't delete the person's attributes: to delete data, call the Signals API's `DELETE /api/v1/{attribute_key}/{identifier}` endpoint. Deleting by a lookup identifier stops it resolving to the person, but the attributes calculated for their Snowplow ID remain. To delete the person's attributes, use `snowplow_id` as the attribute key and their Snowplow ID as the identifier. You can find it on their events in the [identity entity](/docs/identities/concepts/index.md#identity-entity). Reads by their lookup identifiers then return `null`. Deleting doesn't remove the person from Identities, so new events calculate their attributes again under the same Snowplow ID.
+* Merges from before Identities sent them to Signals stay split: if Identities merged two Snowplow IDs before it started sending merges to Signals in your deployment, their attributes aren't combined. An identifier last seen with the Snowplow ID that isn't kept returns that ID's attributes until it appears on another event.
+* A merge doesn't trigger interventions: an [intervention](/docs/signals/interventions/index.md) fires when an event changes an attribute so that its criteria become true. Combining attributes changes their values without an event, so if the combined values alone meet an intervention's criteria, it doesn't fire.
+* Late events don't see the combined values in interventions: if Signals processes an event for the Snowplow ID that isn't kept after the merge, for example because the event was delayed in transit, Signals adds it to the Snowplow ID that's kept. Signals evaluates the interventions it triggers on the attributes of the Snowplow ID that isn't kept alone.
+* Deleting by identifier doesn't delete the person's attributes: to delete data, call the Signals API's `DELETE /api/v1/{attribute_key}/{identifier}` endpoint. Deleting by a lookup identifier stops it resolving to the person, but the attributes calculated for their Snowplow ID remain. To delete the person's attributes, use `snowplow_id` as the attribute key and their Snowplow ID as the identifier. You can find it on their events in the [identity entity](/docs/identities/concepts/index.md#identity-entity). Reads by their lookup identifiers then return `null`. After a merge, use the Snowplow ID that's kept, the one on their most recent events: deleting by a Snowplow ID that was merged away doesn't delete the attributes combined into the kept one. Deleting doesn't remove the person from Identities, so new events calculate their attributes again under the same Snowplow ID.

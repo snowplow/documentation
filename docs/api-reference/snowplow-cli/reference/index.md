@@ -1,7 +1,7 @@
 ---
 title: "Snowplow CLI command reference"
 sidebar_label: "Command reference"
-date: 2026-12-09
+date: 2026-12-10
 sidebar_position: 0
 description: "Complete reference for Snowplow CLI commands including data-products and data-structures subcommands with options and usage examples."
 keywords: ["Snowplow CLI reference", "CLI commands", "command options", "CLI documentation"]
@@ -1332,7 +1332,7 @@ Sign in once, then get this project and your coding agent ready for Snowplow Sig
 
 The Snowplow MCP signs in with your Snowplow account the first time your agent uses it.
 
-Requires Node.js 18 or later.
+Requires Node.js 24.15 or later.
 
 ```
 snowplow-cli signals setup [flags]

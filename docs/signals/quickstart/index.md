@@ -11,7 +11,7 @@ pagination_next: signals/get-started/quickstart-tutorial/index
 
 Add Signals to your web app with one command. The command sets up your project and your coding agent, and the agent then adds the tracking, the Signals configuration, and the code that uses it.
 
-You'll need Node.js 18 or later, and a coding agent such as Claude Code, Cursor, or Codex. If you don't have a web app, the agent can create one.
+You'll need Node.js 24.15 or later, and a coding agent such as Claude Code, Cursor, or Codex. If you don't have a web app, the agent can create one.
 
 ## Sign up
 

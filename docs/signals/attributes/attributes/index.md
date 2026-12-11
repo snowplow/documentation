@@ -29,6 +29,8 @@ To configure an attribute, you need:
 * An [attribute group](/docs/signals/attributes/attribute-groups/index.md) to add the attribute to
 * To use the Python SDK, a Signals client: see [Connect with SDKs or API](/docs/signals/connection/index.md)
 
+To combine attributes, for example as a ratio, see [Add formula attributes](/docs/signals/attributes/attribute-groups/index.md#add-formula-attributes).
+
 ## Configure the attribute
 
 Every attribute requires an [aggregation](#choose-an-aggregation) to calculate. You can optionally restrict which [events](#select-events) are included — leave the event filter empty to include all event types. Most aggregations also operate on a [property](#select-a-property) of those events. The [time period](#set-the-period) and [criteria](#filter-with-criteria) settings are optional refinements.

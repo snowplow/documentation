@@ -1,7 +1,8 @@
 ---
 title: "New in Signals: formula attributes"
 description: "Calculate a ratio, a difference, or a true/false check from the other attributes in an attribute group, worked out each time the group is read."
-keywords: ["signals", "formula attributes", "derived attributes", "ratios", "attribute groups"]
+sidebar_label: "Signals formula attributes"
+keywords: ["formula attributes", "derived attributes", "calculated attributes", "ratios", "attribute groups", "Signals"]
 date: "2026-12-14"
 category:
   - "Product news"
@@ -9,33 +10,32 @@ components:
   - "Signals"
   - "AI tools"
 ---
-Many of the values an application acts on aren't counts of events. They're relationships between counts: the share of carts a user abandons, the clicks a session gets per page view, or whether someone has added to cart but never bought. Signals could calculate the counts, but combining them was left to your application. Every service that read the attribute group repeated the same arithmetic, and had to change in step whenever the definition did.
+Signals calculates counts and totals for your users in real time: carts created, purchases, page views, clicks. Many of the values your application acts on are relationships between those counts, such as the share of carts a user abandons or the clicks per page view in a session. Until now, your application worked those out itself, and every service that read the attribute group repeated the same arithmetic.
 
-A formula attribute moves that calculation into the attribute group. You write a formula over the group's other attributes, and Signals works out the value each time the group is read, from the values those attributes have at that moment. Your application gets it with the group's other attributes, under its own name.
+Formula attributes move that calculation into the attribute group. You write a formula over the group's other attributes, such as `carts_abandoned / carts_created`, and Signals works out the value each time the group is read, from the values those attributes have at that moment. Your application gets it with the group's other attributes, under its own name.
 
-## What a formula can contain
+## Key benefits
 
-Formulas combine the group's attributes with arithmetic, the functions `MIN`, `MAX`, and `ABS`, comparisons, and `AND`, `OR`, and `NOT`. They can compare against numbers, `true` and `false`, and text in single quotes. For example:
+**One definition.** The formula is published and versioned with its attribute group, so every application that reads the group gets the same value, and a change to the formula reaches all of them at once.
 
-* `carts_abandoned / carts_created` for a cart abandonment rate
-* `MAX(carts_created - purchases, 0)` for open carts, never below zero
-* `carts_abandoned > 0 AND purchases = 0` to flag users who abandon carts and haven't bought
-* `plan = 'gold'` to check a text attribute
+**Available straight away.** A formula is worked out from attributes Signals already holds, so a new or changed formula has a value for every user as soon as you publish the group, without waiting for new events.
 
-Signals works out the result type from the formula. A comparison or logic expression gives true or false, a formula that only adds, subtracts, or multiplies whole numbers gives a whole number, and anything that divides gives a decimal.
+**Ratios, differences, and checks.** Formulas combine attributes with arithmetic, the functions `MIN`, `MAX`, and `ABS`, comparisons, and `AND`, `OR`, and `NOT`. Signals works out whether the result is a whole number, a decimal, or true or false.
 
-A formula can use attributes with numeric aggregations such as `counter`, `sum`, `mean`, `time_since_last`, and `approx_count_distinct`, and true/false or text attributes from `first`, `last`, `most_frequent`, and `least_frequent`. In a warehouse attribute group, it can use any number, `bool`, or `string` field.
+**Missing values handled.** When a formula has no result, for example when it divides by zero or a user has no data yet, Signals returns the fallback value you set, so your application gets a `0` rather than a `null`.
 
-## Missing values
+## Example use cases
 
-A formula sometimes has no result, for example when it divides by zero, or when none of its attributes has a value yet for that user. You can set a fallback value to return instead, so your application gets a `0` rather than a `null` for a user who hasn't viewed a page yet.
+**Cart abandonment rate.** `carts_abandoned / carts_created` gives the share of carts a user leaves, to decide who gets a reminder.
 
-Formula attributes are worked out when the group is read, from attributes Signals already holds. A new or changed formula has a value for every user as soon as you publish the group, without waiting for new events.
+**Open carts.** `MAX(carts_created - purchases, 0)` counts carts not yet bought, never below zero.
 
-## Getting started
+**Intent flags.** `carts_abandoned > 0 AND purchases = 0` marks users who add to cart but haven't bought, ready for a first-purchase offer.
 
-Formula attributes are available in Console and in the Python SDK, in every type of attribute group. Upgrade to `snowplow-signals` version 0.5.0 or later to use them from the SDK.
+**Plan checks.** `plan = 'gold'` turns a text attribute into a true/false value your application can branch on.
 
-In Console, open an attribute group and click **Add formula attribute** in the **Formula attributes** section. Console checks the formula as you type and shows its result type. In the SDK, add `FormulaAttribute` objects to the group's `formula_attributes`. You can also ask the [Snowplow Assistant](/docs/ai/console-agent/) to add a formula attribute to a group.
+## How to use formula attributes
 
-To add your first one, see [Add formula attributes](/docs/signals/attributes/attribute-groups/#add-formula-attributes). The [formula attributes reference](/docs/signals/attributes/attributes/formula-reference/) lists every operator and function, the result type rules, how each kind of formula handles missing values, and the limits of 10 formula attributes per group and 10 attributes per formula.
+Define formula attributes in Console, with the Signals Python SDK version 0.5.0 or later, or by asking the [Snowplow Assistant](/docs/ai/console-agent/). They work in every type of attribute group, and your application retrieves them like any other attribute.
+
+See [Add formula attributes](/docs/signals/attributes/attribute-groups/#add-formula-attributes) to add one, and the [formula attributes reference](/docs/signals/attributes/attributes/formula-reference/) for every operator and function, the result type rules, and the limits.

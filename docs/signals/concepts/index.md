@@ -2,7 +2,7 @@
 title: "How Signals works"
 sidebar_position: 10
 sidebar_label: "Fundamentals"
-description: "Learn how Signals is deployed alongside your pipeline, and about the components you configure: attribute groups, attribute keys, data sources, services, interventions, agentic contexts, predictive attributes, and the Profiles Store."
+description: "Learn how Signals is deployed and collects events, and about the components you configure: attribute groups, attribute keys, data sources, services, interventions, agentic contexts, predictive attributes, and the Profiles Store."
 keywords: ["attribute groups", "services", "interventions", "agentic contexts", "predictive attributes", "profiles store", "attribute keys"]
 content_type: concept
 pagination_prev: signals/get-started/quickstart-tutorial/index
@@ -33,7 +33,7 @@ To use attributes to trigger actions such as in-app messages, discounts, or pers
 
 ## Architecture
 
-Signals runs in the same cloud as the Snowplow [pipeline](/docs/cdi/index.md) that collects your events: the one provisioned with the free tier, or your existing CDI pipeline. If you already run Snowplow, Signals reads the events from your existing pipeline, which continues to process events as usual.
+Signals includes event collection, so you don't need a Snowplow pipeline first. On the free tier, Snowplow provisions the [pipeline](/docs/cdi/index.md) that collects your events. If you already run one, Signals runs in the same cloud and reads its events. Your pipeline continues to process events as usual.
 
 :::note[Warehouse support]
 Snowflake, BigQuery, and Databricks are supported. You can also use Signals without the warehouse functionality.
@@ -127,7 +127,7 @@ Use the stream for real-time use cases, such as the latest product a user viewed
 
 ### Stream source
 
-When Signals is deployed in your pipeline, the event stream is read by the streaming engine. All tracked events are inspected.
+The streaming engine reads the event stream from the pipeline that collects your events, and inspects every tracked event.
 
 Real-time stream flow:
 1. Behavioral data event is received by [Collector](/docs/pipeline/collector/index.md)

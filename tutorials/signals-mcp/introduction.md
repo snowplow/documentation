@@ -30,13 +30,13 @@ This tutorial should take around 20 minutes to complete.
 
 This tutorial assumes that you have:
 
-* A Snowplow account with a running pipeline, and page view tracking on a web application, so Signals has events to calculate from
+* A Snowplow account, and page view tracking on a web application, so Signals has events to calculate from
 * [Signals enabled](/docs/signals/setup/) on your account
 * Either the [Snowplow Assistant](/docs/ai/console-agent/) enabled on your organization, or an MCP-capable AI assistant such as Claude Code, Claude Desktop, or Cursor
 * The [Snowplow Inspector](/docs/testing/snowplow-inspector/) browser extension, to check the calculated attribute values
 
-:::note[You need a Snowplow account and pipeline]
-Signals computes attributes from real events flowing through your pipeline, so you need a Snowplow account with a running pipeline and Signals enabled.
+:::note[Snowplow account required]
+Signals computes attributes from real events your application sends, so you need a Snowplow account with Signals enabled.
 
-If you don't have one, you can use the [Signals free tier](https://signals.snowplow.io/start?utm_source=docs.snowplow.io&utm_medium=referral) to follow along.
+If you don't have one, sign up for the [Signals free tier](https://signals.snowplow.io/start?utm_source=docs.snowplow.io&utm_medium=referral), which includes event collection, to follow along.
 :::

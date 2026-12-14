@@ -45,5 +45,5 @@ Together, Signals provides real-time behavioral context while AgentCore Memory p
 * Familiarity with Python and running Jupyter notebooks
 
 :::note[Snowplow account required]
-The behavioral attributes in this accelerator come from events flowing through a real Snowplow pipeline. If you don't have one, you can use the [Signals free tier](https://signals.snowplow.io/start?utm_source=docs.snowplow.io&utm_medium=referral) to follow along.
+The behavioral attributes in this accelerator come from real Snowplow events. If you don't have a Snowplow account, sign up for the [Signals free tier](https://signals.snowplow.io/start?utm_source=docs.snowplow.io&utm_medium=referral), which includes event collection, to follow along.
 :::

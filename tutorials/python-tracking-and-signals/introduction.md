@@ -29,15 +29,15 @@ This tutorial should take around 45 minutes to complete.
 
 This tutorial assumes that you have:
 
-* a Snowplow pipeline with a [Collector endpoint](/docs/sources/) you can send events to, because Signals computes attributes from your live event stream
+* a [Collector endpoint](/docs/sources/) you can send events to, from the Signals free tier or your own Snowplow pipeline, because Signals computes attributes from your live event stream
 * [Signals enabled](/docs/signals/setup/) on your Snowplow account, since the personalization features depend on it
 * Python 3.9 or later, to run the SDKs
 * basic familiarity with Python and with [Snowplow events, entities, and schemas](/docs/fundamentals/events/)
 
 You don't need any API keys yet. You'll generate the Signals credentials as one of the steps.
 
-:::note[A full pipeline is required]
-The Signals parts of this tutorial compute attributes from real events flowing through your pipeline, so they can't be completed with [Snowplow Micro](/docs/testing/snowplow-micro/) or in a purely local setup. You need a running Snowplow pipeline with Signals enabled.
+:::note[Snowplow account required]
+The Signals parts of this tutorial compute attributes from real events sent to your Collector, so they can't be completed with [Snowplow Micro](/docs/testing/snowplow-micro/) or in a purely local setup. You need a Snowplow account with Signals enabled.
 
-If you don't have one, you can use the [Signals free tier](https://signals.snowplow.io/start?utm_source=docs.snowplow.io&utm_medium=referral) to follow along.
+If you don't have one, sign up for the [Signals free tier](https://signals.snowplow.io/start?utm_source=docs.snowplow.io&utm_medium=referral), which includes event collection, to follow along.
 :::

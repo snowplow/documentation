@@ -31,5 +31,5 @@ You'll build a complete personalization system that captures user interests thro
 * Optional: an [OpenAI API key](https://platform.openai.com/api-keys) to customize agent responses
 
 :::note[Snowplow account required]
-Signals processes the behavioral data from events flowing through your Snowplow pipeline. If you don't have one, you can use the [Signals free tier](https://signals.snowplow.io/start?utm_source=docs.snowplow.io&utm_medium=referral) to follow along.
+Signals processes the behavioral data from the events your application sends. If you don't have a Snowplow account, sign up for the [Signals free tier](https://signals.snowplow.io/start?utm_source=docs.snowplow.io&utm_medium=referral), which includes event collection, to follow along.
 :::

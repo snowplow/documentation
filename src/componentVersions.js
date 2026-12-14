@@ -45,7 +45,7 @@ export const versions = {
   // Data Modelling
   // dbt
   dbtSnowplowAttribution: '1.0.1',
-  dbtSnowplowUnified: '1.0.0',
+  dbtSnowplowUnified: '1.0.2',
   dbtSnowplowIdentities: '0.2.0',
   dbtSnowplowWeb: '1.0.1',
   dbtSnowplowMobile: '1.0.0',

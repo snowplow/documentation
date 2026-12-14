@@ -33,7 +33,7 @@ To use attributes to trigger actions such as in-app messages, discounts, or pers
 
 ## Architecture
 
-Signals includes event collection, so you don't need a Snowplow pipeline first. On the free tier, Snowplow provisions the [pipeline](/docs/cdi/index.md) that collects your events. If you already run one, Signals runs in the same cloud and reads its events. Your pipeline continues to process events as usual.
+Signals includes event collection, so you don't need a Snowplow pipeline first. On the free tier, Snowplow provisions the [pipeline](/docs/cdi/index.md) that collects your events. If you already run a Snowplow pipeline, Signals runs in the same cloud and reads events from that pipeline. Your pipeline continues to process events as usual.
 
 :::note[Warehouse support]
 Snowflake, BigQuery, and Databricks are supported. You can also use Signals without the warehouse functionality.

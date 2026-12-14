@@ -1,6 +1,8 @@
 ---
 title: "New in Signals: backfill stream attributes and improved Signals metrics"
+sidebar_label: "Signals backfill and metrics"
 description: "We've rebuilt how Signals works with warehouse data, making it simpler to calculate over Snowplow events inside attribute groups."
+keywords: ["snowplow signals", "stream attributes", "backfill", "signals metrics", "release notes"]
 date: "2026-06-26"
 category:
   - "Product news"

@@ -1,6 +1,8 @@
 ---
 title: "Introducing Signals Sandbox: start experimenting with new solution accelerators"
+sidebar_label: "Introducing Signals Sandbox"
 description: "The Snowplow Signals Sandbox is available today to all users."
+keywords: ["snowplow signals", "signals sandbox", "solution accelerators", "release notes"]
 date: "2025-11-05"
 category:
   - "Product news"

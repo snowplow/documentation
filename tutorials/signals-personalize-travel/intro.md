@@ -23,7 +23,7 @@ You'll build a complete personalization system that captures user interests thro
 
 ## Prerequisites
 
-* [Enable Signals](/docs/signals/setup/) for your CDI pipeline
+* A Snowplow account with Signals, such as the [Signals free tier](https://signals.snowplow.io/start?utm_source=docs.snowplow.io&utm_medium=referral) or [Signals enabled](/docs/signals/setup/) on your own pipeline
 * The [Snowplow Inspector](https://chromewebstore.google.com/detail/snowplow-inspector/maplkdomeamdlngconidoefjpogkmljm) browser extension installed
 * Familiarity with running Jupyter notebooks, either locally or in Google Colab
 * [Docker](https://www.docker.com/) installed and configured

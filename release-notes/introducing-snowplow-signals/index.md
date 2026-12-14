@@ -54,4 +54,4 @@ Built on Snowplow's proven real-time data pipeline and streaming engine, Signals
 
 Snowplow Signals is currently available to select design partners, with general availability planned for Q3 2025.
 
-[Join our customer webinar](https://snowplow.io/lp/customer-signals) to learn more and see how Signals adds real-time customer context to your Snowplow CDI.
+[Visit the Signals website](https://signals.snowplow.io/) to learn more and see how Signals adds real-time customer context to your Snowplow CDI.

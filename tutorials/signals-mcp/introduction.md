@@ -30,7 +30,7 @@ This tutorial should take around 20 minutes to complete.
 
 This tutorial assumes that you have:
 
-* A Snowplow account, and page view tracking on a web application, so Signals has events to calculate from
+* A Snowplow account and page view tracking on a web application, so Signals has events to calculate from
 * [Signals enabled](/docs/signals/setup/) on your account
 * Either the [Snowplow Assistant](/docs/ai/console-agent/) enabled on your organization, or an MCP-capable AI assistant such as Claude Code, Claude Desktop, or Cursor
 * The [Snowplow Inspector](/docs/testing/snowplow-inspector/) browser extension, to check the calculated attribute values

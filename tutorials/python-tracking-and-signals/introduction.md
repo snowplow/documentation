@@ -29,7 +29,7 @@ This tutorial should take around 45 minutes to complete.
 
 This tutorial assumes that you have:
 
-* a [Collector endpoint](/docs/sources/) you can send events to, from the Signals free tier or your own Snowplow pipeline, because Signals computes attributes from your live event stream
+* a [Collector endpoint](/docs/sources/), from the Signals free tier or your own Snowplow pipeline, because Signals computes attributes from your live event stream
 * [Signals enabled](/docs/signals/setup/) on your Snowplow account, since the personalization features depend on it
 * Python 3.9 or later, to run the SDKs
 * basic familiarity with Python and with [Snowplow events, entities, and schemas](/docs/fundamentals/events/)

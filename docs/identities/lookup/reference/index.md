@@ -46,9 +46,40 @@ The lookup API returns `200 OK` with a JSON array. Each entry has these fields:
 | Field | Type | Description |
 | --- | --- | --- |
 | `lookup_id` | string | The `lookup_id` of the element that the entry answers |
-| `snowplow_id` | string | The Snowplow ID that the identity graph holds now for the element. Store it as a string. |
+| `snowplow_id` | string | The Snowplow ID that the identity graph holds for the element at the time of the request. Store it as a string. |
 
 If a matching Snowplow ID has [merged](/docs/identities/concepts/merges/index.md) into an older one, the lookup API returns the merge root. The lookup API answers each element from its own identifiers only. Another element in the same request never changes which Snowplow ID an element gets.
+
+### Elements that match several Snowplow IDs
+
+An element's identifiers can match more than one Snowplow ID that hasn't merged, for example when users share a device. The lookup API chooses between them with the rule that the pipeline uses to merge, but it doesn't merge them:
+
+- If the element and the matching Snowplow IDs have no conflicting values for the [unique identifier](/docs/identities/concepts/unique-identifiers/index.md), the response has the oldest matching Snowplow ID
+- If they have conflicting values and the element carries one value for the unique identifier, the response has the oldest matching Snowplow ID that holds that value
+- If they have conflicting values and the element carries no value for the unique identifier, or a value that no matching Snowplow ID holds, the element has no entry
+
+The response doesn't say whether an element matched more than one Snowplow ID.
+
+### Response rules
+
+The lookup response follows these rules:
+
+- The response contains an entry only for each element that resolved, in request order
+- The response is usually shorter than the request, so match entries to elements by `lookup_id`, not by position
+- An empty array `[]` is a valid response: it means no element resolved
+- Every entry is a confirmed answer from the identity graph. An element without an entry has no confirmed answer in this response: its identifiers may be new to the graph, they may match [several Snowplow IDs](#elements-that-match-several-snowplow-ids) that the lookup API can't choose between, or the read may not have completed. Treat the element as unresolved.
+
+The lookup API is read-only. It never creates a Snowplow ID, links an identifier, or merges two Snowplow IDs, and it never refreshes the [time to live](/docs/identities/concepts/time-to-live/index.md) of an identifier. It doesn't return the identity graph, the merge history, or the identifiers linked to a Snowplow ID.
+
+### Lookup and pipeline resolution
+
+The pipeline and the lookup API can return different Snowplow IDs for the same identifiers. The pipeline predicts the Snowplow ID that the event will have after it writes to the graph. The lookup API reports the Snowplow ID that the graph holds at the time of the request.
+
+| Case | Pipeline | Lookup |
+| --- | --- | --- |
+| The identifiers are new to the graph | Creates a Snowplow ID and returns it | Returns no entry |
+| The pipeline processed the identifiers a few milliseconds ago | Returns the Snowplow ID | May not see it yet |
+| Two events in one batch share an identifier | Resolves them together | Resolves each element alone |
 
 ## Example
 
@@ -80,30 +111,9 @@ Response, where only the first element resolved:
 ]
 ```
 
-### Response rules
-
-The lookup response follows these rules:
-
-- The response contains an entry only for each element that resolved, in request order
-- The response is usually shorter than the request, so match entries to elements by `lookup_id`, not by position
-- An empty array `[]` is a valid response: it means no element resolved
-- An element has no entry when the graph holds no Snowplow ID for its identifiers, or when the read failed or timed out. You can't tell these cases apart, and the response doesn't say why an element has no entry.
-
-The lookup API is read-only. It never creates a Snowplow ID, links an identifier, or merges two Snowplow IDs, and it never refreshes the [time to live](/docs/identities/concepts/time-to-live/index.md) of an identifier. It doesn't return the identity graph, the merge history, or the identifiers linked to a Snowplow ID.
-
-### Lookup and pipeline resolution
-
-The pipeline and the lookup API can return different Snowplow IDs for the same identifiers. The pipeline predicts the Snowplow ID that the event will have after it writes to the graph. The lookup API reports the Snowplow ID that the graph holds now.
-
-| Case | Pipeline | Lookup |
-| --- | --- | --- |
-| The identifiers are new to the graph | Creates a Snowplow ID and returns it | Returns no entry |
-| The pipeline processed the identifiers a few milliseconds ago | Returns the Snowplow ID | May not see it yet |
-| Two events in one batch share an identifier | Resolves them together | Resolves each element alone |
-
 ## Errors
 
-Lookup errors use a single envelope:
+Every lookup error response has the same JSON shape:
 
 ```json
 {
@@ -138,7 +148,7 @@ Each lookup request is limited to:
 - 250 elements, by default
 - 256 KB request body
 
-The lookup API bounds each request to 2 seconds by default. Elements that resolve before the deadline keep their entries. Elements that don't resolve in time have no entry, and the lookup API still returns `200`.
+The lookup API bounds each request to two seconds by default. Elements that resolve before the deadline keep their entries. Elements that don't resolve in time have no entry, and the lookup API still returns `200`.
 
 ### Rate limits
 
@@ -149,4 +159,4 @@ The lookup API refuses a request that exceeds the rate limit with `429`. The loo
 | Rate | 240,000 elements per minute | The rate at which the bucket refills |
 | Burst | 1,000 elements | The size of the bucket |
 
-A refused request doesn't consume from the bucket. The `429` response has no `Retry-After` header, so retry with exponential backoff. To stay within the limit, keep each request at or below 250 elements and keep one request in flight at a time.
+A refused request doesn't consume from the bucket. The `429` response has no `Retry-After` header, so retry with exponential backoff. One request in flight at a time doesn't keep you within the limit on its own, because a fast response lets the next request start sooner. Pace the elements you send against the rate: at the default rate, start 250-element requests no more often than once every 62.5 milliseconds, or 16 requests per second. Other callers draw from the same bucket, so leave headroom for them.

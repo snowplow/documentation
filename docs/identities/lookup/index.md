@@ -8,7 +8,7 @@ date: "2026-12-04"
 content_type: how-to
 ---
 
-Snowplow Identities provides an API to look up the [Snowplow ID](/docs/identities/concepts/index.md#snowplow-ids) that the [identity graph](/docs/identities/concepts/index.md) currently holds for a set of [identifiers](/docs/identities/concepts/index.md#identifiers). You don't need to send an event through the pipeline to get the answer.
+Snowplow Identities provides an API to look up the [Snowplow ID](/docs/identities/concepts/index.md#snowplow-ids) that the [identity graph](/docs/identities/concepts/index.md) holds at the time of the request for a set of [identifiers](/docs/identities/concepts/index.md#identifiers). You don't need to send an event through the pipeline to get the answer.
 
 Use lookup to find the Snowplow ID of a user that the pipeline already knows, for example to join records from a system outside Snowplow with your Snowplow data. Don't use it to predict the Snowplow ID of a new user: lookup is read-only, and it returns no entry for identifiers that are new to the graph.
 
@@ -18,7 +18,7 @@ This page shows how to call the lookup API. For the request fields, limits, resp
 The lookup API is in preview. It's available only when it's enabled for your Identities deployment.
 :::
 
-:::danger[Don't look up every event]
+:::warning[Don't look up every event]
 Lookup reads the same identity graph database as the real-time identity resolution that runs on every event in your pipeline. Sending every event, or a similar volume, through lookup adds load to that database and can slow down event processing in your pipeline. Use lookup for occasional or batched lookups of known users, not as a per-event step.
 :::
 
@@ -83,7 +83,7 @@ curl -s -X POST "$IDENTITIES_URL/identities/resolve" \
   ]'
 ```
 
-Keep each request at or below 250 elements and keep one request in flight at a time. The [element fields](/docs/identities/lookup/reference/index.md#element-fields) and [request limits](/docs/identities/lookup/reference/index.md#request-limits) list every rule.
+Keep each request at or below 250 elements, and pace your requests against the [rate limits](/docs/identities/lookup/reference/index.md#rate-limits). The [element fields](/docs/identities/lookup/reference/index.md#element-fields) and [request limits](/docs/identities/lookup/reference/index.md#request-limits) list every rule.
 
 ### Match the response to your elements
 
@@ -97,12 +97,20 @@ The lookup API returns `200 OK` with an entry for each element that resolved, in
 
 Match entries to elements by `lookup_id`, not by position, because the response is usually shorter than the request. Store `snowplow_id` as a string. A `200` response with an entry for an element whose identifiers the pipeline has processed means the lookup works.
 
-:::note[A missing entry doesn't mean there's no identity]
-An element has no entry when the graph holds no Snowplow ID for its identifiers, or when the read failed or timed out. You can't tell these cases apart. Treat a missing entry as "no answer now", and retry the elements you need an answer for.
+:::note[Elements without an entry]
+Every entry in the response is a confirmed answer from the identity graph. An element without an entry has no confirmed answer in this response: its identifiers may be new to the graph, they may match [several Snowplow IDs](/docs/identities/lookup/reference/index.md#elements-that-match-several-snowplow-ids) that the lookup API can't choose between, or the read may not have completed. Treat the element as unresolved. To try again, retry with exponential backoff and a maximum number of attempts, then keep the element unresolved rather than retrying until an entry appears.
 :::
 
 </Steps>
 
 ## Troubleshooting
 
-If a request fails, find its status and `code` in the [Errors](/docs/identities/lookup/reference/index.md#errors) section of the lookup API reference. It lists every error, what causes it, and the [request limits](/docs/identities/lookup/reference/index.md#request-limits) and [rate limits](/docs/identities/lookup/reference/index.md#rate-limits) behind `413` and `429`.
+If a request fails, find its status and `code` in this table:
+
+| Status | `code` | Fix |
+| --- | --- | --- |
+| `400` | `VALIDATION_ERROR` | Send the body as a non-empty JSON array with `Content-Type: application/json`. Fix the elements listed in `details.element_indices`, starting with the `details.field` and `details.reason` of the first one, and give each element a unique `lookup_id`. |
+| `401` | `UNAUTHORIZED` | Get a new access token and send it in the `Authorization: Bearer` header. |
+| `403` | `FORBIDDEN` | Use machine-to-machine credentials from the organization that owns the Identities deployment. |
+| `413` | `VALIDATION_ERROR` | Split the request into requests of at most 250 elements and 256 KB each. |
+| `429` | `RATE_LIMIT_EXCEEDED` | Retry with exponential backoff, and pace your requests against the [rate limits](/docs/identities/lookup/reference/index.md#rate-limits). |

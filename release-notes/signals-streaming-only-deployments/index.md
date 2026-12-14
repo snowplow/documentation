@@ -1,13 +1,13 @@
 ---
 title: "Signals streaming-only deployments"
-description: "Snowplow Signals now supports streaming-only deployments, enabling organizations to activate real-time customer intelligence without requiring an immediate warehouse connection."
+description: "Snowplow Signals now supports streaming-only deployments, enabling organizations to use real-time customer context without requiring an immediate warehouse connection."
 date: "2025-12-11"
 category:
   - "Product news"
 components:
   - "Signals"
 ---
-Snowplow Signals now supports streaming-only deployments, enabling organizations to activate real-time customer intelligence without requiring an immediate warehouse connection. This expansion makes Signals accessible to teams that are not on Snowflake or Bigquery, or those focused exclusively on in-session and streaming use cases.
+Snowplow Signals now supports streaming-only deployments, enabling organizations to use real-time customer context without requiring an immediate warehouse connection. This expansion makes Signals accessible to teams that are not on Snowflake or Bigquery, or those focused exclusively on in-session and streaming use cases.
 
 ## What's New
 

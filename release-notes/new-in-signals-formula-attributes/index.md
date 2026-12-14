@@ -8,7 +8,6 @@ category:
   - "Product news"
 components:
   - "Signals"
-  - "AI tools"
 ---
 Signals calculates counts and totals for your users in real time: carts created, purchases, page views, clicks. Many of the values your application acts on are relationships between those counts, such as the share of carts a user abandons or the clicks per page view in a session. Until now, each application that read the attribute group calculated those itself, repeating the same arithmetic.
 

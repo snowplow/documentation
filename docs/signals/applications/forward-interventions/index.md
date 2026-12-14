@@ -14,7 +14,7 @@ Intervention forwarding is in public preview. You can't configure it in Console:
 
 Intervention forwarding sends every triggered intervention to a destination you own, as soon as Signals triggers it. Use it when the system that reacts to an intervention is a back-end service, such as a CRM, a messaging platform, or your own profile service, rather than a page or app that can [subscribe](/docs/signals/applications/subscribe/index.md) to interventions.
 
-Forwarding doesn't replace subscriptions. Both receive the same triggered interventions, and you can use them together.
+Forwarding doesn't replace subscriptions. Both receive the same triggered interventions, and you can use them together. To reach a mobile app user while the app is in the background, see [Reach users when the app is in the background](/docs/sources/mobile-trackers/signals/index.md#reach-users-when-the-app-is-in-the-background).
 
 Forwarding can deliver interventions to these destinations:
 

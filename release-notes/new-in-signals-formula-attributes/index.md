@@ -1,6 +1,6 @@
 ---
 title: "New in Signals: formula attributes"
-description: "Calculate a ratio, a difference, or a true/false check from the other attributes in an attribute group, worked out each time the group is read."
+description: "Calculate a ratio, a difference, or a true/false check from the other attributes in an attribute group, calculated each time the group is read."
 sidebar_label: "Signals formula attributes"
 keywords: ["formula attributes", "derived attributes", "calculated attributes", "ratios", "attribute groups", "Signals"]
 date: "2026-12-14"
@@ -10,15 +10,15 @@ components:
   - "Signals"
   - "AI tools"
 ---
-Signals calculates counts and totals for your users in real time: carts created, purchases, page views, clicks. Many of the values your application acts on are relationships between those counts, such as the share of carts a user abandons or the clicks per page view in a session. Until now, your application worked those out itself, and every application that read the attribute group repeated the same arithmetic.
+Signals calculates counts and totals for your users in real time: carts created, purchases, page views, clicks. Many of the values your application acts on are relationships between those counts, such as the share of carts a user abandons or the clicks per page view in a session. Until now, each application that read the attribute group calculated those itself, repeating the same arithmetic.
 
-Formula attributes move that calculation into the attribute group. You write a formula over the group's other attributes, such as `carts_abandoned / carts_created`, and Signals works out the value each time the group is read, from the values those attributes have at that moment. Your application gets it with the group's other attributes, under its own name.
+Formula attributes move that calculation into the attribute group. You write a formula over the group's other attributes, such as `carts_abandoned / carts_created`, and Signals calculates the value each time the group is read, from the values those attributes have at that moment. Your application gets it with the group's other attributes, under its own name.
 
 ## Key benefits
 
-**One definition.** The formula is published and versioned with its attribute group, so every application that reads the group gets the same value, and you change it in one place.
+**One definition.** The formula is published and versioned with its attribute group, so every application that reads a version of the group gets the same value.
 
-**Available straight away.** A formula is worked out from attribute values Signals already holds, so a new or changed formula returns a value from the first read after you publish, without waiting for new events.
+**Available straight away.** Signals calculates a formula from attribute values it already holds, so a new or changed formula is calculated from the first read after you publish, without waiting for new events.
 
 **Ratios, differences, and checks.** Formulas combine attributes, numbers, and text with arithmetic, the functions `MIN`, `MAX`, and `ABS`, comparisons, and `AND`, `OR`, and `NOT`. Signals works out whether the result is a whole number, a decimal, or true or false.
 

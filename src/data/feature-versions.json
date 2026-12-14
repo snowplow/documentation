@@ -156,6 +156,18 @@
       "component": "identities",
       "since": "2.0.0",
       "href": "/docs/identities/concepts/corrections/"
+    },
+    "identities-failed-merge-corrections": {
+      "label": "Identities: failed-merge corrections that retract a failed merge",
+      "component": "identities",
+      "since": "2.1.0",
+      "href": "/docs/identities/concepts/corrections/#how-identities-retracts-a-failed-merge"
+    },
+    "dbt-identities-failed-merge-corrections": {
+      "label": "Identities dbt package: applies failed-merge corrections",
+      "component": "dbtSnowplowIdentities",
+      "since": "0.3.0",
+      "href": "/docs/identities/concepts/corrections/#how-identities-retracts-a-failed-merge"
     }
   }
 }

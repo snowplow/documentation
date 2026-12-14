@@ -2,7 +2,7 @@
 title: "How Signals works"
 sidebar_position: 10
 sidebar_label: "Fundamentals"
-description: "Learn how Signals is deployed and collects events, and about the components you configure: attribute groups, attribute keys, data sources, services, interventions, agentic contexts, predictive attributes, and the Profiles Store."
+description: "Learn how Signals is deployed and gets its events, and about the components you configure: attribute groups, attribute keys, data sources, services, interventions, agentic contexts, predictive attributes, and the Profiles Store."
 keywords: ["attribute groups", "services", "interventions", "agentic contexts", "predictive attributes", "profiles store", "attribute keys"]
 content_type: concept
 pagination_prev: signals/get-started/quickstart-tutorial/index

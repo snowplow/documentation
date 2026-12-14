@@ -1,6 +1,6 @@
 ---
 title: "New in Signals: formula attributes"
-description: "Calculate a ratio, a difference, or a true/false check from the other attributes in an attribute group, calculated each time the group is read."
+description: "Calculate a ratio, a difference, or a true/false check from the other attributes in an attribute group, each time the group is read."
 sidebar_label: "Signals formula attributes"
 keywords: ["formula attributes", "derived attributes", "calculated attributes", "ratios", "attribute groups", "Signals"]
 date: "2026-12-14"

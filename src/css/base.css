@@ -32,6 +32,12 @@
     font-feature-settings: 'cv11';
   }
 
+  /* JetBrains Mono draws operators such as != and >= as one symbol, which
+     readers can't copy or type as they see it */
+  :is(code, pre, kbd, samp) {
+    font-variant-ligatures: none;
+  }
+
   :focus-visible {
     outline: 2px solid var(--sp-color-focus);
     outline-offset: 2px;

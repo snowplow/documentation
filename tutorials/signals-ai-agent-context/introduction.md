@@ -54,7 +54,7 @@ This tutorial requires:
 * Basic familiarity with Next.js and TypeScript
 
 :::note[Snowplow account required]
-Signals computes the session attributes from real events flowing through your pipeline. If you don't have one, you can use the [Signals free tier](https://signals.snowplow.io/start?utm_source=docs.snowplow.io&utm_medium=referral) to follow along.
+Signals computes the session attributes from real events your application sends. If you don't have a Snowplow account, sign up for the [Signals free tier](https://signals.snowplow.io/start?utm_source=docs.snowplow.io&utm_medium=referral), which includes event collection, to follow along.
 :::
 
 This tutorial should take approximately 30 minutes to complete.

@@ -42,8 +42,9 @@ The example audience is lapsed engaged users: known users who had at least three
 
 5. Sync the audience to Braze:
     1. In CustomerLake, set up a connection to Braze, and create a new sync.
-    2. Configure the sync: choose **User properties** or **Cohort memberships**, and map the customer entity's user ID to the identifier Braze uses for the same user.
-    3. Run the sync, manually or on a schedule. Match the schedule to how often your dbt models refresh. An audience is only as fresh as the tables behind it.
+    2. Choose what the sync updates. **Users** creates and updates Braze user profiles, and needs at least one attribute besides the identifier. **Cohorts** adds and removes members of a Braze cohort without changing profiles, and Braze has to allowlist your account for it. See [Create a Braze sync](https://docs.databricks.com/aws/en/custmrlke/campaign-agents/deliver-data/marketing/braze/create-sync).
+    3. Map the customer entity's user ID to the identifier Braze uses for the same user. For a **Users** sync, keep the setting that does nothing when a record leaves the audience. The other setting permanently deletes the user from Braze.
+    4. Run the sync, manually or on a schedule. Match the schedule to how often your dbt models refresh. An audience is only as fresh as the tables behind it.
 
     ![Databricks CustomerLake, the New connector page listing destinations, with Braze among them](images/customerlake-connector-braze.png)
 
@@ -54,3 +55,5 @@ The example audience is lapsed engaged users: known users who had at least three
     *A completed sync run. This example syncs to Google Ads; check the same summary for your Braze sync.*
 
 The audience arrives in Braze for segmentation. Message content and campaign timing stay in Braze.
+
+To sync to another tool, see the Databricks list of [supported destinations](https://docs.databricks.com/aws/en/custmrlke/campaign-agents/deliver-data/).

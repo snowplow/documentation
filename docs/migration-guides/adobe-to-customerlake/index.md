@@ -44,7 +44,8 @@ These parts of your Adobe setup have an equivalent after the migration:
 The migration doesn't replace the other Adobe products you may use:
 
 - [Adobe Target](https://experienceleague.adobe.com/en/docs/target/using/target-home) runs experiments and personalization on your pages.
-- [Adobe Journey Optimizer](https://experienceleague.adobe.com/en/docs/journey-optimizer/using/get-started/get-started) and Adobe Campaign send messages.
+- [Adobe Journey Optimizer](https://experienceleague.adobe.com/en/docs/journey-optimizer/using/get-started/get-started) sends messages and runs journeys.
+- Adobe Campaign sends messages. If you keep Adobe Campaign v8, CustomerLake can [sync audiences to it](https://docs.databricks.com/aws/en/custmrlke/campaign-agents/deliver-data/marketing/adobe-campaign-v8/).
 
 List the Adobe products that read from your Adobe data before you start. If you keep one of them, it still needs the data it uses today, so keep the Adobe collection that feeds it.
 

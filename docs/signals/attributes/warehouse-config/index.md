@@ -169,8 +169,6 @@ To understand why the same definition runs in both the streaming and batch engin
 
 To change a published warehouse attribute group, [publish a new version](/docs/signals/publish/index.md#publish-a-new-version). Unchanged fields keep their values, and Signals only backfills the fields you add or whose type you change. If you change the table, timestamp column, attribute key, or TTL, Signals backfills every field.
 
-The first new version of an older warehouse attribute group can also backfill every field. A full backfill uses extra Profiles Store memory until you [purge the old version's data](/docs/signals/publish/index.md#purge-an-attribute-group-versions-stored-data) or it expires, so check how much is available before you publish.
-
 ### Remove a field
 
 The values of a removed field might not expire while Signals still syncs the same table. To delete them, unpublish every version that has the field, then [purge the stored data](/docs/signals/publish/index.md#purge-an-attribute-group-versions-stored-data) of those versions.

@@ -174,16 +174,16 @@ What you change decides what Signals syncs again:
 | Add a field | Backfills the new field only. The other fields keep their values. |
 | Change a field's type | Backfills that field only, as a new field. |
 | Remove a field | Stops syncing the field once no published version uses it. Its stored values can stay until you purge them, as described in [Remove a field](#remove-a-field). |
-| Change the table, timestamp column, attribute key, or TTL | Stores every field separately from the old version, and backfills them all. |
+| Change the table, timestamp column, attribute key, or TTL | Backfills every field. |
 
-The first new version of a warehouse attribute group that you created before Signals stored fields from the same table together backfills every field, even if you don't change any of them. The Profiles Store holds both copies until you purge the old version's data or it expires, so check how much memory is available before you publish.
+The first new version of an older warehouse attribute group can backfill every field, even if you don't change any of them. When a new version backfills every field, the Profiles Store holds both versions' values until you purge the old version's data or it expires, so check how much memory is available before you publish.
 
 ### Remove a field
 
-For each profile, Signals stores the fields that share a table, attribute key, timestamp column, and TTL together, and they expire together. Each sync that updates one of them resets the expiry timer for all of them. This affects fields that Signals no longer updates:
+When Signals syncs a profile from a warehouse table, it can reset the TTL of all the profile's fields from that table, including fields it no longer updates:
 
-* A field you removed keeps its last value for as long as a published attribute group still syncs other fields stored with it. To delete the values, unpublish every version that has the field, then [purge the stored data](/docs/signals/publish/index.md#purge-an-attribute-group-versions-stored-data) of those versions.
-* A field whose column becomes `NULL` in the warehouse also keeps its last value while the profile's other fields sync. Signals skips `NULL` values. To clear a value, write a replacement such as an empty string or `0` to the column.
+* A field you removed keeps its last value for as long as a published attribute group still syncs that profile from the same table. To delete the values, unpublish every version that has the field, then [purge the stored data](/docs/signals/publish/index.md#purge-an-attribute-group-versions-stored-data) of those versions.
+* A field whose column becomes `NULL` in the warehouse also keeps its last value while the profile's other fields from that table sync. Signals skips `NULL` values. To clear a value, write a replacement such as an empty string or `0` to the column.
 
 :::warning[Purge fields that contain personal data]
 If you remove a field because it contains personal data, purge it. Don't rely on the TTL to delete it.

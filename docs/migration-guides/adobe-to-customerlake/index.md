@@ -16,6 +16,11 @@ The migration has two parts. Between them, you decide whether to go ahead, based
 
 ![Timeline of the two parts of the migration. In Part 1, Adobe keeps running, an adapter copies its events to Snowplow, and a first CustomerLake audience is built. After a decision point, Part 2 replaces the adapter with native Snowplow tracking one platform at a time, and Adobe data collection is switched off at the end.](images/migration-phases-adobe.svg)
 
+The two parts cover these steps:
+
+- Part 1: connect Snowplow to Databricks, copy your Adobe events with the adapter, check and reconcile the data, and build and activate a first audience.
+- Part 2: move to native Snowplow tracking one platform at a time, reconcile again, move your destinations, and switch Adobe data collection off.
+
 Each step shows how to do it with a coding agent first, where an agent can do it, and then how to do it yourself.
 
 ## Choose where to start

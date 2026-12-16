@@ -97,6 +97,7 @@ Once native tracking is live on every platform, move what still reads from Adobe
    - Every Adobe product you're keeping still gets the data it needs.
 6. Export the Adobe history you want to keep, for example with a [data feed](https://experienceleague.adobe.com/en/docs/analytics/export/analytics-data-feed/create-feed) for past dates. Do this while you still have access.
 7. Remove the Adobe tracking code. Keep your report suites and datastreams in place for a short period as a fallback.
+8. Check the result. Open your main pages with the [Adobe Experience Platform Debugger](https://experienceleague.adobe.com/en/docs/experience-platform/debugger/home) and confirm that they send no Adobe requests, apart from those for products you're keeping. Then confirm that native events from every platform still arrive in the `events` table.
 
 </Steps>
 

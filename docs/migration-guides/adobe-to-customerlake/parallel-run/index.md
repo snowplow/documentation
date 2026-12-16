@@ -67,7 +67,7 @@ The agent does three things:
 2. It adds the [Snowplow JavaScript tracker](/docs/sources/web-trackers/index.md) and the adapter scripts to your site, and asks you for your XDM field paths. It then adds an [`onBeforeEventSend`](https://experienceleague.adobe.com/en/docs/experience-platform/web-sdk/commands/configure/onbeforeeventsend) callback to your Web SDK configuration.
 3. It sends test events to your development environment and checks that none failed.
 
-The agent creates the schemas in your development environment only. You promote them to production in the next step, before real traffic flows.
+The agent creates the schemas in your development environment only. You promote them to production in [Check that data is flowing](#check-that-data-is-flowing), before real traffic flows.
 
 To do it yourself, follow [Set up the Web SDK callback](/docs/signals/data-sources/existing-analytics/tools/adobe/index.md#set-up-the-web-sdk-callback).
 
@@ -224,6 +224,8 @@ The two datasets won't match exactly. Explain each difference before you accept 
 | Different session definitions | Adobe visits and Snowplow sessions differ while event counts match | Compare events and visitors first, then sessions |
 
 <ModelTheData />
+
+[Part 2](/docs/migration-guides/adobe-to-customerlake/full-migration/index.md) describes [Snowplow Identities](/docs/identities/index.md), which resolves identity across devices and platforms.
 
 A session needs at least one page view, screen view, or page ping event. Events copied by the Web SDK and AppMeasurement callbacks include these. Events that arrive only through event forwarding don't have Snowplow sessions, so those users appear in these tables after you move that platform to native tracking in Part 2.
 

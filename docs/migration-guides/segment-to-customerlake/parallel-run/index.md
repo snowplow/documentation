@@ -263,6 +263,8 @@ The two datasets won't match exactly. Explain each difference before you accept 
 
 <ModelTheData />
 
+[Part 2](/docs/migration-guides/segment-to-customerlake/full-migration/index.md) describes [Snowplow Identities](/docs/identities/index.md), which resolves identity across devices and platforms.
+
 A session needs at least one page view, screen view, or page ping event. Events copied by the web plugin include these. Events that arrive only through the Destination Function don't have Snowplow sessions, so those users appear in these tables after you move that platform to native tracking in Part 2.
 
 <BuildAudience />

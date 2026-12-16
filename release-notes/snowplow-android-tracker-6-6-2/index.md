@@ -11,12 +11,12 @@ components:
 ---
 Version 6.6.2 of the Android tracker fixes two causes of duplicate `application_install` events in apps that use [install autotracking](/docs/sources/mobile-trackers/tracking-events/installation-tracking/).
 
-**Bug fixes**
+## Bug fixes
 
 * Stop tracking the install event again when Android reconnects to the Google Play referrer service. Each of these duplicates could carry an extra `referrer_details` entity ([#753](https://github.com/snowplow/snowplow-android-tracker/pull/753))
 * Stop tracking extra install events when an app creates a tracker more than once at startup ([#753](https://github.com/snowplow/snowplow-android-tracker/pull/753))
 
-**Upgrade notes**
+## Upgrade notes
 
 Flutter tracker 0.11.3 accepts any 6.6 version of the Android tracker, so Flutter apps can get this fix without upgrading the Flutter tracker. Rebuild your app and check that it uses version 6.6.2 of the Android tracker.
 

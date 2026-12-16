@@ -8,15 +8,15 @@ date: "2026-12-16"
 content_type: concept
 ---
 
-This page is for customers who use Salesforce Marketing Cloud Engagement, and who are moving their customer data and audiences to [Databricks CustomerLake](https://www.databricks.com/product/customerlake-cdp), with Snowplow for real-time data collection. It explains which parts of Marketing Cloud move, which parts stay, and how the parts connect.
+If you use Salesforce Marketing Cloud Engagement and are moving your customer data and audiences to [Databricks CustomerLake](https://www.databricks.com/product/customerlake-cdp), with Snowplow for real-time data collection, this page explains which parts of Marketing Cloud move, which parts stay, and how the parts connect.
 
-It's a guide to planning, not a set of step-by-step instructions. Where a step has its own documentation, this page links to it.
+This page is a planning guide, not a set of step-by-step instructions. Where a step has its own documentation, this page links to it.
 
 ## What moves and why it matters
 
 Marketing Cloud does several jobs. It collects behavior from your website and app, stores contact data, selects audiences, and sends email, SMS, and push messages. Snowplow and CustomerLake replace the first three. They don't send messages. CustomerLake [delivers audiences to the platforms that do](https://docs.databricks.com/aws/en/custmrlke/campaign-agents/), and Marketing Cloud is one of them.
 
-This gives you two options:
+Because Marketing Cloud can receive CustomerLake audiences, you have two options:
 
 - Keep Marketing Cloud for sending. Snowplow collects the data, CustomerLake builds the audiences, and Marketing Cloud receives them and sends the messages. Your journeys, templates, and sender reputation stay where they are.
 - Replace Marketing Cloud with another messaging platform. CustomerLake sends audiences to the new platform in place of Marketing Cloud. Moving the journeys, templates, and sending domains is a separate project that you plan with the new platform's vendor.
@@ -31,7 +31,7 @@ This table shows where each part of Marketing Cloud goes:
 | App behavior from the mobile SDK | Snowplow [native mobile tracker](/docs/sources/mobile-trackers/index.md) events |
 | Contact data in data extensions and Contact Builder | Tables in Databricks, and the customer entity in CustomerLake |
 | Filters and SQL query activities that select audiences | [Audiences in CustomerLake](https://docs.databricks.com/aws/en/custmrlke/campaign-agents/create-audiences) |
-| Email sends, opens, clicks, bounces, and unsubscribes | Still recorded by Marketing Cloud, with a copy in Databricks for building audiences and reports |
+| Email sends, opens, clicks, bounces, and unsubscribes | Marketing Cloud still records them, and Databricks keeps a copy for building audiences and reports |
 | Email Studio, Journey Builder, and mobile messaging | Stay in Marketing Cloud, or move to another messaging platform |
 | Consent and subscription status | Stays in the platform that sends the messages, with a copy in Databricks |
 
@@ -56,7 +56,7 @@ The diagram shows these steps:
 1. Snowplow [trackers](/docs/sources/index.md) collect events from your websites, apps, and servers. Snowplow validates each event and the [Databricks Streaming Loader](/docs/destinations/warehouses-lakes/databricks/index.md) loads it into Databricks.
 2. The [Unified Digital dbt package](/docs/modeling-your-data/modeling-your-data-with-dbt/dbt-models/dbt-unified-data-model/index.md) turns the events into tables of users and sessions.
 3. CustomerLake builds audiences on those tables, together with your other customer data in Databricks.
-4. A CustomerLake [sync writes each audience to a data extension](https://docs.databricks.com/aws/en/custmrlke/campaign-agents/deliver-data/marketing/salesforce-marketing-cloud/create-sync) in Marketing Cloud, on demand or on a schedule. The sync adds and updates rows by primary key. You can make a new data extension sendable when you create the sync.
+4. A CustomerLake [sync writes each audience to a data extension](https://docs.databricks.com/aws/en/custmrlke/campaign-agents/deliver-data/marketing/salesforce-marketing-cloud/create-sync) in Marketing Cloud, on demand or on a schedule. The sync adds and updates rows by primary key. It can also [delete people who leave the audience](https://docs.databricks.com/aws/en/custmrlke/campaign-agents/deliver-data/manage-syncs), and you choose whether it does. You can make a new data extension sendable when you create the sync.
 5. Marketing Cloud sends messages to the contacts in the data extension. A journey can use a sendable data extension as its [entry source](https://help.salesforce.com/s/articleView?id=mktg.mc_jb_entry_sources.htm&type=5).
 6. The Databricks [Salesforce Marketing Cloud connector](https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/sfmc-overview) brings sends, opens, clicks, bounces, and unsubscribes back into Databricks, where audiences and reports can use them.
 
@@ -66,9 +66,9 @@ Marketing Cloud identifies each person by a [Subscriber Key](https://help.salesf
 
 If your Subscriber Key is an email address, use a mapping table and keep the email address out of your events.
 
-People who click through from an email often aren't logged in. To link those visits to a person, add an identifier that isn't personal data to the links in your emails, and capture it when the page loads. Session stitching, or [Snowplow Identities](/docs/identities/index.md), then joins the visit to the person's other activity.
+People who click through from an email often aren't logged in. If your Subscriber Key isn't personal data, you can add it to the links in your emails as a query string parameter. The JavaScript tracker can read the parameter and set it as the `user_id`, with [`setUserIdFromLocation`](/docs/sources/web-trackers/tracking-events/index.md#setuseridfromlocation). Session stitching, or [Snowplow Identities](/docs/identities/index.md), then joins the visit to the person's other activity. If someone forwards the email, the new reader's visit is also recorded under the original recipient, so decide whether that's acceptable before you use this method.
 
-### Know the limits
+## Know the limits
 
 Plan around these limits:
 
@@ -91,9 +91,9 @@ The retailer moves this one audience first:
 1. They [connect Snowplow to Databricks](/docs/migration-guides/segment-to-customerlake/parallel-run/index.md#connect-snowplow-to-databricks) and add [Snowplow web tracking](/docs/sources/web-trackers/index.md), with the Subscriber Key as the `user_id` for logged-in customers. The Collect Tracking Code stays in place.
 2. They set up the Databricks connector for Marketing Cloud, and load subscribers, sends, opens, clicks, and unsubscribes.
 3. They [model the data and build the audience](/docs/migration-guides/segment-to-customerlake/parallel-run/index.md#model-the-data) in CustomerLake: known customers with no site visits and no email clicks in 60 days, leaving out anyone who unsubscribed.
-4. They [connect CustomerLake to Marketing Cloud](https://docs.databricks.com/aws/en/custmrlke/campaign-agents/deliver-data/marketing/salesforce-marketing-cloud/) and sync the audience to a new data extension.
-5. They compare the new audience with the old one, and explain the differences. Then they send a test message to internal contacts.
-6. They copy the journey, point the copy at the new data extension, and stop the old one.
+4. They [connect CustomerLake to Marketing Cloud](https://docs.databricks.com/aws/en/custmrlke/campaign-agents/deliver-data/marketing/salesforce-marketing-cloud/) and sync the audience to a new data extension, with the sync set to delete people who leave the audience.
+5. They compare the new audience with the old one, and explain the differences. They send a test message to internal contacts. They also check that a customer who comes back to the site disappears from the data extension after the next sync, and that the journey no longer sends to them.
+6. They copy the journey, point the copy at the new data extension, and stop the old journey.
 
 They repeat steps 3 to 6 for each audience. When nothing reads from the old query activities, they remove them. They remove the Collect Tracking Code last, after checking that no recommendation or cart journey uses it.
 

@@ -167,35 +167,22 @@ To understand why the same definition runs in both the streaming and batch engin
 
 ## Change a published warehouse attribute group
 
-To change a published warehouse attribute group, [publish a new version](/docs/signals/publish/index.md#publish-a-new-version). Attribute groups, and versions of the same group, share the stored values of a field when they read the same column, with the same type, from the same table, and have the same attribute key, timestamp column, and TTL.
+To change a published warehouse attribute group, [publish a new version](/docs/signals/publish/index.md#publish-a-new-version). Unchanged fields keep their values, and Signals only backfills the fields you add or whose type you change. If you change the table, timestamp column, attribute key, or TTL, Signals backfills every field.
 
-What you change decides what Signals syncs again:
-
-| Change in the new version | What Signals does |
-| --- | --- |
-| Add a field | Backfills the new field only. The other fields keep their values. |
-| Change a field's type | Backfills that field only, as a new field. |
-| Remove a field | Stops syncing the field once no published version uses it. Its stored values can stay until you purge them, as described in [Remove a field](#remove-a-field). |
-| Change the table, timestamp column, attribute key, or TTL | Backfills every field. |
-
-The first new version of an older warehouse attribute group can backfill every field, even if you don't change any of them. When a new version backfills every field, the Profiles Store holds both versions' values until you purge the old version's data or it expires, so check how much memory is available before you publish.
+The first new version of an older warehouse attribute group can also backfill every field. A full backfill uses extra Profiles Store memory until you [purge the old version's data](/docs/signals/publish/index.md#purge-an-attribute-group-versions-stored-data) or it expires, so check how much is available before you publish.
 
 ### Remove a field
 
-When Signals syncs a profile from a warehouse table, it can reset the TTL of all the profile's fields from that table, including fields it no longer updates:
-
-* A field you removed keeps its last value for as long as a published attribute group still syncs that profile from the same table. To delete the values, unpublish every version that has the field, then [purge the stored data](/docs/signals/publish/index.md#purge-an-attribute-group-versions-stored-data) of those versions.
-* A field whose column becomes `NULL` in the warehouse also keeps its last value while the profile's other fields from that table sync. Signals skips `NULL` values. To clear a value, write a replacement such as an empty string or `0` to the column.
+The values of a removed field might not expire while Signals still syncs the same table. To delete them, unpublish every version that has the field, then [purge the stored data](/docs/signals/publish/index.md#purge-an-attribute-group-versions-stored-data) of those versions.
 
 :::warning[Purge fields that contain personal data]
 If you remove a field because it contains personal data, purge it. Don't rely on the TTL to delete it.
 :::
 
+A field whose column becomes `NULL` in the warehouse keeps its last value. To clear it, write a replacement value to the column.
+
 ### Change how a column is calculated
 
-Publishing a new version doesn't recalculate or sync existing values again when the column names stay the same. If the process that writes your table updates the timestamp column each time it rewrites a row, Signals picks up the new values at the next sync, and you don't need a new version.
+Publishing a new version doesn't sync existing rows again if the column names stay the same. Instead, update the timestamp column on every row you recalculate. Signals picks up the new values at the next sync, and you don't need a new version.
 
-If the rewritten rows keep their old timestamps, or you change how the timestamp column itself is calculated, Signals can miss them. It doesn't read sync periods again once it has completed them, and it keeps the stored value with the latest timestamp. To sync the table from the start, do one of the following:
-
-* Write the new values, or the new timestamp, to a column with a different name, and use that column in a new version. The old version keeps serving its values while the new one backfills.
-* Unpublish every version that uses the fields, purge their stored data, and publish again. Until the backfill finishes, the fields have no values.
+If you can't update the timestamps, or you're changing how the timestamp column itself is calculated, write the new values to a column with a different name. Then use that column in a new version.

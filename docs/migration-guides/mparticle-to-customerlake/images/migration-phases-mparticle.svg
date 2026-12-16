@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" role="img" aria-labelledby="t d" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">The two parts of a migration from mParticle to Snowplow and Databricks CustomerLake</title>
+  <desc id="d">Part 1, initial setup and parallel run: mParticle keeps running, an adapter copies its events to Snowplow, and a first audience is built in CustomerLake. A decision point follows. Part 2, full migration: native Snowplow tracking replaces the adapter one platform at a time, then mParticle is switched off.</desc>
+  <rect x="0.5" y="0.5" width="919" height="399" rx="10" fill="#ffffff" stroke="#d9d9de"/>
+  <!-- phase bands -->
+  <rect x="210" y="52" width="310" height="330" rx="8" fill="#f1eefb"/>
+  <rect x="560" y="52" width="250" height="330" rx="8" fill="#eaf5f1"/>
+  <text x="365" y="30" text-anchor="middle" font-size="12" fill="#6b6b70" letter-spacing="0.6">PART 1</text>
+  <text x="365" y="46" text-anchor="middle" font-size="14" font-weight="600" fill="#1d1d1f">Initial setup and parallel run</text>
+  <text x="685" y="30" text-anchor="middle" font-size="12" fill="#6b6b70" letter-spacing="0.6">PART 2</text>
+  <text x="685" y="46" text-anchor="middle" font-size="14" font-weight="600" fill="#1d1d1f">Full migration</text>
+  <!-- decision point -->
+  <line x1="540" y1="62" x2="540" y2="372" stroke="#8a8a92" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <polygon points="540,74 552,86 540,98 528,86" fill="#1d1d1f"/>
+  <text x="540" y="30" text-anchor="middle" font-size="12" fill="#6b6b70" letter-spacing="0.6">DECIDE</text>
+  <text x="540" y="46" text-anchor="middle" font-size="12" fill="#1d1d1f">Go ahead?</text>
+  <!-- switch-off marker -->
+  <line x1="810" y1="62" x2="810" y2="372" stroke="#1d1d1f" stroke-width="2"/>
+  <text x="866" y="30" text-anchor="middle" font-size="12" fill="#6b6b70" letter-spacing="0.6">AFTER</text>
+  <text x="866" y="46" text-anchor="middle" font-size="12" fill="#1d1d1f">mParticle off</text>
+  <!-- lane labels -->
+  <g font-size="13" fill="#1d1d1f">
+    <text x="20" y="132">mParticle tracking</text>
+    <text x="20" y="176">Adapter</text>
+    <text x="20" y="220">Native Snowplow tracking</text>
+    <text x="20" y="264">CustomerLake audiences</text>
+  </g>
+  <g font-size="11" fill="#6b6b70">
+    <text x="20" y="190">copies events to Snowplow</text>
+  </g>
+  <!-- lanes -->
+  <rect x="210" y="116" width="600" height="24" rx="4" fill="#9aa3b2"/>
+  <text x="222" y="132" font-size="12" fill="#ffffff">Keeps running, unchanged</text>
+  <rect x="240" y="160" width="300" height="24" rx="4" fill="#f0b23e"/>
+  <rect x="540" y="160" width="190" height="24" rx="4" fill="#f0b23e" fill-opacity="0.35" stroke="#f0b23e" stroke-dasharray="5 4"/>
+  <text x="252" y="176" font-size="12" fill="#3a2a00">No tracking changes</text>
+  <text x="552" y="176" font-size="12" fill="#3a2a00">Removed as native goes live</text>
+  <rect x="580" y="204" width="150" height="24" rx="4" fill="#6638b8" fill-opacity="0.45"/>
+  <rect x="730" y="204" width="170" height="24" rx="4" fill="#6638b8"/>
+  <text x="592" y="220" font-size="12" fill="#ffffff">Platform by platform</text>
+  <rect x="400" y="248" width="500" height="24" rx="4" fill="#1f8f7a"/>
+  <text x="412" y="264" font-size="12" fill="#ffffff">First audience, then more</text>
+  <!-- what you do -->
+  <g font-size="12" fill="#1d1d1f">
+    <text x="222" y="304" font-weight="600">What you do</text>
+    <text x="222" y="324">1. Connect Snowplow to Databricks</text>
+    <text x="222" y="341">2. Copy mParticle events with the adapter</text>
+    <text x="222" y="358">3. Check and reconcile the data</text>
+    <text x="222" y="375">4. Build and activate a first audience</text>
+    <text x="572" y="304" font-weight="600">What you do</text>
+    <text x="572" y="324">1. Move to native Snowplow tracking</text>
+    <text x="572" y="341">2. Reconcile again</text>
+    <text x="572" y="358">3. Move destinations</text>
+    <text x="572" y="375">4. Switch mParticle off</text>
+  </g>
+</svg>

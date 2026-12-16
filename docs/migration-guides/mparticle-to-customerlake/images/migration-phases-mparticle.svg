@@ -50,7 +50,7 @@
     <text x="572" y="304" font-weight="600">What you do</text>
     <text x="572" y="324">1. Move to native Snowplow tracking</text>
     <text x="572" y="341">2. Reconcile again</text>
-    <text x="572" y="358">3. Move destinations</text>
+    <text x="572" y="358">3. Move connections</text>
     <text x="572" y="375">4. Switch mParticle off</text>
   </g>
 </svg>

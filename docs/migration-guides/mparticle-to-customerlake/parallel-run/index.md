@@ -54,7 +54,7 @@ The agent does three things:
 2. It adds the [Snowplow JavaScript tracker](/docs/sources/web-trackers/index.md) and the kit to your site, and registers the kit in the configuration you pass to `mParticle.init`.
 3. It sends test events to your development environment and checks that none failed.
 
-The agent creates the schemas in your development environment only. You promote them to production in the next step, before real traffic flows.
+The agent creates the schemas in your development environment only. You promote them to production in [Check that data is flowing](#check-that-data-is-flowing), before real traffic flows.
 
 To do it yourself, follow the [mParticle setup steps](https://github.com/snowplow/skills/blob/main/plugins/snowplow/skills/existing-analytics/references/mparticle.md) in the Snowplow skills repository.
 
@@ -160,6 +160,8 @@ The two datasets won't match exactly. Explain each difference before you accept 
 | Different session definitions | Session counts differ while event counts match | Compare events and users first, then sessions |
 
 <ModelTheData />
+
+[Part 2](/docs/migration-guides/mparticle-to-customerlake/full-migration/index.md) describes [Snowplow Identities](/docs/identities/index.md), which resolves identity across devices and platforms.
 
 A session needs at least one page view, screen view, or page ping event. The web events the kit copies include page views. Users who only use your mobile apps appear in these tables after you move the apps to native tracking in Part 2.
 

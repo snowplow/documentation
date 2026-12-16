@@ -41,9 +41,9 @@ Replace mParticle with native tracking on each platform:
    | --- | --- |
    | `logPageView` on web | A [page view](/docs/sources/web-trackers/tracking-events/page-views/index.md) |
    | `logScreen` on iOS and Android | A [screen view](/docs/sources/mobile-trackers/tracking-events/screen-tracking/index.md) |
-   | `logEvent` | A [self-describing event](/docs/fundamentals/events/index.md) with its own schema |
+   | `logEvent` | A [self-describing event](/docs/fundamentals/events/index.md#self-describing-events) with its own schema |
    | `eCommerce.logProductAction`, promotions, and impressions on web. `MPCommerceEvent` on iOS. `CommerceEvent` on Android. | [Ecommerce events](/docs/sources/web-trackers/tracking-events/ecommerce/index.md) |
-   | `Identity.login` and `Identity.logout` | Set or clear the [user ID](/docs/sources/web-trackers/tracking-events/index.md) |
+   | `Identity.login` and `Identity.logout` | Set or clear the [user ID](/docs/sources/web-trackers/tracking-events/index.md#business-user-id) |
    | `setUserAttribute` | A user entity on the events that need it, or a table in Databricks loaded from the system that holds the value |
    | `setConsentState` | [Consent events](/docs/sources/web-trackers/tracking-events/consent-gdpr/index.md) |
 
@@ -51,7 +51,7 @@ Replace mParticle with native tracking on each platform:
 
    | Platform | Tracker |
    | --- | --- |
-   | Web | The [web tracker](/docs/sources/web-trackers/index.md) |
+   | Web | The [JavaScript tracker](/docs/sources/web-trackers/index.md) |
    | Mobile apps | The [native mobile trackers](/docs/sources/mobile-trackers/index.md) for iOS and Android, or the React Native or Flutter tracker |
    | Server-side sources | A [server-side tracker](/docs/sources/index.md) for your language |
 
@@ -102,6 +102,7 @@ Once native tracking is live on every platform, move what still reads from mPart
 5. Export the mParticle history you want to keep. Ask mParticle how long it keeps your data after your contract ends.
 6. Set each mParticle connection to inactive and keep the workspace for a short period as a fallback. Deleting a workspace removes its data and connection settings, and you can't undo it.
 7. Remove the mParticle SDKs from your website, apps, and servers. Do this before your mParticle contract ends, because code that reads the current mParticle user can fail when mParticle's servers no longer respond.
+8. Check the result. Open your main pages with your browser's network panel and confirm that they send no mParticle requests. Then confirm that native events from every platform still arrive in the `events` table.
 
 </Steps>
 

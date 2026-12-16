@@ -259,7 +259,7 @@ The Profiles Store is a Redis database, and its memory grows with the number of 
 * A lifetime attribute, one with no period, stores one key per profile. The key expires once its TTL passes without updates. If neither the attribute nor its group sets a TTL, the default is 7 days.
 * A windowed attribute, one with a period, splits the window into about 15 time buckets and stores each bucket as a separate key. A longer window has larger buckets, not more of them. Each bucket expires after the period, and the TTL setting doesn't apply. When your application reads the attribute, Signals combines the buckets inside the window.
 
-Attributes [synced from warehouse tables](/docs/signals/attributes/warehouse-config/index.md) are stored like lifetime attributes, with one key per profile and a default TTL of 365 days.
+Attributes [synced from warehouse tables](/docs/signals/attributes/warehouse-config/index.md) have no period either, and their default TTL is 365 days. For each profile, fields that share a table, attribute key, timestamp column, and TTL are stored together in one key, and expire together.
 
 ![Diagram: one page view for domain_userid d123 matches three attributes. A lifetime counter stores one key. A 7-day category count stores up to 15 keys, one per 12-hour bucket. A 90-day unique list stores up to 14 keys, one per 7-day bucket. A read combines the buckets inside the window.](../images/attribute-storage-keys.svg)
 

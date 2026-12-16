@@ -163,4 +163,39 @@ sp_signals.publish([attribute_group])
 
 To read the synced values in your application, add the attribute group to a [service](/docs/signals/applications/services/index.md), then [retrieve the attributes](/docs/signals/applications/retrieve-attributes/index.md).
 
+## Change a published warehouse attribute group
+
+To change a published warehouse attribute group, [publish a new version](/docs/signals/publish/index.md#publish-a-new-version). Attribute groups, and versions of the same group, share the stored values of a field when they read the same column, with the same type, from the same table, and have the same attribute key, timestamp column, and TTL.
+
+What you change decides what Signals syncs again:
+
+| Change in the new version | What Signals does |
+| --- | --- |
+| Add a field | Backfills the new field only. The other fields keep their values. |
+| Change a field's type | Backfills that field only, as a new field. |
+| Remove a field | Stops syncing the field once no published version uses it. Its stored values can stay until you purge them, as described in [Remove a field](#remove-a-field). |
+| Change the table, timestamp column, attribute key, or TTL | Stores every field separately from the old version, and backfills them all. |
+
+The first new version of a warehouse attribute group that you created before Signals stored fields from the same table together backfills every field, even if you don't change any of them. The Profiles Store holds both copies until you purge the old version's data or it expires, so check how much memory is available before you publish.
+
+### Remove a field
+
+For each profile, Signals stores the fields that share a table, attribute key, timestamp column, and TTL together, and they expire together. Each sync that updates one of them resets the expiry timer for all of them. This affects fields that Signals no longer updates:
+
+* A field you removed keeps its last value for as long as a published attribute group still syncs other fields stored with it. To delete the values, unpublish every version that has the field, then [purge the stored data](/docs/signals/publish/index.md#purge-an-attribute-group-versions-stored-data) of those versions.
+* A field whose column becomes `NULL` in the warehouse also keeps its last value while the profile's other fields sync. Signals skips `NULL` values. To clear a value, write a replacement such as an empty string or `0` to the column.
+
+:::warning[Purge fields that contain personal data]
+If you remove a field because it contains personal data, purge it. Don't rely on the TTL to delete it.
+:::
+
+### Change how a column is calculated
+
+Publishing a new version doesn't recalculate or sync existing values again when the column names stay the same. If the process that writes your table updates the timestamp column each time it rewrites a row, Signals picks up the new values at the next sync, and you don't need a new version.
+
+If the rewritten rows keep their old timestamps, or you change how the timestamp column itself is calculated, Signals can miss them. It doesn't read sync periods again once it has completed them, and it keeps the stored value with the latest timestamp. To sync the table from the start, do one of the following:
+
+* Write the new values, or the new timestamp, to a column with a different name, and use that column in a new version. The old version keeps serving its values while the new one backfills.
+* Unpublish every version that uses the fields, purge their stored data, and publish again. Until the backfill finishes, the fields have no values.
+
 To understand why the same definition runs in both the streaming and batch engines, see [Signals vs a feature store](https://signals.snowplow.io/evaluate/feature-stores?utm_source=docs.snowplow.io&utm_medium=referral) on the Signals site.

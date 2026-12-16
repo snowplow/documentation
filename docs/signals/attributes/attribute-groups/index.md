@@ -177,6 +177,8 @@ For warehouse attribute groups, TTL is configured at the group level. The defaul
 
 When an attribute has not been updated for its defined TTL, its value is deleted: fetching it will return a `None` value. If Signals then processes a new event that updates the attribute, or syncs new data from the warehouse, the expiration timer is reset.
 
+Fields synced from the same warehouse table can share an expiration timer, so a field that stops updating can outlast its TTL while the others still sync. See [Change a published warehouse attribute group](/docs/signals/attributes/warehouse-config/index.md#change-a-published-warehouse-attribute-group).
+
 Choose a TTL based on how long your application uses the value after the profile's last event:
 
 * Attributes keyed on `domain_sessionid`: a session ends after a period of inactivity, so a TTL of a few hours is usually enough

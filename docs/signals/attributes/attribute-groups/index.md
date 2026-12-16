@@ -113,6 +113,8 @@ my_attribute_group = StreamAttributeGroup(
 </TabItem>
 </Tabs>
 
+Attributes with the same definition and attribute key share their values, even in different attribute groups. If you backfill an attribute in one group, the same attribute in your other published groups includes the backfilled history too. The definition covers the events, property, criteria, aggregation, type, period, and TTL, but not the attribute's name or the backfill start date. To keep the values separate, set a different TTL.
+
 Attribute groups keyed on `snowplow_id` can't use backfill.
 
 ### Add attributes

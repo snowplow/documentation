@@ -163,6 +163,8 @@ sp_signals.publish([attribute_group])
 
 To read the synced values in your application, add the attribute group to a [service](/docs/signals/applications/services/index.md), then [retrieve the attributes](/docs/signals/applications/retrieve-attributes/index.md).
 
+To understand why the same definition runs in both the streaming and batch engines, see [Signals vs a feature store](https://signals.snowplow.io/evaluate/feature-stores?utm_source=docs.snowplow.io&utm_medium=referral) on the Signals site.
+
 ## Change a published warehouse attribute group
 
 To change a published warehouse attribute group, [publish a new version](/docs/signals/publish/index.md#publish-a-new-version). Attribute groups, and versions of the same group, share the stored values of a field when they read the same column, with the same type, from the same table, and have the same attribute key, timestamp column, and TTL.
@@ -197,5 +199,3 @@ If the rewritten rows keep their old timestamps, or you change how the timestamp
 
 * Write the new values, or the new timestamp, to a column with a different name, and use that column in a new version. The old version keeps serving its values while the new one backfills.
 * Unpublish every version that uses the fields, purge their stored data, and publish again. Until the backfill finishes, the fields have no values.
-
-To understand why the same definition runs in both the streaming and batch engines, see [Signals vs a feature store](https://signals.snowplow.io/evaluate/feature-stores?utm_source=docs.snowplow.io&utm_medium=referral) on the Signals site.

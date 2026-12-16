@@ -1,6 +1,6 @@
 export const versions = {
   // Trackers
-  androidTracker: '6.6.1',
+  androidTracker: '6.6.2',
   dotNetTracker: '1.3.0',
   cppTracker: '2.0.0',
   flutterTracker: '0.11.3',

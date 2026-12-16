@@ -42,7 +42,7 @@ Some Marketing Cloud features depend on its own web and app data. Keep the Colle
 Data moves in a loop between the three products:
 
 ```mermaid
-flowchart LR
+flowchart TD
   A["Websites, apps, and servers"] -->|events| B["Snowplow"]
   B -->|"validated events, in real time"| C["Databricks"]
   C --> D["CustomerLake audiences"]

@@ -70,7 +70,7 @@ The old version's values stay in the Profiles Store until they expire, so memory
 
 ### Purge the old version's stored data
 
-Once you unpublish the old version, nothing reads its values, but they keep using memory and adding to the cost of the Profiles Store until their TTLs and periods run out. Purging deletes the stored values of an unpublished attribute group version straight away, so you stop paying for memory that nothing uses. For stream attribute groups, this step is optional: without it, the old version's memory still falls on its own as its values expire. For warehouse attribute groups, purge if the new version removes fields, because their values might not expire while the new version syncs the same table. See [Remove a field](/docs/signals/attributes/warehouse-config/index.md#remove-a-field).
+Once you unpublish the old version, nothing reads its values, but they keep using memory and adding to the cost of the Profiles Store until their TTLs and periods run out. Purging deletes the stored values of an unpublished attribute group version straight away, so you stop paying for memory that nothing uses. This step is optional: without it, the old version's memory still falls on its own as its values expire. The exception is fields you removed from a warehouse attribute group, which you need to purge. See [Remove a field](/docs/signals/attributes/warehouse-config/index.md#remove-a-field).
 
 Signals keeps the values of attributes that a published attribute group version shares with the old one, because their definitions are the same. The deletion runs in the background. A purge reads every key in the Profiles Store, so it takes from seconds on a small store to around half an hour on a very large one. You can leave the page while it runs.
 

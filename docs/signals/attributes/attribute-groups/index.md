@@ -113,7 +113,7 @@ my_attribute_group = StreamAttributeGroup(
 </TabItem>
 </Tabs>
 
-Attributes with the same definition and attribute key share their values, even in different attribute groups. If you backfill an attribute in one group, the same attribute in your other published groups includes the backfilled history too. The definition covers the events, property, criteria, aggregation, type, period, and TTL, but not the attribute's name or the backfill start date. To keep the values separate, set a different TTL.
+If another published attribute group contains an identical attribute, it gets the backfilled history too.
 
 Attribute groups keyed on `snowplow_id` can't use backfill.
 
@@ -179,7 +179,7 @@ For warehouse attribute groups, TTL is configured at the group level. The defaul
 
 When an attribute has not been updated for its defined TTL, its value is deleted: fetching it will return a `None` value. If Signals then processes a new event that updates the attribute, or syncs new data from the warehouse, the expiration timer is reset.
 
-For warehouse attribute groups, a field that stops updating can outlast its TTL while Signals still syncs other fields from the same table. See [Change a published warehouse attribute group](/docs/signals/attributes/warehouse-config/index.md#change-a-published-warehouse-attribute-group).
+If you remove a field from a warehouse attribute group, don't rely on the TTL to delete its values. See [Remove a field](/docs/signals/attributes/warehouse-config/index.md#remove-a-field).
 
 Choose a TTL based on how long your application uses the value after the profile's last event:
 

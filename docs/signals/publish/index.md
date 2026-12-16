@@ -108,7 +108,7 @@ Use `version=1` for the first version. After publishing, if you want to change t
 </TabItem>
 </Tabs>
 
-For warehouse attribute groups, the new version keeps the values of unchanged fields and only backfills the rest. See [Change a published warehouse attribute group](/docs/signals/attributes/warehouse-config/index.md#change-a-published-warehouse-attribute-group).
+For warehouse attribute groups, see [Change a published warehouse attribute group](/docs/signals/attributes/warehouse-config/index.md#change-a-published-warehouse-attribute-group).
 
 To move an application to the new version, update the attribute group version in the [service](/docs/signals/applications/services/index.md) it reads from.
 
@@ -116,7 +116,7 @@ To move an application to the new version, update the attribute group version in
 
 Unpublishing is version specific. It stops Signals from calculating attributes for that version, but existing attribute values remain in your Profiles Store until they expire. To remove them sooner, [purge the version's stored data](#purge-an-attribute-group-versions-stored-data). You can republish it later if needed.
 
-For a warehouse attribute group, the values of removed fields might not expire on their own if another published attribute group syncs the same table. Purge them, as described in [Remove a field](/docs/signals/attributes/warehouse-config/index.md#remove-a-field).
+If you removed fields from a warehouse attribute group, purge their values. See [Remove a field](/docs/signals/attributes/warehouse-config/index.md#remove-a-field).
 
 <Tabs groupId="signals-impl" queryString>
 <TabItem value="console" label="Console" default>

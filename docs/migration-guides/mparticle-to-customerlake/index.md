@@ -45,7 +45,7 @@ Each part of your mParticle setup has an equivalent after the migration:
 | Event connections to other tools | Snowplow [event forwarding](/docs/destinations/forwarding-events/index.md) |
 | [Rules](https://docs.mparticle.com/guides/data-platform/rules/) | Snowplow [enrichments](/docs/pipeline/enrichments/index.md), or logic in your data models |
 
-mParticle has more pre-built integrations than Snowplow event forwarding and CustomerLake. Before you start, list the connections that are active in your mParticle account and check each one against the Snowplow [event forwarding integrations](/docs/destinations/forwarding-events/integrations/index.md) and the CustomerLake connectors in your workspace.
+mParticle has more pre-built integrations than Snowplow event forwarding and CustomerLake. Before you start, list the connections that are active in your mParticle account and check each one against the Snowplow [event forwarding integrations](/docs/destinations/forwarding-events/integrations/index.md) and the CustomerLake [destinations](https://docs.databricks.com/aws/en/custmrlke/campaign-agents/deliver-data/).
 
 ## Other approaches
 

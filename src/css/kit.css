@@ -463,7 +463,6 @@
     margin: 0;
     padding: 0 var(--sp-space-2);
     overflow-x: auto;
-    border-bottom: 1px solid var(--sp-color-border);
     background: var(--sp-color-surface);
   }
 

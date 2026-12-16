@@ -118,7 +118,7 @@ Don't use event forwarding for a website that already uses the Web SDK callback.
 </Tabs>
 
 :::note[Test in your own Adobe property before you go live]
-The adapter is tested with the Web SDK and AppMeasurement libraries on a web page, and the event forwarding code is tested outside Adobe. None of them is tested in a live Tags or event forwarding property. Test against your development environment before you publish a library that sends real traffic.
+The adapter is tested in a browser with Web SDK 2.37.1 and AppMeasurement 2.27.0, with Adobe's servers simulated. The event forwarding code is tested outside Adobe. Neither is tested in a live Tags or event forwarding property. Test against your development environment before you publish a library that sends real traffic.
 :::
 
 This is how Adobe events arrive in Snowplow:

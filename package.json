@@ -69,7 +69,6 @@
     "react-dom": "^18.2.0",
     "react-markdown": "^8.0.5",
     "react-player": "^2.10.1",
-    "react-product-fruits": "^2.2.61",
     "rehype-katex": "5",
     "rehype-raw": "^7.0.0",
     "remark-gfm": "^4.0.1",

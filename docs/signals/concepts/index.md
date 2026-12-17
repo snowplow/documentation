@@ -2,7 +2,7 @@
 title: "How Signals works"
 sidebar_position: 10
 sidebar_label: "Fundamentals"
-description: "Learn how Signals is deployed alongside your pipeline, and about the components you configure: attribute groups, attribute keys, data sources, services, interventions, agentic contexts, predictive attributes, and the Profiles Store."
+description: "Learn how Signals is deployed and gets its events, and about the components you configure: attribute groups, attribute keys, data sources, services, interventions, agentic contexts, predictive attributes, and the Profiles Store."
 keywords: ["attribute groups", "services", "interventions", "agentic contexts", "predictive attributes", "profiles store", "attribute keys"]
 content_type: concept
 pagination_prev: signals/get-started/quickstart-tutorial/index
@@ -33,7 +33,7 @@ To use attributes to trigger actions such as in-app messages, discounts, or pers
 
 ## Architecture
 
-Signals runs in the same cloud as the Snowplow [pipeline](/docs/cdi/index.md) that collects your events: the one provisioned with the free tier, or your existing CDI pipeline. If you already run Snowplow, Signals reads the events from your existing pipeline, which continues to process events as usual.
+Signals includes event collection, so you don't need a Snowplow pipeline first. On the free tier, Snowplow provisions the [pipeline](/docs/cdi/index.md) that collects your events. If you already run a Snowplow pipeline, Signals runs in the same cloud and reads events from that pipeline. Your pipeline continues to process events as usual.
 
 :::note[Warehouse support]
 Snowflake, BigQuery, and Databricks are supported. You can also use Signals without the warehouse functionality.
@@ -70,7 +70,7 @@ Attributes can be categorized into four main types, depending on the type of use
 
 The period is configured on each attribute. For lifetime attributes, a TTL (time-to-live) controls how long stale values are retained. See [Set the period](/docs/signals/attributes/attributes/index.md#set-the-period) for details.
 
-Signals includes a range of different aggregations for calculating attributes, including `mean`, `counter`, or `unique_list`. See the full list in the [attribute configuration](/docs/signals/attributes/attributes/index.md) page.
+Signals includes a range of different aggregations for calculating attributes, including `mean`, `counter`, or `unique_list`. See the full list in [Aggregations](/docs/signals/attributes/attributes/reference/index.md#aggregations).
 
 Any of these types can aggregate a single event, entity, or atomic property, or a [calculated property](/docs/signals/attributes/attributes/index.md#calculated-properties): a value derived by combining several properties from the same event, such as adding a price and a tax together.
 
@@ -93,7 +93,7 @@ To demonstrate the necessity of attribute keys, consider the attribute `num_view
 
 Each of these is likely to have a different calculated value.
 
-You can [define your own attribute keys](/docs/signals/attributes/attribute-groups/index.md#attribute-keys), or use the built-in ones. Signals comes with five predefined attribute keys, for users, sessions, and people. Four of their identifiers are from the out-of-the-box atomic [user-related fields](/docs/fundamentals/canonical-event/index.md#user-fields) in all Snowplow events.
+You can [define your own attribute keys](/docs/signals/attributes/attribute-keys/index.md#custom-attribute-keys), or use the built-in ones. Signals comes with seven predefined attribute keys, for users, sessions, and people. Four of their identifiers are from the out-of-the-box atomic [user-related fields](/docs/fundamentals/canonical-event/index.md#user-fields) in all Snowplow events, and two are from the mobile trackers' session entity.
 
 | Attribute key      | Type     |
 | ------------------ | -------- |
@@ -101,6 +101,8 @@ You can [define your own attribute keys](/docs/signals/attributes/attribute-grou
 | `domain_userid`    | `uuid`   |
 | `network_userid`   | `uuid`   |
 | `domain_sessionid` | `uuid`   |
+| `client_session_user_id` | `uuid` |
+| `client_session_session_id` | `uuid` |
 | `snowplow_id`      | The [Snowplow ID](/docs/identities/concepts/index.md#snowplow-ids), when Identities is enabled. See [identity resolution](/docs/signals/attributes/identity-resolution/index.md). |
 
 ## Data sources
@@ -125,7 +127,7 @@ Use the stream for real-time use cases, such as the latest product a user viewed
 
 ### Stream source
 
-When Signals is deployed in your pipeline, the event stream is read by the streaming engine. All tracked events are inspected.
+The streaming engine reads the event stream from the pipeline that collects your events, and inspects every tracked event.
 
 Real-time stream flow:
 1. Behavioral data event is received by [Collector](/docs/pipeline/collector/index.md)
@@ -250,6 +252,21 @@ The Profiles Store is a database where Signals saves all your calculated attribu
 
 The Profiles Store keeps track of current attribute values, and automatically removes old data based on the TTL settings you configure. It acts as the central source of truth for your Signals deployment.
 
+### How attributes are stored
+
+The Profiles Store is a Redis database, and its memory grows with the number of keys it holds. Signals stores each stream attribute separately for every profile, meaning every value of the attribute key, such as one `domain_userid`. How many keys an attribute uses depends on whether it has a [period](/docs/signals/attributes/attributes/index.md#set-the-period):
+
+* A lifetime attribute, one with no period, stores one key per profile. The key expires once its TTL passes without updates. If neither the attribute nor its group sets a TTL, the default is 7 days.
+* A windowed attribute, one with a period, splits the window into about 15 time buckets and stores each bucket as a separate key. A longer window has larger buckets, not more of them. Each bucket expires after the period, and the TTL setting doesn't apply. When your application reads the attribute, Signals combines the buckets inside the window.
+
+Attributes [synced from warehouse tables](/docs/signals/attributes/warehouse-config/index.md) are stored like lifetime attributes, with one key per profile and a default TTL of 365 days.
+
+![Diagram: one page view for domain_userid d123 matches three attributes. A lifetime counter stores one key. A 7-day category count stores up to 15 keys, one per 12-hour bucket. A 90-day unique list stores up to 14 keys, one per 7-day bucket. A read combines the buckets inside the window.](../images/attribute-storage-keys.svg)
+
+Each update resets the expiry timer, so a profile that keeps returning stays in the Profiles Store while it's active. A visitor who views one page and never returns keeps their data for the full TTL or period. On many websites these one-off visitors are most of the profiles, so the longest-lived attribute in a group decides most of its memory. After you publish an attribute group, memory grows until the first keys expire, then levels off: for a group with a 90-day window, expect about three months of growth.
+
+To see how much memory each attribute group uses, open the **Storage** tab under **Signals** > **Overview** in Console. To reduce it, see [Reduce Profiles Store memory](/docs/signals/attributes/reduce-profiles-store-memory/index.md).
+
 For an overview of what these attributes are used for, see [real-time attributes](https://signals.snowplow.io/products/real-time-attributes?utm_source=docs.snowplow.io&utm_medium=referral) on the Signals site.
 
 ## Workflow
@@ -258,5 +275,5 @@ Using Signals follows these steps, and the rest of this documentation follows th
 
 1. [Set up Signals](/docs/signals/setup/index.md) in Snowplow Console. This one-time task deploys the Signals infrastructure. Connecting a warehouse is optional, but you'll need one to backfill stream attributes, sync warehouse tables, or test definitions before publishing.
 2. Plan your use case. Decide which attributes to calculate and at what level, whether they come from the stream or the warehouse, and whether your application will pull attributes, react to interventions, or ground an agent with an agentic context.
-3. Define and publish your configuration. Create [attribute groups](/docs/signals/attributes/index.md), [interventions](/docs/signals/interventions/index.md), [agentic contexts](/docs/signals/agentic-contexts/index.md), and [predictive attributes](/docs/signals/predictive-attributes/index.md) in Console or with the [Signals Python SDK](/docs/signals/connection/reference/index.md#python-sdk), and group attribute groups into [services](/docs/signals/applications/services/index.md). Signals only calculates attributes once you publish; see the [configuration workflow](/docs/signals/attributes/index.md#configuration-workflow).
+3. Define and publish your configuration. Create [attribute groups](/docs/signals/attributes/index.md), [interventions](/docs/signals/interventions/index.md), [agentic contexts](/docs/signals/agentic-contexts/index.md), and [predictive attributes](/docs/signals/predictive-attributes/index.md) in Console or with the [Signals Python SDK](/docs/signals/connection/reference/index.md#python-sdk), and group attribute groups into [services](/docs/signals/applications/services/index.md). Signals only calculates attributes once you publish; see [Publish and manage Signals configuration](/docs/signals/publish/index.md).
 4. Take action in your application. [Retrieve attributes](/docs/signals/applications/retrieve-attributes/index.md), [subscribe to interventions](/docs/signals/applications/subscribe/index.md), [retrieve an agentic context](/docs/signals/applications/agentic-contexts/index.md), or [score a predictive attribute](/docs/signals/applications/predictive-attributes/index.md) using the SDKs or API.

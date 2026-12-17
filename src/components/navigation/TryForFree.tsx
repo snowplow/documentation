@@ -6,7 +6,7 @@ import { useActiveDocContext } from '@docusaurus/plugin-content-docs/client'
 const SIGNUP_LINKS: Record<string, string> = {
   signals: 'https://signals.snowplow.io/start?utm_source=docs.snowplow.io&utm_medium=referral',
 }
-const DEFAULT_SIGNUP = 'https://snowplow.io/get-started/snowplow-free-trial'
+const DEFAULT_SIGNUP = 'https://snowplow.io/trial'
 
 /**
  * The navbar "Try for free" link. On Signals pages it opens the Signals free

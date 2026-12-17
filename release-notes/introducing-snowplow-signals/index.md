@@ -33,9 +33,9 @@ Purpose-built for product and engineering teams, Signals includes fast-start dev
 
 ## Key Benefits
 
-**Real-Time Without Compromise:** Packaged personalization software sacrifices depth for speed. Signals computes and serves customer intelligence in-session with sub-second latency — no trade-offs between real-time access and comprehensive insights.
+**Real-Time Without Compromise:** Packaged personalization software sacrifices depth for speed. Signals computes and serves customer context in-session with sub-second latency — no trade-offs between real-time access and comprehensive insights.
 
-**Built for Developers & Product Managers, Not Just Marketers:** While traditional personalization platforms focus on dashboards and reports, Signals provides APIs and SDKs that let developers embed customer intelligence directly into application logic.
+**Built for Developers & Product Managers, Not Just Marketers:** While traditional personalization platforms focus on dashboards and reports, Signals provides APIs and SDKs that let developers use live customer context directly in application logic.
 
 **Train Once, Deploy Instantly:** Use historical data from your warehouse to train ML/AI personalization models, then deploy them on live streaming data with zero rework — bridging the gap between data science and real-time applications.
 
@@ -54,4 +54,4 @@ Built on Snowplow's proven real-time data pipeline and streaming engine, Signals
 
 Snowplow Signals is currently available to select design partners, with general availability planned for Q3 2025.
 
-[Join our customer webinar](https://snowplow.io/lp/customer-signals) to learn more and see how real-time customer intelligence system can elevate your current Snowplow CDI.
+[Visit the Signals website](https://signals.snowplow.io/) to learn more and see how Signals adds real-time customer context to your Snowplow CDI.

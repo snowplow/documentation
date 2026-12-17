@@ -12,6 +12,12 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 ```
 
+### Upgrading to 1.1.0
+
+Set `snowplow/snowplow_ecommerce` to `1.1.0` in `packages.yml` and run `dbt deps`. Ecommerce requires Snowplow Utils `>=1.1.0, <2.0.0`. If you pin Utils separately, update that pin too. You can keep your usual incremental schedule.
+
+If your project overrides the dispatched Utils implementation of `base_create_snowplow_events_this_run`, add `event_filter=none` as its final argument and apply the filter in the same place as the [implementation for your adapter](https://github.com/snowplow/dbt-snowplow-utils/blob/1.1.0/macros/base/base_create_snowplow_events_this_run.sql). Ecommerce now passes its configured event names to this macro.
+
 ### Upgrading to 1.0.0
 
 - Version 1.10.6 of `dbt-core` now required

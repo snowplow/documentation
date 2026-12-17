@@ -57,7 +57,7 @@ Keep in mind that you will need to be able to do a few things.
 </TabItem>
 <TabItem value="lake-loader-iceberg" label="Via Iceberg (GCP)">
 
-See [Iceberg](../iceberg/index.md?catalog=rest-biglake).
+See [Iceberg](/docs/destinations/warehouses-lakes/iceberg/index.md?catalog=rest-biglake).
 
 </TabItem>
 </Tabs>
@@ -69,12 +69,12 @@ See [Iceberg](../iceberg/index.md?catalog=rest-biglake).
 
 You can add a BigQuery destination through the Snowplow Console. (For self-hosted customers, please refer to the [Loader API reference](/docs/api-reference/loaders-storage-targets/bigquery-loader/index.md) instead.)
 
-<SetupInstructions destinationName="BigQuery" connectionType="BigQuery" />
+<SetupInstructions destinationName="BigQuery" />
 
 </TabItem>
 <TabItem value="lake-loader-iceberg" label="Via Iceberg (GCP)">
 
-Follow the instructions for [Iceberg](../iceberg/index.md#getting-started), using BigLake metastore as the REST catalog.
+Follow the instructions for [Iceberg](/docs/destinations/warehouses-lakes/iceberg/index.md#getting-started), using BigLake metastore as the REST catalog.
 
 </TabItem>
 </Tabs>

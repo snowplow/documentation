@@ -45,7 +45,7 @@ Keep in mind that you will need to be able to:
 
 You can add a Redshift destination through the Snowplow Console. (For self-hosted customers, please refer to the [Loader API reference](/docs/api-reference/loaders-storage-targets/snowplow-rdb-loader/index.md) instead.)
 
-<SetupInstructions destinationName="Redshift" connectionType="Redshift" noFailedEvents />
+<SetupInstructions destinationName="Redshift" noFailedEvents />
 
 ## How loading works
 

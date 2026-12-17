@@ -74,7 +74,9 @@ See [How Signals works](/docs/signals/concepts/index.md) for detail on each.
 | Enable Signals on an existing Snowplow CDI account | [Set up Signals](/docs/signals/setup/index.md) |
 | Send events for Signals to calculate from | [Send events to Signals](/docs/signals/data-sources/events/index.md) |
 | Calculate attributes from events or warehouse tables | [Define attributes](/docs/signals/attributes/index.md) |
+| Compare the ways to use attributes in applications, agents, and models | [Choose how to use attributes](/docs/signals/applications/index.md) |
 | Read attributes in my application | [Services](/docs/signals/applications/services/index.md), then [retrieve attributes](/docs/signals/applications/retrieve-attributes/index.md) |
+| Read attributes in a website or mobile app, without an API token | [Retrieve from a website or mobile app](/docs/signals/applications/retrieve-attributes/index.md#retrieve-from-a-website-or-mobile-app) |
 | Ground an AI agent in the user's current session | [Define agentic contexts](/docs/signals/agentic-contexts/index.md) |
 | Let an agent read Signals data as tools | [Signals MCP server](/docs/signals/applications/mcp-server/index.md) |
 | React when a user meets criteria | [Define interventions](/docs/signals/interventions/index.md), then [subscribe to them](/docs/signals/applications/subscribe/index.md) or [forward them](/docs/signals/applications/forward-interventions/index.md) |

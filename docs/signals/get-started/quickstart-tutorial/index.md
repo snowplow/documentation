@@ -309,6 +309,6 @@ If the values are empty, generate a few more page views and try again. Signals o
 
 ## Clean up
 
-The tutorial's attribute group keeps calculating attributes while it's published. When you've finished, unpublish and delete `quickstart_service` and `quickstart_group`, in Console or with the Python SDK's `unpublish` and `delete` methods. The [configuration workflow](/docs/signals/attributes/index.md#configuration-workflow) explains how unpublishing and deleting work.
+The tutorial's attribute group keeps calculating attributes while it's published. When you've finished, unpublish and delete `quickstart_service` and `quickstart_group`, in Console or with the Python SDK's `unpublish` and `delete` methods. [Publish and manage Signals configuration](/docs/signals/publish/index.md) explains how unpublishing and deleting work.
 
 To keep exploring, try calculating the same attributes against `domain_userid` instead of the session, define attributes from other event types, or [retrieve attributes in your application](/docs/signals/applications/retrieve-attributes/index.md). The [interventions tutorial](/tutorials/signals-interventions/start) and the [prospect scoring tutorial](/tutorials/signals-ml-prospect-scoring/intro) build on these steps.

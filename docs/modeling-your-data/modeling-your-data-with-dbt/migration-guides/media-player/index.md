@@ -7,6 +7,14 @@ keywords: ["media player migration", "media player upgrade", "dbt media player v
 content_type: how-to
 ---
 
+### Upgrading to 1.1.0
+
+Set `snowplow/snowplow_media_player` to `1.1.0` in `packages.yml` and run `dbt deps`. If your project also pins `snowplow/snowplow_utils`, allow a version from `1.1.0` up to, but excluding, `2.0.0`. You can continue with your regular incremental runs.
+
+If your project overrides `base_create_snowplow_events_this_run`, update the override to accept the optional argument `event_filter=none`. The override must apply the filter or pass it to the Snowplow Utils implementation. Media Player now relies on this macro to select its events.
+
+On Snowflake, BigQuery, Databricks, and Spark, filtering now happens before deduplication. If a media event shares an `event_id` with an earlier non-media event, the model keeps the first qualifying media event. PostgreSQL and Redshift continue to select the first copy before applying the filter.
+
 ### Upgrading to 1.0.0
 
 - Version 1.10.6 of `dbt-core` now required

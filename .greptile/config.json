@@ -1,0 +1,17 @@
+{
+  "autoApprove": {
+    "enabled": true,
+    "riskCeiling": "medium",
+    "filters": {
+      "excludePaths": [
+        ".greptile/**",
+        ".github/workflows/**",
+        ".github/actions/**",
+        "CODEOWNERS",
+        ".github/CODEOWNERS",
+        "docs/CODEOWNERS",
+        "**"
+      ]
+    }
+  }
+}

@@ -17,12 +17,6 @@ import TabItem from '@theme/TabItem';
 
 <IntegrationBadges id="iceberg" />
 
-:::info[Cloud availability]
-
-The Iceberg integration is available for Snowplow pipelines running on **AWS** and **GCP** only.
-
-:::
-
 Apache Iceberg is an open table format for data lake architectures. The Snowplow Iceberg integration allows you to load enriched event data (as well as [failed events](/docs/fundamentals/failed-events/index.md)) into Iceberg tables in your data lake for analytics, data modeling, and more.
 
 Iceberg data can be consumed using various tools and products, for example:
@@ -34,13 +28,16 @@ Iceberg data can be consumed using various tools and products, for example:
 * BigQuery, through BigLake metastore
 * ClickHouse
 
-We currently support the following catalogs:
-| Catalog | AWS | GCP |
-| ------- | --- | --- |
-| Glue | :white_check_mark: | :x: |
-| REST¹ | :white_check_mark: | :white_check_mark: |
+Snowplow supports the following catalogs, depending on where your pipeline is deployed:
+
+| Catalog | AWS | Azure | GCP |
+| ------- | --- | ----- | --- |
+| Glue | :white_check_mark: | :x: | :x: |
+| REST¹ | :white_check_mark: | :white_check_mark: | :white_check_mark: |
 
 _¹The REST catalog has only been tested with Snowflake Open Catalog (Apache Polaris), Snowflake Horizon Catalog, Databricks Unity Catalog, and Google BigLake metastore._
+
+With a REST catalog, your lake can be in a different cloud from your pipeline. For example, an AWS pipeline can load to a lake on Azure. Cross-cloud data egress costs may apply. With AWS Glue, the lake must be in AWS, the same cloud as the pipeline.
 
 ## What you will need
 
@@ -56,10 +53,13 @@ Keep in mind that you will need to be able to:
 
 <Tabs groupId="catalog" queryString>
   <TabItem value="rest-snowflake" label="REST (Snowflake)" default>
-    * Specify your Snowflake Open Catalog account ID and region, as well as namespace
-    * Create a service connection to the catalog and provide the OAuth client ID and client secret
+    * Specify your Snowflake account URL
+    * Create an external volume, database and schema, and provide the database and schema names
+    * Create a key pair for authentication
+    * Create a role and a user for Snowplow and grant write permissions
   </TabItem>
   <TabItem value="rest-databricks" label="REST (Databricks)">
+    * Specify your Databricks workspace URL
     * Create an external location, a catalog, and a schema, and provide the catalog and schema names
     * Create a service principal and provide the OAuth client ID and client secret
   </TabItem>
@@ -82,19 +82,18 @@ Keep in mind that you will need to be able to:
         * `glue:CreateTable`
         * `glue:GetTable`
         * `glue:UpdateTable`
-    * Schedule a regular job to optimize the lake
   </TabItem>
 </Tabs>
+
+Whichever catalog you use, you will also need to schedule regular [lake maintenance jobs](/docs/api-reference/loaders-storage-targets/lake-loader/maintenance/index.md?lake-format=iceberg).
 
 ## Getting started
 
 You can add an Iceberg destination through the Snowplow Console. (For self-hosted customers, please refer to the [Loader API reference](/docs/api-reference/loaders-storage-targets/lake-loader/index.md) instead.)
 
-<SetupInstructions destinationName="Iceberg" connectionType="Iceberg" />
+<SetupInstructions destinationName="Iceberg" />
 
 The Lake Loader can lay out your events table in different ways, depending on how you query it. See [Choose a table layout for your lake](/docs/api-reference/loaders-storage-targets/lake-loader/table-layout/index.md).
-
-For AWS Glue, we recommend scheduling regular [lake maintenance jobs](/docs/api-reference/loaders-storage-targets/lake-loader/maintenance/index.md?lake-format=iceberg) to ensure the best long-term performance.
 
 ## How loading works
 

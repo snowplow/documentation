@@ -1,0 +1,8 @@
+{
+  "files": [
+    {
+      "path": "CLAUDE.md",
+      "description": "Writing style, terminology and file-structure rules for Snowplow docs. Check every change against the terminology section."
+    }
+  ]
+}

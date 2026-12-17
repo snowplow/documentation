@@ -71,7 +71,7 @@ Add the following to your Claude Desktop configuration file:
       "command": "npx",
       "args": [
         "-y",
-        "mcp-remote",
+        "mcp-remote@0.16.7",
         "https://console.snowplowanalytics.com/api/agent/mcp",
         "3334",
         "--static-oauth-client-info",
@@ -106,7 +106,7 @@ Add a remote MCP server to Codex CLI by running:
 
 ```bash
 codex mcp add snowplow-mcp -- \
-  npx mcp-remote \
+  npx mcp-remote@0.16.7 \
   https://console.snowplowanalytics.com/api/agent/mcp \
   3334 \
   --static-oauth-client-info \
@@ -123,7 +123,7 @@ Codex will redirect you to the Snowplow login page to authorize access.
    - **Name**: `Snowplow MCP`
    - **Command to launch**: `npx`
    - **Arguments** (one per row):
-     1. `mcp-remote`
+     1. `mcp-remote@0.16.7`
      2. `https://console.snowplowanalytics.com/api/agent/mcp`
      3. `3334`
      4. `--static-oauth-client-info`
@@ -149,7 +149,7 @@ Codex will redirect you to the Snowplow login page to authorize access.
       "command": "npx",
       "args": [
         "-y",
-        "mcp-remote",
+        "mcp-remote@0.16.7",
         "https://console.snowplowanalytics.com/api/agent/mcp",
         "3334",
         "--static-oauth-client-info",
@@ -196,7 +196,7 @@ First, [create an API key](/docs/account-management/index.md#create-an-api-key) 
       "command": "npx",
       "args": [
         "-y",
-        "mcp-remote",
+        "mcp-remote@0.16.7",
         "https://console.snowplowanalytics.com/api/agent/mcp",
         "--header",
         "X-Org-Id:<ORGANIZATION_ID>",
@@ -218,7 +218,7 @@ The assistant can perform any action the key allows. When you create the key, gr
 
 The MCP server gives your AI assistant read and write access to the main areas of Snowplow Console. The full list of tools is visible in your MCP client after connecting.
 
-- **Data structures and schemas** — browse, inspect, and create [data structures](/docs/fundamentals/schemas/index.md), and search [Iglu Central](https://github.com/snowplow/iglu-central) for reusable public schemas.
+- **Data structures and schemas** — browse, inspect, create, and promote [data structures](/docs/fundamentals/schemas/index.md), and search [Iglu Central](https://github.com/snowplow/iglu-central) for reusable public schemas.
 - **Event specifications and tracking plans** — manage [event specifications](/docs/event-studio/tracking-plans/event-specifications/index.md) and [tracking plans](/docs/event-studio/tracking-plans/index.md), and view event volume metrics.
 - **Source applications** — manage [source applications](/docs/event-studio/source-applications/index.md) and their associated entities.
 - **Pipelines** — inspect [pipeline](/docs/pipeline/index.md) configuration, health metrics, and collector settings, including [Snowplow Micro](/docs/testing/snowplow-micro/index.md) instances.

@@ -121,6 +121,30 @@
       "since": "0.21.0",
       "href": "/docs/event-studio/implement-tracking/install-snowtype/"
     },
+    "snowtype-kotlin-multiplatform": {
+      "label": "Snowtype: generate Kotlin Multiplatform code",
+      "component": "snowtype",
+      "since": "0.22.0",
+      "href": "/docs/event-studio/implement-tracking/configuration-reference/"
+    },
+    "snowtype-qualified-type-names": {
+      "label": "Snowtype: qualified type names",
+      "component": "snowtype",
+      "since": "0.22.0",
+      "href": "/docs/event-studio/implement-tracking/generate-tracking-code/"
+    },
+    "snowtype-kotlin-package-and-visibility": {
+      "label": "Snowtype: Kotlin package and internal visibility",
+      "component": "snowtype",
+      "since": "0.23.0",
+      "href": "/docs/event-studio/implement-tracking/configuration-reference/"
+    },
+    "snowtype-entity-parameters-by-cardinality": {
+      "label": "Snowtype: entity parameters typed by cardinality",
+      "component": "snowtype",
+      "since": "0.23.0",
+      "href": "/docs/event-studio/implement-tracking/generate-tracking-code/"
+    },
     "schema-superseding-enrich": {
       "label": "Mark schemas as superseded: Enrich",
       "component": "enrich",
@@ -150,6 +174,12 @@
       "component": "lakeLoader",
       "since": "0.16.0",
       "href": "/docs/api-reference/loaders-storage-targets/lake-loader/table-layout/"
+    },
+    "identities-corrections": {
+      "label": "Identities: corrections and correction events",
+      "component": "identities",
+      "since": "2.0.0",
+      "href": "/docs/identities/concepts/corrections/"
     }
   }
 }

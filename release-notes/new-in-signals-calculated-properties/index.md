@@ -39,4 +39,4 @@ In Console, select two or more properties in the attribute's property picker and
 
 You can also ask the [Snowplow Assistant](/docs/ai/console-agent/) or an agent connected to the [Snowplow MCP server](/docs/ai/snowplow-mcp/) to create a calculated property, for example to concatenate `geo_country` and `geo_city` into one attribute.
 
-See [Calculated properties](/docs/signals/attributes/attributes/#calculated-properties) for the full list of operations, their input types, and how each handles nulls.
+See [Calculated properties](/docs/signals/attributes/attributes/reference/#calculated-property-operations) for the full list of operations, their input types, and how each handles nulls.

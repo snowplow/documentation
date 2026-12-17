@@ -1,6 +1,6 @@
 export const versions = {
   // Trackers
-  androidTracker: '6.6.1',
+  androidTracker: '6.6.2',
   dotNetTracker: '1.3.0',
   cppTracker: '2.0.0',
   flutterTracker: '0.11.3',
@@ -26,6 +26,9 @@ export const versions = {
   dataflowRunner: '0.7.10',
   snowbridge: '6.3.0',
 
+  // Identities
+  identities: '2.0.0',
+
   // Loaders
   bqLoader: '2.2.2',
   bqLoader1x: '1.7.2',
@@ -41,16 +44,16 @@ export const versions = {
 
   // Data Modelling
   // dbt
-  dbtSnowplowAttribution: '1.0.0',
-  dbtSnowplowUnified: '1.0.0',
+  dbtSnowplowAttribution: '1.0.1',
+  dbtSnowplowUnified: '1.0.2',
   dbtSnowplowIdentities: '0.2.0',
   dbtSnowplowWeb: '1.0.1',
   dbtSnowplowMobile: '1.0.0',
-  dbtSnowplowMediaPlayer: '1.0.2',
-  dbtSnowplowUtils: '1.0.1',
+  dbtSnowplowMediaPlayer: '1.1.0',
+  dbtSnowplowUtils: '1.1.0',
   dbtSnowplowNormalize: '1.0.0',
   dbtSnowplowFractribution: '0.3.6',
-  dbtSnowplowEcommerce: '1.0.1',
+  dbtSnowplowEcommerce: '1.1.0',
 
   // sql runner
   sqlRunner: '0.10.1',
@@ -80,5 +83,5 @@ export const versions = {
 
   // Developer tools
   snowplowCli: '0.5.0',
-  snowtype: '0.21.0',
+  snowtype: '0.23.0',
 }

@@ -8724,7 +8724,6 @@ __metadata:
     react-dom: "npm:^18.2.0"
     react-markdown: "npm:^8.0.5"
     react-player: "npm:^2.10.1"
-    react-product-fruits: "npm:^2.2.61"
     rehype-katex: "npm:5"
     rehype-parse: "npm:^9.0.1"
     rehype-raw: "npm:^7.0.0"
@@ -15281,13 +15280,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"product-fruits@npm:^1.0.25":
-  version: 1.0.27
-  resolution: "product-fruits@npm:1.0.27"
-  checksum: 10c0/c462c149bc156d5cc0cc700a823612faacfcc720132d495157df7de575d0aa56ff85d346f35570216e1bf453f604a28d8c05a6eddfdf65cc61b4ff9020bbf32b
-  languageName: node
-  linkType: hard
-
 "prompts@npm:^2.4.2":
   version: 2.4.2
   resolution: "prompts@npm:2.4.2"
@@ -15595,17 +15587,6 @@ __metadata:
   peerDependencies:
     react: ">=16.6.0"
   checksum: 10c0/fb89e25e0fd4e5e97441f1617e2c658cda9738176dc2ce167d245435647f11bbfcafd165b86523ae57de29439f89adbe322e97b54d3772dcfbdb6a226466d9b9
-  languageName: node
-  linkType: hard
-
-"react-product-fruits@npm:^2.2.61":
-  version: 2.2.61
-  resolution: "react-product-fruits@npm:2.2.61"
-  dependencies:
-    product-fruits: "npm:^1.0.25"
-  peerDependencies:
-    react: ">= 17.0.0"
-  checksum: 10c0/9c70891d525ded94ae18450f57f22f4f402b3b59af8bfc59513274da322e6305869bcb90ed4c108099bee289eee3ca679032ef063392dcb2ee0eba4c70bb42c4
   languageName: node
   linkType: hard
 

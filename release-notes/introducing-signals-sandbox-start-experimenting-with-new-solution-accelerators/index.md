@@ -1,6 +1,8 @@
 ---
 title: "Introducing Signals Sandbox: start experimenting with new solution accelerators"
+sidebar_label: "Introducing Signals Sandbox"
 description: "The Snowplow Signals Sandbox is available today to all users."
+keywords: ["snowplow signals", "signals sandbox", "solution accelerators", "release notes"]
 date: "2025-11-05"
 category:
   - "Product news"
@@ -16,7 +18,7 @@ The Sandbox described below is no longer available. To try Signals, start on the
 
 The Snowplow Signals Sandbox is available today to all users.
 
-This free, ready-to-use environment allows developers to experiment with real-time customer intelligence without setting up any infrastructure.
+This free, ready-to-use environment allows developers to experiment with real-time customer context without setting up any infrastructure.
 
 We’re also releasing two Solution Accelerators that make it easy to explore what’s possible with [Snowplow Signals](https://snowplow.io/signals). Each accelerator provides open-source reference code, schema definitions, and a clear architectural pattern for production-grade, agentic applications.
 

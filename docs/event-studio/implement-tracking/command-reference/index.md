@@ -78,6 +78,7 @@ Generates tracking code based on the configuration file.
 | `--no-validations`                      | Generate without runtime validations.                                                                                                                                                            |         |
 | `--disallowDevSchemas`                  | Disallow [generation of code](/docs/event-studio/implement-tracking/generate-tracking-code/index.md#prevent-generation-from-development-schemas) using schemas only deployed on DEV environment. | `false` |
 | `--deprecateOnlyOnProdAvailableUpdates` | Show [deprecation warnings](/docs/event-studio/implement-tracking/generate-tracking-code/index.md#deprecation-and-hidden-warnings) only when there are PROD-available schema updates.            | `false` |
+| `--qualifiedTypeNames`                  | Name nested types after their schema, so names are less likely to change when you add other schemas. See [qualified type names](/docs/event-studio/implement-tracking/generate-tracking-code/index.md#qualified-type-names). | `false` |
 
 ## `check`
 

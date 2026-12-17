@@ -41,7 +41,6 @@ The configuration file is a JSON, JavaScript, or TypeScript object. You can choo
         "iglu:com.snowplowanalytics.snowplow/web_page/jsonschema/1-0-0"
     ],
     "repositories": ["../data-structures"],
-    "namespace": "Snowtype",
     "options": {
         "commands": {
             "generate": {
@@ -73,7 +72,9 @@ The configuration file is a JSON, JavaScript, or TypeScript object. You can choo
 | `igluCentralSchemas`    | `string[]` | An array of schema URIs for [Iglu Central](https://iglucentral.com/) schemas to generate code for.                                                                                               | ❌        |
 | `repositories`          | `string[]` | An array of paths to local [Snowplow CLI](/docs/api-reference/snowplow-cli/data-structures/index.md) schema repositories to generate code for.                            | ❌        |
 | `localDataProducts`     | `string[]` | An array of paths to local [Snowplow CLI](/docs/api-reference/snowplow-cli/tracking-plans/index.md) tracking plan files or directories to generate code for. When the configuration lists these and no `dataStructures`, `eventSpecificationIds`, or `dataProductIds`, `generate` and `check` don't connect to Console and don't need Console credentials. | ❌        |
-| `namespace`             | `string`   | Swift tracker only: a namespace prefix for the generated code. For other trackers it will trigger an error.                                                                                      | ❌        |
+| `namespace`             | `string`   | Swift only: a [namespace](#swift-namespace) for the generated code. Snowtype rejects it for other languages.                                                                                     | ❌        |
+| `package`               | `string`   | Kotlin only: the [package](#kotlin-package) the generated file declares. Defaults to `Snowtype`. Snowtype rejects it for other languages.                                                       | ❌        |
+| `internal`              | `boolean`  | Kotlin only: set to `true` to declare the generated code [`internal`](#kotlin-visibility). Defaults to `false`. Snowtype rejects it for other languages.                                         | ❌        |
 | `options`               | `object`   | Additional settings related to Snowtype behavior. See details below.                                                                                                                             | ❌        |
 
 To find your organization ID, go to [Console](https://console.snowplowanalytics.com/settings) > **Settings** > **Manage organization**.
@@ -113,7 +114,6 @@ const config = {
         "iglu:com.snowplowanalytics.snowplow/web_page/jsonschema/1-0-0"
     ],
     "repositories": ["../data-structures"],
-    "namespace": "Snowtype",
     "options": {
         "commands": {
             "generate": {
@@ -157,7 +157,6 @@ const config = {
         "iglu:com.snowplowanalytics.snowplow/web_page/jsonschema/1-0-0"
     ],
     repositories: ["../data-structures"],
-    namespace: "Snowtype",
     options: {
         commands: {
             generate: {
@@ -192,12 +191,17 @@ Set `tracker` and `language` to a valid combination from this table:
 | [JavaScript](/docs/sources/web-trackers/index.md)               | `@snowplow/javascript-tracker`   | `javascript`               |
 | [iOS](/docs/sources/mobile-trackers/index.md)                   | `snowplow-ios-tracker`           | `swift`                    |
 | [Android](/docs/sources/mobile-trackers/index.md)               | `snowplow-android-tracker`       | `kotlin`                   |
+| Kotlin Multiplatform, without a tracker                         | `kotlin-multiplatform`           | `kotlin`                   |
 | [React Native](/docs/sources/react-native-tracker/index.md)     | `@snowplow/react-native-tracker` | `typescript`               |
 | [Flutter](/docs/sources/flutter-tracker/index.md)               | `snowplow-flutter-tracker`       | `dart`                     |
 | [Node.js](/docs/sources/node-js-tracker/index.md)               | `@snowplow/node-tracker`         | `javascript`, `typescript` |
 | [Go](/docs/sources/golang-tracker/index.md)                     | `snowplow-golang-tracker`        | `go`                       |
 | [Java](/docs/sources/java-tracker/index.md)                     | `snowplow-java-tracker`          | `java`                     |
 | [Google Tag Manager](/docs/sources/google-tag-manager/index.md) | `google-tag-manager`             | `javascript-gtm`           |
+
+<AppliesTo feature="snowtype-kotlin-multiplatform" />
+
+The `kotlin-multiplatform` option generates Kotlin that imports no tracker, so the file can live in the `commonMain` source set of a Kotlin Multiplatform project. Each platform converts the generated classes to the event and entity types of its own tracker, for example the [Android](/docs/sources/mobile-trackers/index.md) or [iOS](/docs/sources/mobile-trackers/index.md) tracker. See the [example code](/docs/event-studio/implement-tracking/generate-tracking-code/example-event-specs/index.md#kotlin-multiplatform) for how to do this.
 
 ## Command options
 
@@ -217,6 +221,7 @@ The `generate` options apply when running `snowtype generate`, which creates the
 | `validations`                         | `boolean` | `false` | Include runtime [client-side validation](/docs/event-studio/implement-tracking/client-side-validation/index.md) code in the output                                                                   | `--validations`                         |
 | `disallowDevSchemas`                  | `boolean` | `false` | Fail generation if any schema is only deployed to the development environment                                                                                                                        | `--disallowDevSchemas`                  |
 | `deprecateOnlyOnProdAvailableUpdates` | `boolean` | `false` | Only show [deprecation warnings](/docs/event-studio/implement-tracking/generate-tracking-code/index.md#deprecation-and-hidden-warnings) for schemas that have a newer version deployed to production | `--deprecateOnlyOnProdAvailableUpdates` |
+| `qualifiedTypeNames`                  | `boolean` | `false` | Name every nested type after its schema and property path, so that adding a schema is less likely to rename existing types. See [qualified type names](/docs/event-studio/implement-tracking/generate-tracking-code/index.md#qualified-type-names) | `--qualifiedTypeNames`                  |
 
 ```json title="Example"
 {
@@ -238,7 +243,7 @@ The `update` options apply when running `snowtype update`, which checks for new 
 
 | Option                | Type                                | Default   | Description                                                                                                                                                              |
 | --------------------- | ----------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `regenerateOnUpdate`  | `boolean`                           | `true`    | Automatically regenerate code after accepting updates.                                                                                                                   |
+| `regenerateOnUpdate`  | `boolean`                           | `false`   | Automatically regenerate code after accepting updates.                                                                                                                   |
 | `maximumBump`         | `"major"` \| `"minor"` \| `"patch"` | `"major"` | The highest [schema version](/docs/fundamentals/schemas/versioning/index.md) bump level to include in update checks. For example, setting this to `"minor"` hides major version updates. |
 | `showOnlyProdUpdates` | `boolean`                           | `false`   | Only show updates for data structures that have been deployed to the production environment.                                                                             |
 
@@ -261,7 +266,7 @@ The `patch` option applies when running `snowtype patch`, which adds new sources
 
 | Option              | Type      | Default | Description                                                                   |
 | ------------------- | --------- | ------- | ----------------------------------------------------------------------------- |
-| `regenerateOnPatch` | `boolean` | `true`  | Automatically regenerate code after adding new schemas with `snowtype patch`. |
+| `regenerateOnPatch` | `boolean` | `false` | Automatically regenerate code after adding new schemas with `snowtype patch`. |
 
 ```json title="Example"
 {
@@ -275,7 +280,11 @@ The `patch` option applies when running `snowtype patch`, which adds new sources
 }
 ```
 
-## Swift namespace
+## Language-specific options
+
+Some top-level options apply to one language only. Snowtype rejects the configuration if you set one of them for another language.
+
+### Swift namespace
 
 The `namespace` option applies only when generating Swift code. It adds a prefix to all generated classes, which helps avoid naming conflicts in your project.
 
@@ -301,6 +310,57 @@ let data = Snowtype.AccountConfirmed(
 
 Setting a `namespace` when generating code for a non-Swift tracker will trigger an error.
 
+### Kotlin package
+
+<AppliesTo feature="snowtype-kotlin-package-and-visibility" />
+
+The `package` option sets the package that the generated Kotlin file declares. Without it, the package is `Snowtype`. It applies to both the `snowplow-android-tracker` and `kotlin-multiplatform` targets.
+
+The value must be Kotlin identifiers separated by dots. Hard keywords such as `object` or `in` aren't allowed as identifiers.
+
+```json title="snowtype.config.json"
+{
+    "tracker": "snowplow-android-tracker",
+    "language": "kotlin",
+    "outpath": "./app/src/main/java/com/example/tracking",
+    "package": "com.example.tracking"
+}
+```
+
+The generated file then starts with:
+
+```kotlin
+package com.example.tracking
+```
+
+### Kotlin visibility
+
+<AppliesTo feature="snowtype-kotlin-package-and-visibility" />
+
+Set `internal` to `true` to declare every top-level declaration in the generated Kotlin file `internal`, including classes, enums, and event specification helpers. The generated code is then only visible inside the module it's generated into. Without the option, the declarations are public. It applies to both the `snowplow-android-tracker` and `kotlin-multiplatform` targets.
+
+```json title="snowtype.config.json"
+{
+    "tracker": "snowplow-android-tracker",
+    "language": "kotlin",
+    "outpath": "./app/src/main/java/snowtype",
+    "internal": true
+}
+```
+
+```kotlin
+internal data class Login(
+    // ...
+)
+
+internal fun Login.toUserLogInSpec(
+    entityUserAuthentication: UserAuthentication,
+    entityUser: User? = null
+) : SelfDescribing {
+    // ...
+}
+```
+
 ## Full configuration type
 
 For TypeScript users, this is the complete type definition for the configuration file:
@@ -313,13 +373,16 @@ type SnowtypeConfig = {
         | "@snowplow/node-tracker"
         | "@snowplow/react-native-tracker"
         | "snowplow-android-tracker"
+        | "kotlin-multiplatform"
         | "snowplow-ios-tracker"
         | "snowplow-golang-tracker"
         | "snowplow-flutter-tracker"
-        | "snowplow-java-tracker";
+        | "snowplow-java-tracker"
+        | "google-tag-manager";
     language:
         | "typescript"
         | "javascript"
+        | "javascript-gtm"
         | "kotlin"
         | "swift"
         | "go"
@@ -334,6 +397,8 @@ type SnowtypeConfig = {
     repositories?: string[];
     localDataProducts?: string[];
     namespace?: string;
+    package?: string;
+    internal?: boolean;
     options?: {
         commands: {
             generate?: {
@@ -341,6 +406,7 @@ type SnowtypeConfig = {
                 validations?: boolean;
                 disallowDevSchemas?: boolean;
                 deprecateOnlyOnProdAvailableUpdates?: boolean;
+                qualifiedTypeNames?: boolean;
             };
             update?: {
                 regenerateOnUpdate?: boolean;

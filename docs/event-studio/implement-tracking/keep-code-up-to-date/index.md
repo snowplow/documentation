@@ -16,7 +16,7 @@ When generating code for data structures and Iglu Central schemas, the version n
 
 ```json title="snowtype.config.json"
 {
-  "orgId": "your-org-id",
+  "organizationId": "your-org-id",
   "tracker": "@snowplow/browser-tracker",
   "language": "typescript",
   "outpath": "./src/tracking/snowplow",

@@ -83,5 +83,5 @@ export const versions = {
 
   // Developer tools
   snowplowCli: '0.5.0',
-  snowtype: '0.21.0',
+  snowtype: '0.23.0',
 }

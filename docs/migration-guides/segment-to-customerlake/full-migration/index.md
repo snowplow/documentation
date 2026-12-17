@@ -8,6 +8,8 @@ date: "2026-12-02"
 content_type: how-to
 ---
 
+import SetUpIdentities from '@site/docs/reusable/customerlake-migration/_set-up-identities.md';
+
 This is Part 2 of the [Segment to Snowplow and Databricks CustomerLake migration](/docs/migration-guides/segment-to-customerlake/index.md). It replaces your Segment tracking with native Snowplow tracking. At the end of it, nothing depends on Segment and you can switch it off.
 
 Native tracking gives each of your custom events its own schema, with all its properties, and [entities](/docs/fundamentals/entities/index.md) you can reuse across events. It also removes the limits of the Segment adapter, which only works while Segment is running and doesn't copy custom properties.
@@ -72,16 +74,7 @@ Use this table to carry your Segment identity resolution settings across:
 
 Each identifier also has a [time to live](/docs/identities/concepts/time-to-live/index.md). A value that hasn't appeared in an event for 180 days is removed by default. Change this for each identifier if your users return less often.
 
-To set up Identities:
-
-1. In [Snowplow Console](https://console.snowplowanalytics.com), select **Identities** in the sidebar, then **Configure for** your pipeline. See [Configure and manage Identities](/docs/identities/configuration/index.md).
-2. Console opens with five identifiers already filled in. Adjust them using the table, and select **Add identifier** for any others. Read [Choosing identifiers](/docs/identities/configuration/choosing-identifiers/index.md) first, because your choice affects resolution quality and cost.
-3. Install the [Identities dbt package](/docs/modeling-your-data/modeling-your-data-with-dbt/dbt-models/dbt-identities-data-model/index.md). It supports Databricks and builds the identity mapping tables.
-4. In CustomerLake, key the customer entity on the Snowplow ID in place of `stitched_user_id`.
-
-![Snowplow Console, the Configure identities page with five identifiers filled in, user_id marked as unique, and a time to live of 180 days on each](images/console-identities-configure.png)
-
-*Identities in Console, with the five default identifiers and a 180-day time to live on each.*
+<SetUpIdentities />
 
 ### Move destinations and switch off Segment
 

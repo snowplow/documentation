@@ -80,6 +80,7 @@ Snowtype generates code for the following Snowplow trackers:
 | [JavaScript](/docs/sources/web-trackers/index.md)               | JavaScript             |
 | [iOS](/docs/sources/mobile-trackers/index.md)                   | Swift                  |
 | [Android](/docs/sources/mobile-trackers/index.md)               | Kotlin                 |
+| Kotlin Multiplatform, without a tracker                         | Kotlin                 |
 | [React Native](/docs/sources/react-native-tracker/index.md)     | TypeScript             |
 | [Flutter](/docs/sources/flutter-tracker/index.md)               | Dart                   |
 | [Node.js](/docs/sources/node-js-tracker/index.md)               | TypeScript, JavaScript |

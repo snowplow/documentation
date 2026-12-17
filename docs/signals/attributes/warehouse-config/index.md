@@ -164,3 +164,19 @@ sp_signals.publish([attribute_group])
 To read the synced values in your application, add the attribute group to a [service](/docs/signals/applications/services/index.md), then [retrieve the attributes](/docs/signals/applications/retrieve-attributes/index.md).
 
 To understand why the same definition runs in both the streaming and batch engines, see [Signals vs a feature store](https://signals.snowplow.io/evaluate/feature-stores?utm_source=docs.snowplow.io&utm_medium=referral) on the Signals site.
+
+## Change a published warehouse attribute group
+
+To change a published warehouse attribute group, [publish a new version](/docs/signals/publish/index.md#publish-a-new-version). Signals backfills only the fields you add or whose type you change. If you change the table, timestamp column, attribute key, or TTL, it backfills every field.
+
+### Remove a field
+
+Removing a field doesn't delete its stored values, and they might not expire on their own. To delete them, for example because they contain personal data, unpublish every version that has the field, then [purge the stored data](/docs/signals/publish/index.md#purge-an-attribute-group-versions-stored-data) of those versions.
+
+If a column becomes `NULL`, Signals keeps the last value. To clear it, write a replacement value.
+
+### Change how a column is calculated
+
+Update the timestamp column on every row you recalculate. Signals picks up the new values at the next sync, and you don't need a new version.
+
+If you can't update the timestamps, write the new values to a new column, and use that column in a new version.

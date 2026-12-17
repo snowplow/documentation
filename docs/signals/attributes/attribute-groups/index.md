@@ -113,6 +113,8 @@ my_attribute_group = StreamAttributeGroup(
 </TabItem>
 </Tabs>
 
+If another published attribute group contains an identical attribute, it gets the backfilled history too.
+
 Attribute groups keyed on `snowplow_id` can't use backfill.
 
 ### Add attributes
@@ -176,6 +178,8 @@ For stream attribute groups, data retention is controlled by the [period](/docs/
 For warehouse attribute groups, TTL is configured at the group level. The default is 365 days.
 
 When an attribute has not been updated for its defined TTL, its value is deleted: fetching it will return a `None` value. If Signals then processes a new event that updates the attribute, or syncs new data from the warehouse, the expiration timer is reset.
+
+If you remove a field from a warehouse attribute group, don't rely on the TTL to delete its values. See [Remove a field](/docs/signals/attributes/warehouse-config/index.md#remove-a-field).
 
 Choose a TTL based on how long your application uses the value after the profile's last event:
 

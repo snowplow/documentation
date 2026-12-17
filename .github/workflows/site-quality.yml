@@ -1,9 +1,10 @@
 name: Site quality checks
 
 # Stylelint, axe accessibility checks, and visual regression screenshots for
-# the docs site. Stylelint blocks merges. Axe and visual regression report
-# problems without blocking: axe still flags upstream DocSearch markup, and
-# visual diffs need a human to judge them.
+# the docs site, plus a check that utils/site-urls.mjs maps source files to the
+# pages the build makes. Stylelint and the page URL check block merges. Axe and
+# visual regression report problems without blocking: axe still flags upstream
+# DocSearch markup, and visual diffs need a human to judge them.
 
 on:
   pull_request:
@@ -16,6 +17,8 @@ on:
       - 'yarn.lock'
       - 'quality/**'
       - 'stylelint.config.mjs'
+      - 'utils/site-urls.mjs'
+      - 'utils/check-page-urls.mjs'
   workflow_dispatch:
 
 permissions:
@@ -75,6 +78,9 @@ jobs:
 
       - name: Build this branch
         run: NODE_OPTIONS='--max-old-space-size=4096' yarn build
+
+      - name: Page URLs match the build
+        run: yarn check:page-urls
 
       - name: Accessibility (axe)
         continue-on-error: true

@@ -83,7 +83,7 @@ One docs plugin serves every `/docs/` page, so URLs don't depend on the navigati
 2. **Forced redirects** via `findForcedRedirect(pathname)`, checked before asset fetch, returns 301 on match
 3. **Fallback redirects** via `findFallbackRedirect(pathname)`, checked only after a 404
 
-Both redirect tiers are defined in `worker/redirects.js`. `move.sh` appends to it automatically.
+Both redirect tiers are defined in `worker/redirects.js`. `move.sh` appends to it automatically. `utils/site-urls.mjs` follows redirects in the same order as the Worker, so `yarn check:redirects` can test that every page on `main` still resolves. Change both together.
 
 Merged pages use forced redirects. When two pages are merged, the old page stays as a `type: link` stub so the sidebar still lists the topic in its old place, and a forced rule sends both the old URL and its `.md` copy to the merged page. Forced rules run before the asset fetch, so the stub page is never served in production.
 

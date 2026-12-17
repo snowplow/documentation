@@ -9,6 +9,7 @@ This guide covers how to write and edit documentation in this repo. For how the 
   - [Add a new page or section](#add-a-new-page-or-section)
   - [Move a page](#move-a-page)
   - [Delete a page](#delete-a-page)
+  - [Check your redirects](#check-your-redirects)
   - [Document a new version of a versioned component](#document-a-new-version-of-a-versioned-component)
 - [Write content](#write-content)
   - [Add a link to another page](#add-a-link-to-another-page)
@@ -102,6 +103,16 @@ Rules for using this script:
 If you're removing a page entirely, delete its folder and add a 301 redirect rule to `worker/redirects.js` pointing the old URL to the closest replacement page.
 
 If you want to keep the content reachable but hide it from the sidebar and search engines, set `sidebar_custom_props.hidden: true` in its `index.md` — see [Mark a page as outdated, hidden, or noindex](#mark-a-page-as-outdated-hidden-or-noindex).
+
+### Check your redirects
+
+Every page on `main` must still resolve after your change, either as a page or through a redirect rule. Run this before you push:
+
+```bash
+yarn check:redirects
+```
+
+`yarn check:redirects` lists each page that no longer resolves. For each page that has no redirect rule, it prints the rule to add to `fallbackRules`. The suggested target is the page's new URL if you moved it, or its nearest parent page if you deleted it. Change the target if a closer page exists. The `check-redirects` workflow runs the same check on every pull request.
 
 ### Document a new version of a versioned component
 

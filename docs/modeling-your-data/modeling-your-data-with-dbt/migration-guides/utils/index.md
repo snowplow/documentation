@@ -9,12 +9,12 @@ content_type: how-to
 
 ### Upgrading to 1.2.0
 
-Snowplow Utils 1.2.0 extends `require-dbt-version` to `[">=1.10.6", "<3.0.0"]` to unblock dbt v2 (Fusion) installation for downstream Snowplow packages, and updates macro argument schema types (`list[any]`, `dict[string, any]`) in `macros/utils/schema.yml` to eliminate Fusion `dbt1506` schema warnings.
+Snowplow Utils 1.2.0 extends `require-dbt-version` to `[">=1.10.6", "<3.0.0"]` to unblock dbt Fusion (2.x) installation for downstream Snowplow packages, and updates macro argument schema types (`list[any]`, `dict[string, any]`) in `macros/utils/schema.yml` to eliminate Fusion `dbt1506` schema warnings.
 
 Update `snowplow/snowplow_utils` to `1.2.0` in `packages.yml` and run `dbt deps`. No full refresh or model changes are required.
 
-:::warning[Databricks Hive Metastore on dbt v2]
-Do not run Databricks `hive_metastore` or `spark_catalog` deployments on dbt v2 (Fusion). Fusion metadata discovery can miss existing incremental manifests on Hive Metastore and rewind checkpoints. The runtime `on-run-start` safety guard lives in downstream packages such as `snowplow_unified`, not in `snowplow_utils`. Keep legacy Hive Metastore deployments on dbt Core 1.x or migrate to Unity Catalog before adopting dbt v2.
+:::warning[Databricks Hive Metastore on dbt Fusion]
+Do not run Databricks `hive_metastore` or `spark_catalog` deployments on dbt Fusion (2.x). Fusion metadata discovery can miss existing incremental manifests on Hive Metastore and rewind checkpoints. The runtime `on-run-start` safety guard lives in downstream packages such as `snowplow_unified`, not in `snowplow_utils`. Keep legacy Hive Metastore deployments on dbt Core 1.x or migrate to Unity Catalog before adopting dbt Fusion.
 :::
 
 ### Upgrading to 1.1.1

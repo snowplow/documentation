@@ -71,8 +71,8 @@ Since there are many different situations, we've created the following table to 
 | Events land in default `atomic` schema      | `snowplow__databricks_catalog = '\{name_of_catalog}'`                                                  | Nothing needed                                  | `snowplow__databricks_catalog = 'atomic'`                                                             |
 | Events land in custom schema (not `atomic`) | `snowplow__atomic_schema = '\{name_of_schema}'`  `snowplow__databricks_catalog = '\{name_of_catalog}'` | `snowplow__atomic_schema = '\{name_of_schema}'` | `snowplow__atomic_schema = '\{name_of_schema}'`  `snowplow__databricks_catalog = '\{name_of_schema}'` |
 
-:::warning[Databricks on dbt v2 (Fusion)]
-Running Snowplow dbt packages on dbt v2 (Fusion) with Databricks requires Unity Catalog. Set both `catalog` in `profiles.yml` and `snowplow__databricks_catalog` in `dbt_project.yml` to a Unity Catalog name. Deployments using `hive_metastore` or `spark_catalog` must remain on dbt Core 1.x.
+:::warning[Databricks on dbt Fusion (2.x)]
+Running Snowplow dbt packages on dbt Fusion (2.x) with Databricks requires Unity Catalog. Set both `catalog` in `profiles.yml` and `snowplow__databricks_catalog` in `dbt_project.yml` to a Unity Catalog name. Deployments using `hive_metastore` or `spark_catalog` must remain on dbt Core 1.x.
 :::
 
 #### Optimization of models

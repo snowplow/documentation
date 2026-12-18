@@ -13,21 +13,20 @@ import TabItem from '@theme/TabItem';
 
 ### Upgrading to 1.1.0
 
-Snowplow Unified Digital 1.1.0 adds dbt v2 (Fusion) support for Snowflake, BigQuery, and Databricks Unity Catalog. Existing dbt Core 1.x deployments on those warehouses do not require a full refresh or table rebuild; dbt v2 resumes incrementally from existing derived tables and `snowplow_unified_incremental_manifest` checkpoints.
+Snowplow Unified Digital 1.1.0 adds dbt Fusion (2.x) support for Snowflake, BigQuery, and Databricks Unity Catalog. Existing dbt Core 1.x deployments on those warehouses do not require a full refresh or table rebuild; dbt Fusion resumes incrementally from existing derived tables and `snowplow_unified_incremental_manifest` checkpoints.
+
+dbt Fusion support depends on your warehouse:
+
+- Snowflake, BigQuery, and Databricks Unity Catalog: supported on dbt Core 1.10.6+ and dbt Fusion (2.x)
+- Redshift, PostgreSQL, Apache Spark, and Databricks workspaces using `hive_metastore` or `spark_catalog`: supported on dbt Core 1.x only (migrate Databricks to Unity Catalog before adopting dbt Fusion)
 
 To upgrade your project:
 
-- Update `snowplow/snowplow_unified` to `1.1.0` and `snowplow/snowplow_utils` to `>=1.2.0` in `packages.yml`, then run `dbt deps`
-- On Snowflake, BigQuery, or Databricks Unity Catalog, you can run on either dbt Core 1.10.6+ or dbt v2 (Fusion)
-- On Redshift, PostgreSQL, Apache Spark, or Databricks workspaces using `hive_metastore` or `spark_catalog`, remain on dbt Core 1.x (or migrate Databricks to Unity Catalog before adopting dbt v2)
+1. Update `snowplow/snowplow_unified` to `1.1.0` and `snowplow/snowplow_utils` to `>=1.2.0` in `packages.yml`, then run `dbt deps`.
+2. On Databricks with dbt Fusion, set `catalog` in your Databricks target in `profiles.yml` and `snowplow__databricks_catalog` in `dbt_project.yml` to your Unity Catalog name, and confirm that no model-level `+database` override or custom `generate_database_name` macro resolves `snowplow_unified` models or `snowplow_unified_incremental_manifest` to `hive_metastore` or `spark_catalog`.
+3. Run your normal incremental dbt command.
 
-On Databricks with dbt v2, configure Unity Catalog for both source and destination tables:
-
-- Set `catalog` in your Databricks target in `profiles.yml` to your Unity Catalog name
-- Set `snowplow__databricks_catalog` in `dbt_project.yml` to your source Unity Catalog name
-- Confirm that no model-level `+database` override or custom `generate_database_name` macro resolves `snowplow_unified` models or `snowplow_unified_incremental_manifest` to `hive_metastore` or `spark_catalog`
-
-Unified Digital 1.1.0 includes an `on-run-start` safety guard (`snowplow_unified.check_dbt_v2_support`) that stops incompatible dbt v2 runs before modifying warehouse tables:
+Unified Digital 1.1.0 includes an `on-run-start` safety guard (`snowplow_unified.check_dbt_v2_support`) that stops incompatible dbt Fusion runs before modifying warehouse tables:
 
 - `Snowplow Error: dbt v2 (Fusion) is not currently supported by snowplow_unified on '<target>'`: switch this target back to dbt Core 1.x
 - `Snowplow Error: dbt v2 (Fusion) is only supported on Databricks with Unity Catalog in snowplow_unified`: set both `catalog` in `profiles.yml` and `snowplow__databricks_catalog` in `dbt_project.yml` to a Unity Catalog name and remove any `+database` override pointing to `hive_metastore` or `spark_catalog`, or continue running on dbt Core 1.x

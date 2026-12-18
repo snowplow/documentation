@@ -70,11 +70,11 @@ Snowplow maintains two active release lines:
 For users upgrading from v0.x to v1.x, see our [migration guides](/docs/modeling-your-data/modeling-your-data-with-dbt/migration-guides/unified/index.md#upgrading-to-100)
 
 
-### dbt v2 (Fusion) support
+### dbt Fusion (2.x) support
 
-Snowplow Unified Digital 1.1.0 supports dbt v2 (Fusion) on Snowflake, BigQuery, and Databricks Unity Catalog, with in-place incremental continuity from dbt Core 1.x tables and manifests. Snowplow Utils 1.2.0 extends `require-dbt-version` to `<3.0.0` to unblock dbt v2 installation.
+Snowplow Unified Digital 1.1.0 supports dbt Fusion (2.x) on Snowflake, BigQuery, and Databricks Unity Catalog, with in-place incremental continuity from dbt Core 1.x tables and manifests. Snowplow Utils 1.2.0 extends `require-dbt-version` to `<3.0.0` to unblock dbt Fusion installation.
 
-Redshift, PostgreSQL, Apache Spark, and Databricks deployments using `hive_metastore` or `spark_catalog` require dbt Core 1.x. Other Snowplow dbt packages remain on dbt Core 1.x while dbt v2 validation rolls out across the remaining packages. See the [Unified Digital migration guide](/docs/modeling-your-data/modeling-your-data-with-dbt/migration-guides/unified/index.md#upgrading-to-110) for upgrade requirements and safety checks.
+Redshift, PostgreSQL, Apache Spark, and Databricks deployments using `hive_metastore` or `spark_catalog` require dbt Core 1.x. Other Snowplow dbt packages require dbt Core 1.x. See the [Unified Digital migration guide](/docs/modeling-your-data/modeling-your-data-with-dbt/migration-guides/unified/index.md#upgrading-to-110) for upgrade requirements and safety checks.
 
 The supported data warehouses per version can be seen below:
 

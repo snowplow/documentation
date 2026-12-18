@@ -12,7 +12,7 @@ content_type: reference
 Signals experiments are in preview. The browser plugin's experiments API can change between versions.
 :::
 
-The experiments functions are exported from `@snowplow/signals-browser-plugin`, and the React hook from `@snowplow/signals-browser-plugin/react`. To set them up, follow the [quickstart](/docs/signals/applications/experiments/index.md).
+Functions are exported from `@snowplow/signals-browser-plugin`, and the React hook from `@snowplow/signals-browser-plugin/react`. For setup, see the [quickstart](/docs/signals/applications/experiments/index.md).
 
 ## Parameters
 
@@ -60,18 +60,18 @@ The plugin also exports the TypeScript types `ExperimentsConfiguration`, `Initia
 
 ### React hook
 
-`useExperimentVariant(name)` returns the experiment's state for the current user, and re-renders the component when it changes. It needs React 18 or later.
+`useExperimentVariant(name)` returns the experiment's state and re-renders when it changes. Requires React 18 or later.
 
 | Property | Type | Description |
 | --- | --- | --- |
 | `variant` | `string \| null` | The value of `getExperimentVariant(name)` |
 | `loading` | `boolean` | The value of `isLoadingExperiment(name)` |
 
-On the server, the hook returns `{ variant: null, loading: true }`. It only works with the plugin installed from npm, not with a plugin loaded from the CDN with `sp.js`.
+On the server, it returns `{ variant: null, loading: true }`. It works only with the npm package, not the `sp.js` CDN plugin.
 
 ### Tracked event
 
-`getExperimentVariant()` and `useExperimentVariant()` track an `experiment_exposure` [self-describing event](/docs/fundamentals/events/index.md#self-describing-events) the first time they return a variant on each page view, except for a finished experiment's served variant and for overrides. They track it with the tracker that loaded the experiments. When the plugin decided entry in the browser, this event is what enters the user in Signals.
+`getExperimentVariant()` and `useExperimentVariant()` track an `experiment_exposure` [self-describing event](/docs/fundamentals/events/index.md#self-describing-events) the first time they return a variant on each page view, except for a finished experiment's served variant and for overrides. The tracker that loaded the experiments sends it. When the browser decides entry, this event enters the user in Signals.
 
 {/* TODO: switch this table to the SchemaProperties component once the schema is published to Iglu Central. */}
 
@@ -119,7 +119,7 @@ onExperimentsChange(renderHeader);
 
 ## Errors
 
-The plugin never throws from these functions. It logs these messages to the browser console:
+These functions never throw. They log these messages to the browser console:
 
 | Message | Level | Cause |
 | --- | --- | --- |

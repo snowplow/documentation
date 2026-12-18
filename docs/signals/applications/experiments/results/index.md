@@ -12,7 +12,7 @@ content_type: how-to
 Signals experiments are in preview. Console screens and behavior can change.
 :::
 
-Signals measures each goal in your warehouse, and shows the results on the experiment's **Results** tab. Goal results update every hour. Signals uses a sequential test, so you can check the results as often as you like.
+Results are calculated in your warehouse and shown on the experiment's **Results** tab. They update every hour. Signals uses a sequential test, so checking often doesn't skew them.
 
 ## Before you begin
 
@@ -24,9 +24,9 @@ You'll need a running, stopped, or finished experiment that users have entered. 
 
 ### Check who entered
 
-Go to **Experiments** and open the experiment. **Users entered** updates live, and **Split** compares each variant's users with its weight.
+Open the experiment. **Users entered** updates live. **Split** compares each variant's users with its weight.
 
-If Console shows **Sample ratio mismatch**, users are being assigned or counted unevenly, for example because a variant fails to render. Console calls no winner until the split is fixed.
+**Sample ratio mismatch** means users are assigned or counted unevenly, for example because a variant fails to render. No winner is called until it's fixed.
 
 ### Read the primary goal
 

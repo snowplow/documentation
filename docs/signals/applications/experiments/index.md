@@ -17,9 +17,9 @@ import TabItem from '@theme/TabItem';
 Signals experiments are in preview. The browser plugin's experiments API can change between versions.
 :::
 
-A Signals experiment is an A/B test that users enter when they meet its entry conditions, such as landing on a sale page. Each user who enters gets one variant, and keeps it while the experiment runs. Your website reads the variant with the Signals browser plugin.
+A Signals experiment is an A/B test that users enter when they meet its conditions, such as landing on a sale page. Each user keeps their variant while the experiment runs. Your website reads it with the Signals browser plugin.
 
-This guide uses an experiment named `free_shipping_banner`, with the variants `control` and `banner`, that users enter when they land on a page under `/sale`.
+The examples use `free_shipping_banner`, with variants `control` and `banner`. Users enter when they land on a page under `/sale`.
 
 ## Before you begin
 
@@ -45,7 +45,7 @@ npm install @snowplow/signals-browser-plugin
 
 ### Load experiments
 
-Add `SignalsPlugin()` to your tracker, then call `loadExperiments()` on every page, right after you create the tracker:
+Add `SignalsPlugin()` to your tracker, then call `loadExperiments()` on every page:
 
 ```javascript
 import { newTracker } from '@snowplow/browser-tracker';
@@ -64,7 +64,7 @@ loadExperiments({ endpoint: '000000000000.signals.snowplowanalytics.com' });
 <Tabs groupId="experiments-framework" queryString>
 <TabItem value="javascript" label="JavaScript" default>
 
-`getExperimentVariant()` returns the user's variant key, or `null` when they aren't in the experiment. Register your render function with `onExperimentsChange()`, so it runs again when the variant arrives:
+`getExperimentVariant()` returns the variant key, or `null` if the user isn't in the experiment. `onExperimentsChange()` reruns your render function when the variant arrives:
 
 ```javascript
 import {
@@ -91,7 +91,7 @@ onExperimentsChange(renderHeader);
 </TabItem>
 <TabItem value="react" label="React">
 
-`useExperimentVariant()` returns the variant, and re-renders when it arrives. It needs React 18 or later. Create the tracker and call `loadExperiments()` outside your components.
+`useExperimentVariant()` returns the variant and re-renders when it arrives. Requires React 18 or later. Call `loadExperiments()` outside your components.
 
 ```jsx
 import { useExperimentVariant } from '@snowplow/signals-browser-plugin/react';
@@ -107,15 +107,15 @@ function Header() {
 </TabItem>
 </Tabs>
 
-Reading the variant tracks an `experiment_exposure` event, once per page view. Read it only where the variant is shown, and the same way for every variant, including `control`.
+Reading the variant tracks an `experiment_exposure` event, once per page view. Read it only where the variant shows, and for every variant, including `control`.
 
 To avoid the placeholder, see [Avoid flicker](/docs/signals/applications/experiments/usage/index.md#avoid-flicker).
 
 ### Check that it works
 
-Open a page under `/sale` in a private browser window. You should see your variant without reloading.
+Open a page under `/sale` in a private window. Your variant shows without a reload.
 
-In [Snowplow Inspector](/docs/testing/snowplow-inspector/index.md), look for an `experiment_exposure` event with the experiment name and your variant.
+In [Snowplow Inspector](/docs/testing/snowplow-inspector/index.md), check for an `experiment_exposure` event with your variant.
 
 </Steps>
 
@@ -124,7 +124,7 @@ In [Snowplow Inspector](/docs/testing/snowplow-inspector/index.md), look for an 
 | Console message | Fix |
 | --- | --- |
 | `loadExperiments: no tracker has activated SignalsPlugin` | Add `SignalsPlugin()` to the tracker, and create the tracker before calling `loadExperiments()` |
-| `No domain_userid (anonymous tracking?); no experiments to load` | Expected with [anonymous tracking](/docs/sources/web-trackers/anonymous-tracking/index.md): those users never enter experiments |
+| `No domain_userid (anonymous tracking?); no experiments to load` | Expected with [anonymous tracking](/docs/sources/web-trackers/anonymous-tracking/index.md). Anonymous users don't enter experiments. |
 | `Local evaluation needs browser tracker 4.9.0 or later; Signals decides entry` | Upgrade the browser tracker. Until then, variants show a page later. |
 | `Failed to load experiments` or `Failed to load the experiments config` | Check that `endpoint` is your Signals API URL |
 
@@ -133,7 +133,7 @@ If `getExperimentVariant()` returns `null` with no message, check that:
 * The name matches the experiment's name in Signals exactly, including case
 * The experiment is running
 * You aren't in another running experiment with the same attribute key
-* You meet the entry conditions. Conditions decided by Signals, such as country, show the variant after the visit's first event.
+* You meet the entry conditions. Conditions Signals decides, such as country, apply after the visit's first event.
 * For a `user_id` experiment, your app calls `setUserId()` before `loadExperiments()`
 
 For single-page apps, logged-in users, and testing a variant, see [Use variants in your app](/docs/signals/applications/experiments/usage/index.md).

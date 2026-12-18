@@ -12,9 +12,9 @@ content_type: how-to
 Signals experiments are in preview. Console screens and behavior can change.
 :::
 
-You create and run Signals experiments on the **Experiments** page in Snowplow Console. You don't need an attribute group first: Signals calculates what the entry conditions need while the experiment runs.
+Create and run experiments on the **Experiments** page in Console. No attribute group is needed: Signals calculates the entry conditions while the experiment runs.
 
-This page creates the `free_shipping_banner` experiment from the [quickstart](/docs/signals/applications/experiments/index.md).
+This page creates the `free_shipping_banner` experiment used in the [quickstart](/docs/signals/applications/experiments/index.md).
 
 ## Before you begin
 
@@ -38,7 +38,7 @@ Go to **Experiments** and click **Create experiment**. On the **Setup and traffi
 | **Attribute key** | Who gets a variant and is counted. **Browser** includes everyone. **Logged-in user (user_id)** counts each person once across devices, and only includes [logged-in users](/docs/signals/applications/experiments/usage/index.md#logged-in-users). |
 | **Traffic allocation** | The share of browsers, or logged-in users, the experiment can draw from |
 
-A user is in at most one running experiment per attribute key. Running experiments with the same attribute key never share traffic.
+A user is in at most one running experiment per attribute key.
 
 ### Pick who enters
 
@@ -60,7 +60,7 @@ Limits and notes:
 * **Last N days** history loads from your warehouse when the experiment starts, so these conditions only test "at least"
 * Your own attribute groups can't be unpublished while the experiment runs
 
-**Estimated reach** shows how many users matched the conditions in the last 7 days, and how many would enter each variant in the first week. Console calls a winner only after seven full days, and most goals need thousands of users per variant. If reach is low, widen the conditions or raise the allocation.
+**Estimated reach** shows how many users matched in the last 7 days, and how many would enter each variant in the first week. A winner needs at least seven full days, and most goals need thousands of users per variant. If reach is low, widen the conditions or raise the allocation.
 
 ### Set the variants
 
@@ -78,17 +78,17 @@ On the **Goals** step, add one primary goal, which decides the result, and up to
 
 To count only events soon after exposure, set **Only count events within**.
 
-Console shows how many events matched the goal in the last hour. If it matches nothing, or many events per user, check the event: a goal is usually one action, such as a purchase.
+Console shows how many events matched the goal in the last hour. If it matches nothing, or many events per user, check the event. A goal is usually one action, such as a purchase.
 
 ### Preview each variant
 
 On the **Review** step, click **Save as draft**. Add the code from the **Use it in your app** card to your site.
 
-Open the draft and click **Preview variant** to open your site with a variant forced in your tab. Check every variant, including the control. The link works where your site [allows URL overrides](/docs/signals/applications/experiments/usage/index.md#test-a-variant).
+Open the draft and click **Preview variant** to open your site with a variant forced. Check every variant, including the control. The link works where your site [allows URL overrides](/docs/signals/applications/experiments/usage/index.md#test-a-variant).
 
 ### Start the experiment
 
-Click **Continue editing**, go to **Review**, and click **Start experiment**. Starting reserves the traffic allocation. A running experiment can't be edited, but you can add goals with **Add goal**.
+Click **Continue editing**, go to **Review**, and click **Start experiment**. A running experiment can't be edited, but you can add goals with **Add goal**.
 
 **Users entered** on the **Results** tab updates live. Goal results update every hour.
 
@@ -96,7 +96,7 @@ Click **Continue editing**, go to **Review**, and click **Start experiment**. St
 
 ## Stop, finish, or delete an experiment
 
-Open the experiment and choose an action. Each applies from the user's next page load.
+Open the experiment and choose an action. It applies from each user's next page load.
 
 | Action | What users get | Use it to |
 | --- | --- | --- |

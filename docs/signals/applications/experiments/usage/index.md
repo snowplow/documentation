@@ -12,13 +12,13 @@ content_type: how-to
 Signals experiments are in preview. The browser plugin's experiments API can change between versions.
 :::
 
-These sections build on the [quickstart](/docs/signals/applications/experiments/index.md), and use its `free_shipping_banner` experiment.
+Examples use the `free_shipping_banner` experiment from the [quickstart](/docs/signals/applications/experiments/index.md).
 
 ## Avoid flicker
 
-Only a browser's first page waits for the assignments. Later pages use the previous page's answer, so returning users see their variant on the first render.
+Only a browser's first page waits for assignments. Later pages reuse the previous answer, so returning users see their variant immediately.
 
-While the plugin waits, `isLoadingExperiment(name)` is `true` and `getExperimentVariant(name)` returns `null`. The plugin renders nothing in the meantime. Choose what your app shows:
+While the plugin waits, `isLoadingExperiment(name)` is `true` and `getExperimentVariant(name)` returns `null`. Choose what your app shows:
 
 | Option | How | Trade-off |
 | --- | --- | --- |
@@ -26,13 +26,13 @@ While the plugin waits, `isLoadingExperiment(name)` is `true` and `getExperiment
 | Wait | `await loadExperiments(...)` before rendering | Delays every page by up to `timeoutMs`, including for returning users |
 | Server-rendered | Pass the assignments your server read | No wait. See [Server-rendered pages](/docs/signals/applications/experiments/server-rendering/index.md) |
 
-`isLoadingExperiment()` is also `true` on a new visit's first page for experiments with conditions only Signals decides, such as country, and right after a login in `user_id` experiments.
+`isLoadingExperiment()` is also `true` on a new visit's first page when a condition is decided by Signals, such as country, and right after a login in `user_id` experiments.
 
-The plugin stores assignments in `localStorage` under `sp_signals_experiments`, `sp_signals_experiments_config`, and `sp_signals_experiments_session`. Include them in your consent and privacy notices.
+The plugin stores data in `localStorage` under `sp_signals_experiments`, `sp_signals_experiments_config`, and `sp_signals_experiments_session`. List these keys in your consent and privacy notices.
 
 ## When users enter
 
-The plugin decides most entry conditions in the browser, so users see their variant on the page where they meet them. Signals decides the rest, a second or more after the event.
+The plugin decides most conditions in the browser, so the variant shows on the page where the user qualifies. Signals decides the rest, a second or more later.
 
 | Condition | Decided by | Variant shows |
 | --- | --- | --- |
@@ -42,7 +42,7 @@ The plugin decides most entry conditions in the browser, so users see their vari
 | Your own stream attributes | Browser, when it can calculate them | After the event |
 | Country, region, traffic source type, batch attributes | Signals | After the visit's first event reaches Signals |
 
-For users who enter while on the page, register a listener. It re-renders when the variant arrives:
+To show the variant to users who enter mid-page, register a listener:
 
 ```javascript
 const unsubscribe = onExperimentsChange(renderHeader);
@@ -51,23 +51,23 @@ const unsubscribe = onExperimentsChange(renderHeader);
 unsubscribe();
 ```
 
-`useExperimentVariant()` does this for you.
+The React hook does this automatically.
 
 To leave every entry to Signals, pass `localEvaluation: false` to `loadExperiments()` on every page.
 
 ## Single-page apps
 
 * Call `loadExperiments()` once, at startup. Route changes don't need another call.
-* The plugin follows route changes, and decides page and campaign conditions from the new URL before you track the page view.
-* Track a page view for each route. Signals only sees conditions on page views you track.
+* The plugin detects route changes and checks page and campaign conditions against the new URL.
+* Track a page view for each route. Signals only sees page views you track.
 * Keep the `onExperimentsChange()` listener registered while the app shows the experiment.
 * Track the route's page view before it renders, so its exposure carries that page view's ID.
 
 ## Logged-in users
 
-An experiment keyed by `user_id` follows a person across devices, and only includes logged-in users.
+A `user_id` experiment follows a person across devices, and only includes logged-in users.
 
-* Call [`setUserId()`](/docs/sources/web-trackers/tracking-events/index.md#setuserid) before `loadExperiments()`, and before the events that should enter the user.
+* Call [`setUserId()`](/docs/sources/web-trackers/tracking-events/index.md#setuserid) before `loadExperiments()` and before any event that should enter the user.
 * After a login or logout, call `loadExperiments()` again:
 
 ```javascript
@@ -80,13 +80,13 @@ async function onLogin(user) {
 }
 ```
 
-A user can be in one `domain_userid` experiment and one `user_id` experiment at once. `domain_userid` variants persist through login and logout. `user_id` variants disappear at logout.
+A user can be in one `domain_userid` and one `user_id` experiment at once. `domain_userid` variants survive login and logout. `user_id` variants clear at logout.
 
 Assignments are served without a token, so anyone who knows a `user_id` can read that user's variants. If your `user_id` is guessable, such as an email address, use an opaque ID.
 
 ## Test a variant
 
-Force a variant in your own browser tab. A forced variant doesn't enter your browser or track an exposure.
+Force a variant in your own browser tab. Forced variants don't enter you or track exposures.
 
 ```javascript
 import { overrideExperiment, clearExperimentOverrides } from '@snowplow/signals-browser-plugin';
@@ -96,7 +96,7 @@ overrideExperiment('free_shipping_banner', null); // back to the real assignment
 clearExperimentOverrides(); // clear every override
 ```
 
-To force variants from a link, turn on URL overrides, for example only on staging:
+To force variants from a link, turn on URL overrides, ideally only on staging:
 
 ```javascript
 loadExperiments({
@@ -107,7 +107,7 @@ loadExperiments({
 
 Then open `?sp_experiment=free_shipping_banner:banner`, or click **Preview variant** on the experiment in Console. Leave the variant empty to clear it: `?sp_experiment=free_shipping_banner:`.
 
-The plugin doesn't check variant keys, so a misspelled key shows your default.
+Variant keys aren't validated: a misspelled key shows your default.
 
 For every function and option, see the [API reference](/docs/signals/applications/experiments/reference/index.md).
 

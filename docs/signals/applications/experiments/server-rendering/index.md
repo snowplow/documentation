@@ -12,15 +12,15 @@ content_type: how-to
 Signals experiments are in preview. The browser plugin's experiments API can change between versions.
 :::
 
-On a first visit, the plugin has to load the user's assignments before it can show a variant. If your server renders the page, it can read them while it renders and pass them to `loadExperiments()`. The first page then shows the variant without a placeholder.
+On a first visit, the plugin loads assignments before it can show a variant. A server-rendered page can read them on the server and pass them to `loadExperiments()`, so the first page needs no placeholder.
 
 ## Before you begin
 
 You'll need:
 
 * Experiments set up as in the [quickstart](/docs/signals/applications/experiments/index.md)
-* The tracker's `stateStorageStrategy` set to `cookie` or `cookieAndLocalStorage`, the default, so your server can read the tracker's ID cookie
-* The tracker's `cookieDomain` set, so your server knows the cookie's domain
+* `stateStorageStrategy` set to `cookie` or `cookieAndLocalStorage` (the default), so your server can read the ID cookie
+* `cookieDomain` set on the tracker
 
 ## Pass the assignments from your server
 
@@ -32,7 +32,7 @@ The examples use Node.js with Express and `cookie-parser`, and a tracker created
 
 {/* TODO: once the browser tracker's domainUserId option is released (snowplow/documentation#2123), point to it here instead of writing the _sp_id cookie. */}
 
-Read the `domain_userid` from the tracker's `_sp_id` cookie. On a first visit there's no cookie, so create a UUID and set the cookie yourself. The tracker then uses your ID.
+Read the `domain_userid` from the `_sp_id` cookie. On a first visit, create a UUID and set the cookie. The tracker then uses your ID.
 
 ```javascript
 import { createHash, randomUUID } from 'node:crypto';
@@ -61,11 +61,11 @@ function domainUserIdFor(req, res) {
 * Don't make the cookie `HttpOnly`: the tracker has to read it.
 * Don't set the cookie while the tracker uses [anonymous tracking](/docs/sources/web-trackers/anonymous-tracking/index.md), for example before consent.
 
-The cookie format is internal to the tracker, and matches browser tracker 4.10. See [the `_sp_id` cookie](/docs/sources/web-trackers/cookies-and-local-storage/index.md#domain-id-cookie-_sp_id).
+The cookie format is internal to the tracker and matches browser tracker 4.10. See [the `_sp_id` cookie](/docs/sources/web-trackers/cookies-and-local-storage/index.md#domain-id-cookie-_sp_id).
 
 ### Read the assignments on the server
 
-Request the assignments and the entry conditions from your Signals API URL. Neither needs a token. Add `user_id` when the user is logged in.
+Request the assignments and entry conditions from your Signals API URL. No token needed. Add `user_id` for logged-in users.
 
 ```javascript
 const SIGNALS_API = 'https://000000000000.signals.snowplowanalytics.com';
@@ -86,11 +86,11 @@ async function readExperiments({ domainUserId, userId }) {
 }
 ```
 
-Reading the assignments enters the user into experiments whose conditions already hold, so only read them for visitors you track: not for bots, and not before consent. If a request fails, leave that option out, and the plugin loads it in the browser.
+Reading assignments enters the user into experiments whose conditions already hold. Only read them for visitors you track: not bots, and not before consent. If a request fails, omit that option and the plugin loads it in the browser.
 
 ### Pass them to the plugin
 
-Embed the result in the page, and pass it to `loadExperiments()`:
+Embed the result in the page and pass it to `loadExperiments()`:
 
 ```javascript
 loadExperiments({
@@ -100,11 +100,11 @@ loadExperiments({
 });
 ```
 
-The plugin uses them for the first page only, and only if the tracker's `domain_userid` and `user_id` match. With React, `useExperimentVariant()` returns `loading: true` on the server, and shows the variant on the first render after hydration.
+The plugin uses them for the first page only, and only if the tracker's `domain_userid` and `user_id` match. In React, the hook returns `loading: true` on the server and shows the variant after hydration.
 
 ### Check the first visit
 
-Open the page in a private browser window, and check that:
+Open the page in a private window and check that:
 
 * The variant, or your default, shows without a placeholder
 * The page doesn't request `/api/v1/experiments?domain_userid=…` or `/api/v1/experiments/browser_config`

@@ -16,7 +16,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      pull-requests: write
+      issues: write # flag the branch for a person to open the PR
+      pull-requests: read # check for an open PR from the branch
 
     steps:
     - name: Checkout
@@ -35,16 +36,43 @@ jobs:
         pip install -r utils/dbt_docs/requirements.txt
         python utils/dbt_docs/get_dbt_package_versions.py 'Bearer ${{ secrets.GITHUB_TOKEN }}'
 
-    - name: Create Pull Request
-      uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
-      with:
-        title: '[Auto-Generated] Update dbt reference docs'
-        branch: dbt-reference-docs
-        branch-suffix: random
-        delete-branch: true
-        reviewers: teodorionita
-        assignees: teodorionita
-        body: |
-            Update auto-generated dbt docs. Note this is an auto-generated PR from a github action, see the action or utils/dbt_docs for further information.
-        add-paths: |
-          ./src/dbtVersions.js
+    - name: Push the docs branch and flag it
+      # Actions may not open PRs (HCSEC-2026-64, ITSM-4191), so a person opens it from the link.
+      # The branch name is fixed: each week's run replaces the last, so an
+      # open PR from it picks up the new docs, and one issue is enough.
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |
+        set -euo pipefail
+        if git diff --quiet -- src/dbtVersions.js; then
+          echo "dbt docs unchanged."
+          exit 0
+        fi
+        branch=dbt-reference-docs
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git checkout -B "$branch"
+        git add src/dbtVersions.js
+        git commit -m "Update auto-generated dbt reference docs"
+        git push --force origin "$branch"
+        if [ -n "$(gh pr list --head "$branch" --state open --json number --jq '.[0].number')" ]; then
+          echo "The open PR from $branch now has this week's docs."
+          exit 0
+        fi
+        issue_title="[Auto-Generated] Open the dbt reference docs PR"
+        title='[Auto-Generated] Update dbt reference docs'
+        url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/main...${branch}?expand=1&title=$(jq -rn --arg t "$title" '$t|@uri')"
+        {
+          echo "### Open the PR"
+          echo ""
+          echo "The branch is pushed. [Open the PR]($url) and paste the description below."
+          echo ""
+          echo '````markdown'
+          echo "Update auto-generated dbt docs. See the update-dbt-docs workflow or utils/dbt_docs."
+          echo '````'
+        } >> "$GITHUB_STEP_SUMMARY"
+        echo "::notice title=Open the PR::$url"
+        if [ -z "$(gh issue list --state open --search "in:title \"$issue_title\"" --json number --jq '.[0].number')" ]; then
+          gh issue create --title "$issue_title" --assignee teodorionita \
+            --body "The weekly docs run pushed \`$branch\`. [Open the PR]($url). Later runs update the same branch, so one PR covers them."
+        fi

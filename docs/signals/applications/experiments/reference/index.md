@@ -135,9 +135,9 @@ These functions never throw. They log these messages to the browser console:
 
 ## Version applicability
 
-{/* TODO: add <AppliesTo> once the plugin release with experiments is published and the component is in src/componentVersions.js. Confirm the version: 0.4.0-rc.1 has experiments without localEvaluation, initialAssignments, initialConfig, or isLoadingExperiment(). */}
+{/* TODO: add <AppliesTo> once the plugin release with experiments is published and the component is in src/componentVersions.js. */}
 
-Experiments need version 0.4.0 or later of the Signals browser plugin, and version 4.9.0 or later of the browser tracker.
+Experiments need version 0.4.0-rc.2 or later of the Signals browser plugin, and version 4.9.0 or later of the browser tracker.
 
 ```mdx-code-block
 import SignalsFreeTier from "@site/docs/reusable/signals-free-tier/_index.md"

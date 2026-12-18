@@ -35,12 +35,10 @@ You'll need:
 
 ### Install the plugin
 
-{/* TODO: confirm the version that ships browser entry and server-rendered pages before release. 0.4.0-rc.1 has experiments without them. */}
-
-Install the [Signals browser plugin](https://www.npmjs.com/package/@snowplow/signals-browser-plugin), version 0.4.0 or later:
+Install version 0.4.0-rc.2 of the [Signals browser plugin](https://www.npmjs.com/package/@snowplow/signals-browser-plugin):
 
 ```bash
-npm install @snowplow/signals-browser-plugin
+npm install @snowplow/signals-browser-plugin@0.4.0-rc.2
 ```
 
 ### Load experiments

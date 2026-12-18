@@ -31,7 +31,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      pull-requests: write
     steps:
     - name: Checkout code
       uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
@@ -46,23 +45,33 @@ jobs:
       run: |
         bash .github/scripts/update_versions.sh ${{ github.event.inputs.package_name }} ${{ github.event.inputs.version }}
 
-    - name: Get Users Username
-      id: get_username
-      uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
-      with:
-        github-token: ${{ secrets.GITHUB_TOKEN }}
-        script: |
-          const { data } = await github.rest.users.getByUsername({
-            username: '${{ github.actor }}'
-          });
-
-    - name: Create Pull Request
-      uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
-      with:
-        token: ${{ secrets.GITHUB_TOKEN }}
-        branch: Release/${{ github.event.inputs.package_name }}/${{ github.event.inputs.version }}
-        base: main
-        title: "Release ${{ github.event.inputs.package_name }} version ${{ github.event.inputs.version }}"
-        body: |
-          This pull request is automatically generated to release version ${{ github.event.inputs.version }} of package ${{ github.event.inputs.package_name }}.
-        reviewers: ${{ steps.get_username.outputs.result }}
+    - name: Push the release branch and link to open the PR
+      # Actions may not open PRs (HCSEC-2026-64, ITSM-4191), so a person opens it from the link.
+      env:
+        PACKAGE: ${{ github.event.inputs.package_name }}
+        VERSION: ${{ github.event.inputs.version }}
+      run: |
+        set -euo pipefail
+        branch="Release/$PACKAGE/$VERSION"
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git checkout -B "$branch"
+        git add -A
+        if git diff --cached --quiet; then
+          echo "Nothing changed, so there is nothing to release."
+          exit 0
+        fi
+        git commit -m "Release $PACKAGE version $VERSION"
+        git push --force origin "$branch"
+        title="Release $PACKAGE version $VERSION"
+        url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/main...${branch}?expand=1&title=$(jq -rn --arg t "$title" '$t|@uri')"
+        {
+          echo "### Open the PR"
+          echo ""
+          echo "The branch is pushed. [Open the PR]($url) and paste the description below."
+          echo ""
+          echo '````markdown'
+          echo "This pull request releases version $VERSION of package $PACKAGE."
+          echo '````'
+        } >> "$GITHUB_STEP_SUMMARY"
+        echo "::notice title=Open the PR::$url"

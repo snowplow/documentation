@@ -83,8 +83,29 @@ Access the Signals controller with `tracker.signals`, or `tracker.getSignals()` 
 The tracker subscribes to interventions using the session identifiers. It doesn't subscribe when:
 * Session tracking is disabled
 * The tracker hasn't tracked an event in the current session yet
+* User anonymization is on
 
 Requests go straight from the app to Signals, without cookies or caching.
+
+## Reach users when the app is in the background
+
+The tracker's intervention subscription closes when the app moves to the background, and reopens when it returns to the foreground. Signals doesn't keep interventions for a closed subscription or send them again when it reopens, so the tracker never receives an intervention that triggers while the app is in the background.
+
+To act on those interventions, [forward them](/docs/signals/applications/forward-interventions/index.md) to a webhook you own, and send a push notification from there:
+
+1. When the app registers for push notifications, store its push token in your back end against `tracker.session.userId`. This is the value of the `client_session_user_id` attribute key, and it only changes if the app is reinstalled.
+2. Target the intervention at the `client_session_user_id` attribute key, and request a webhook destination as described in [Forward interventions](/docs/signals/applications/forward-interventions/index.md).
+3. In the webhook, filter interventions by `name` and by `attributeKey.name` set to `client_session_user_id`, look up the push token for `attributeKey.id`, and send the notification through your push provider, such as Apple Push Notification service or Firebase Cloud Messaging.
+
+Sending push notifications from forwarded interventions requires [user anonymization](/docs/sources/mobile-trackers/anonymous-tracking/index.md) to be off. When anonymization is on, events carry a placeholder `userId` instead of the real one.
+
+Forwarding sends every triggered intervention, including those the app also receives while it's open. To avoid acting on the same intervention twice, decide which interventions each path handles, for example by their `name`.
+
+Snowplow retries a webhook request after a timeout or a `5xx` response, so the webhook can receive an intervention it already handled. Record the `intervention_id` of each notification you send, and skip a request whose `intervention_id` you've already recorded. See [Forward interventions reference](/docs/signals/applications/forward-interventions/reference/index.md) for how Snowplow handles each response.
+
+:::note[Public preview]
+Intervention forwarding is in public preview. Snowplow deploys it for you after you request it.
+:::
 
 ## Use Signals in your app
 

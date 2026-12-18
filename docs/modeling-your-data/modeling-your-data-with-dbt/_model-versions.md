@@ -12,8 +12,11 @@ import {versions} from '@site/src/componentVersions';
 
 | snowplow-unified version      | dbt versions       | BigQuery | Databricks | Redshift | Snowflake | Postgres | Spark |
 | ----------------------------- | ------------------ | :------: | :--------: | :------: | :-------: | :------: | :---: |
-| {versions.dbtSnowplowUnified} | >=1.10.6 to \<2.0.0 |    ✅     |     ✅      |    ✅     |     ✅     |    ✅     |   ✅   |
+| {versions.dbtSnowplowUnified} | >=1.10.6 to \<3.0.0 |    ✅     |     ✅      |    ✅     |     ✅     |    ✅     |   ✅   |
+| 1.0.3                         | >=1.10.6 to \<2.0.0 |    ✅     |     ✅      |    ✅     |     ✅     |    ✅     |   ✅   |
 | 0.4.5                         | >=1.6.0 to \<2.0.0 |    ✅     |     ✅      |    ✅     |     ✅     |    ✅     |   ❌   |
+
+On dbt v2 (Fusion), Snowplow Unified Digital 1.1.0 supports BigQuery, Snowflake, and Databricks with Unity Catalog. Redshift, PostgreSQL, Apache Spark, and Databricks deployments using `hive_metastore` or `spark_catalog` require dbt Core 1.x. See the [Unified Digital migration guide](/docs/modeling-your-data/modeling-your-data-with-dbt/migration-guides/unified/index.md#upgrading-to-110) for details.
 
 </TabItem>
 

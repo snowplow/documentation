@@ -6,6 +6,8 @@
   not applied, or is low risk does not lower the rating.
 - The source of docs.snowplow.io, Snowplow's public product documentation, read by customers and prospects.
 - Most of the company has write access, so a reviewer may be the only check on accuracy.
+- Rate each change on what it changes. A person already approves every PR here (the whole repo is a protected
+  path), so that rule is not a reason to raise the rating. A typo or wording fix is Low unless it changes meaning.
 
 ## What a merge to the default branch does
 
@@ -13,7 +15,6 @@
 
 ## Treat as high risk
 
-- Every change: no PR in this repo is auto-approved. A person reviews every merge for accuracy.
 - Product claims, configuration values, schema details and code samples that a customer could copy or rely on.
 - Terminology: check it against `CLAUDE.md` ("Snowplow terminology"). Flag misleading or outdated terms,
   for example "context" instead of "entity", or "unstructured event" instead of "self-describing event".

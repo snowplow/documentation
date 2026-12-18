@@ -11,6 +11,33 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 ```
 
+### Upgrading to 1.1.0
+
+Snowplow Unified Digital 1.1.0 adds dbt Fusion (2.x) support for Snowflake, BigQuery, and Databricks Unity Catalog. Existing dbt Core 1.x deployments on those warehouses do not require a full refresh or table rebuild; dbt Fusion resumes incrementally from existing derived tables and `snowplow_unified_incremental_manifest` checkpoints.
+
+dbt Fusion support depends on your warehouse:
+
+- Snowflake, BigQuery, and Databricks Unity Catalog: supported on dbt Core 1.10.6+ and dbt Fusion (2.x)
+- Redshift, PostgreSQL, Apache Spark, and Databricks workspaces using `hive_metastore` or `spark_catalog`: supported on dbt Core 1.x only (migrate Databricks to Unity Catalog before adopting dbt Fusion)
+
+To upgrade your project:
+
+1. Update `snowplow/snowplow_unified` to `1.1.0` and `snowplow/snowplow_utils` to `>=1.2.0` in `packages.yml`, then run `dbt deps`.
+2. On Databricks with dbt Fusion, set `catalog` in your Databricks target in `profiles.yml` and `snowplow__databricks_catalog` in `dbt_project.yml` to your Unity Catalog name, and confirm that no model-level `+database` override or custom `generate_database_name` macro resolves `snowplow_unified` models or `snowplow_unified_incremental_manifest` to `hive_metastore` or `spark_catalog`.
+3. Run your normal incremental dbt command.
+
+Unified Digital 1.1.0 includes an `on-run-start` safety guard (`snowplow_unified.check_dbt_v2_support`) that stops incompatible dbt Fusion runs before modifying warehouse tables:
+
+- `Snowplow Error: dbt v2 (Fusion) is not currently supported by snowplow_unified on '<target>'`: switch this target back to dbt Core 1.x
+- `Snowplow Error: dbt v2 (Fusion) is only supported on Databricks with Unity Catalog in snowplow_unified`: set both `catalog` in `profiles.yml` and `snowplow__databricks_catalog` in `dbt_project.yml` to a Unity Catalog name and remove any `+database` override pointing to `hive_metastore` or `spark_catalog`, or continue running on dbt Core 1.x
+
+### Upgrading to 1.0.3
+
+Snowplow Unified Digital 1.0.3 counts distinct view IDs in `snowplow_unified_sessions.views` only on `page_view`, `page_ping`, and `screen_view` events. To upgrade:
+
+- Update `snowplow/snowplow_unified` in `packages.yml` and run `dbt deps`. Incremental runs apply the fix as new sessions are processed.
+- To correct historical counts and engagement flags, [refresh and backfill `snowplow_unified_sessions` and `snowplow_unified_users`](/docs/modeling-your-data/modeling-your-data-with-dbt/dbt-operation/full-or-partial-refreshes/index.md#refresh-only-some-models-in-a-package), including their manifest entries.
+
 ### Upgrading to 1.0.0
 
 - Version 1.10.6 of `dbt-core` now required

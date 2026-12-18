@@ -7,6 +7,20 @@ keywords: ["utils migration", "utils upgrade", "dbt utils version"]
 content_type: how-to
 ---
 
+### Upgrading to 1.2.0
+
+Snowplow Utils 1.2.0 extends `require-dbt-version` to `[">=1.10.6", "<3.0.0"]` to unblock dbt Fusion (2.x) installation for downstream Snowplow packages, and updates macro argument schema types (`list[any]`, `dict[string, any]`) in `macros/utils/schema.yml` to eliminate Fusion `dbt1506` schema warnings.
+
+Update `snowplow/snowplow_utils` to `1.2.0` in `packages.yml` and run `dbt deps`. No full refresh or model changes are required.
+
+:::warning[Databricks Hive Metastore on dbt Fusion]
+Do not run Databricks `hive_metastore` or `spark_catalog` deployments on dbt Fusion (2.x). Fusion metadata discovery can miss existing incremental manifests on Hive Metastore and rewind checkpoints. The runtime `on-run-start` safety guard lives in downstream packages such as `snowplow_unified`, not in `snowplow_utils`. Keep legacy Hive Metastore deployments on dbt Core 1.x or migrate to Unity Catalog before adopting dbt Fusion.
+:::
+
+### Upgrading to 1.1.1
+
+Snowplow Utils 1.1.1 advances the incremental manifest checkpoint when a model finishes with a warning status. Update `snowplow/snowplow_utils` in `packages.yml` and run `dbt deps`. No full refresh is required.
+
 ### Upgrading to 1.1.0
 
 If your project overrides `base_create_snowplow_events_this_run` and a model passes the new `event_filter` argument, add `event_filter=none` as the last parameter of your dispatched macro. Calls that omit the filter still use the original signature.

@@ -24,10 +24,10 @@ Call `loadExperiments()` on every page, then read variants with `getExperimentVa
 | --- | --- | --- |
 | `loadExperiments(options)` | A promise that resolves once the assignments load, fail, or take longer than `timeoutMs`. Never rejects. | Assignments that arrive after `timeoutMs` still apply, and listeners run. Calling it again with the same options loads again only if the previous load failed, or the user's `domain_userid` or `user_id` changed. |
 | `getExperimentVariant(name)` | The user's variant key in the experiment called `name`, or `null` when they aren't in it or the answer is still loading | `name` must match the experiment's name in Signals exactly. Tracks an `experiment_exposure` event once per page view, except for a finished experiment's variant or an override. |
-| `isLoadingExperiment(name)` | `true` while the plugin has no answer for the experiment called `name` yet | Never `true` for longer than `timeoutMs`. Turns `false` as soon as the plugin knows the user can't be in the experiment. See [Handle the loading state](/docs/signals/applications/experiments/usage/index.md#handle-the-loading-state). |
+| `isLoadingExperiment(name)` | `true` while the plugin has no answer for the experiment called `name` yet | Never `true` for longer than `timeoutMs`. Turns `false` as soon as the plugin knows the user can't be in the experiment. See [Avoid flicker](/docs/signals/applications/experiments/usage/index.md#avoid-flicker). |
 | `isLoadingExperiments()` | `true` while the plugin has no answer yet, on the browser's first page with experiments, or a new visit's first page | Never `true` for longer than `timeoutMs` |
 | `onExperimentsChange(listener)` | A function that removes the listener | `listener` runs with no arguments when the assignments or entry conditions load, the wait times out, the user enters an experiment while on the page, `loadExperiments()` loads again after a login or logout, or an override changes |
-| `overrideExperiment(name, variant)` | Nothing | Forces `getExperimentVariant(name)` to return `variant` on this browser until the tab closes. Pass `null` to clear it. See [Check a variant before users see it](/docs/signals/applications/experiments/usage/index.md#check-a-variant-before-users-see-it). |
+| `overrideExperiment(name, variant)` | Nothing | Forces `getExperimentVariant(name)` to return `variant` on this browser until the tab closes. Pass `null` to clear it. See [Test a variant](/docs/signals/applications/experiments/usage/index.md#test-a-variant). |
 | `clearExperimentOverrides()` | Nothing | Clears every override, including those set from the page URL |
 
 ### Options for `loadExperiments()`
@@ -43,7 +43,7 @@ Call `loadExperiments()` on every page, then read variants with `getExperimentVa
     The name of the tracker to use, as passed to `newTracker()`. Defaults to the first tracker with `SignalsPlugin()`.
   </Param>
   <Param name="localEvaluation" type="boolean" required={false} default={true}>
-    Whether to decide entry in the browser, from the events this tracker tracks. With `false`, the plugin loads no entry conditions, and users enter only once their event reaches Signals. See [Control when users enter](/docs/signals/applications/experiments/usage/index.md#control-when-users-enter).
+    Whether to decide entry in the browser, from the events this tracker tracks. With `false`, the plugin loads no entry conditions, and users enter only once their event reaches Signals. See [When users enter](/docs/signals/applications/experiments/usage/index.md#when-users-enter).
   </Param>
   <Param name="allowUrlOverrides" type="boolean" required={false} default={false}>
     Whether to read overrides from the page URL, as `?sp_experiment=<name>:<variant>`. Repeat the parameter for more experiments, and leave the variant empty to clear one. Turn it on only where visitors can't follow a shared link, for example on a staging site.
